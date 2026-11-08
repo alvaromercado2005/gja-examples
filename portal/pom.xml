@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Portal: the Jakarta EE web application (WAR) deployed to WildFly.
+  Contains the menu, the shared page templates and the examples of lectures 1-6.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cz.vutbr.fit.gja</groupId>
+        <artifactId>gja-examples</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>portal</artifactId>
+    <packaging>war</packaging>
+    <name>GJAe Examples - Portal</name>
+
+    <dependencies>
+        <!-- Whole Jakarta EE 10 API. "provided": WildFly already has the implementation. -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+        </dependency>
+        <!-- PrimeFaces is NOT part of the server, so it goes inside the WAR. -->
+        <dependency>
+            <groupId>org.primefaces</groupId>
+            <artifactId>primefaces</artifactId>
+            <classifier>jakarta</classifier>
+        </dependency>
+
+        <!-- Tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- The application is served at http://localhost:8080/gja -->
+        <finalName>gja</finalName>
+
+        <resources>
+            <!-- Normal resources (catalog/*.json, META-INF/persistence.xml, ...) -->
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!--
+              Copies of the source code, so the portal can SHOW the code of every example
+              next to its live demo (see SourceViewer). They end up in WEB-INF/classes/sources/.
+            -->
+            <resource>
+                <directory>src/main/java</directory>
+                <targetPath>sources/java</targetPath>
+                <includes>
+                    <include>**/*.java</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/webapp</directory>
+                <targetPath>sources/webapp</targetPath>
+                <includes>
+                    <include>**/*.xhtml</include>
+                    <include>**/*.jsp</include>
+                </includes>
+                <excludes>
+                    <exclude>WEB-INF/**</exclude>
+                </excludes>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

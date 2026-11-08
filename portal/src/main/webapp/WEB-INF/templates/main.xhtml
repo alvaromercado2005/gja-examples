@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  Main layout of the portal: header, lecture menu on the left, content on the right.
+  Every page uses it (directly, or through example.xhtml).
+
+  Slots a page can fill with <ui:define>:
+    metadata - <f:metadata> with <f:viewParam> (must sit outside head/body)
+    title    - text of the browser tab
+    content  - the page itself
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:insert name="metadata"/>
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title><ui:insert name="title">GJAe Examples</ui:insert></title>
+    <h:outputStylesheet name="css/gja.css"/>
+    <!-- Syntax highlighting of the source code shown under each example -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</h:head>
+<h:body>
+    <header class="gja-header">
+        <h:link outcome="/index" styleClass="gja-brand">GJAe <span>Examples</span></h:link>
+        <span class="gja-header-note">Annotated examples and exercises for the GJAe lectures</span>
+    </header>
+
+    <div class="gja-layout">
+        <!-- Lecture menu, generated from catalog/*.json -->
+        <nav class="gja-menu">
+            <ui:repeat value="#{catalog.lectures}" var="lec">
+                <div class="gja-menu-lecture #{lec.number == menu.currentLecture ? 'is-current' : ''}">
+                    <h:link outcome="/lecture" styleClass="gja-menu-title">
+                        <f:param name="n" value="#{lec.number}"/>
+                        <span class="gja-menu-num">#{lec.number}</span> #{lec.title}
+                    </h:link>
+                    <ui:fragment rendered="#{lec.number == menu.currentLecture}">
+                    <ul>
+                        <ui:repeat value="#{lec.examples}" var="ex">
+                            <li class="#{ex.exercise ? 'is-exercise' : ''}">
+                                <ui:fragment rendered="#{not ex.external}">
+                                    <h:link outcome="#{ex.page}" value="#{ex.title}"/>
+                                </ui:fragment>
+                                <ui:fragment rendered="#{ex.external}">
+                                    <h:outputLink value="#{ex.page}" target="_blank">#{ex.title} &#8599;</h:outputLink>
+                                </ui:fragment>
+                            </li>
+                        </ui:repeat>
+                    </ul>
+                    </ui:fragment>
+                </div>
+            </ui:repeat>
+        </nav>
+
+        <main class="gja-content">
+            <ui:insert name="content"/>
+        </main>
+    </div>
+
+    <script>
+        // Highlight every "pre > code.language-..." block once the page is loaded.
+        if (window.hljs) { hljs.highlightAll(); }
+    </script>
+</h:body>
+</html>

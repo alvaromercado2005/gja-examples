@@ -1,0 +1,42 @@
+<!--
+  Home page: one card per lecture, generated from catalog/lectures.json.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">GJAe Examples</ui:define>
+
+    <ui:define name="content">
+        <h1 class="gja-title">GJAe Examples</h1>
+        <p class="gja-summary">
+            Small, richly commented examples for every lecture of the GJAe course, each with a live demo
+            and its source code, plus fill-in exercises with sample solutions to review what you learned.
+            Pick a lecture to start.
+        </p>
+
+        <div class="gja-legend">
+            <span class="gja-tag gja-level-basic">basic</span> core concept from the slides
+            <span class="gja-tag gja-level-intermediate">intermediate</span> combines several concepts
+            <span class="gja-tag gja-level-extended">extended</span> goes beyond the slides
+            <span class="gja-tag gja-level-exercise">exercise</span> fill in the missing code
+        </div>
+
+        <div class="gja-cards">
+            <ui:repeat value="#{catalog.lectures}" var="lec">
+                <h:link outcome="/lecture" styleClass="gja-card">
+                    <f:param name="n" value="#{lec.number}"/>
+                    <div class="gja-card-num">Lecture #{lec.number}</div>
+                    <div class="gja-card-title">#{lec.title}</div>
+                    <div class="gja-card-text">#{lec.summary}</div>
+                    <div class="gja-card-topics">
+                        <ui:repeat value="#{lec.topics}" var="t"><span class="gja-tag gja-tag-plain">#{t}</span></ui:repeat>
+                    </div>
+                    <div class="gja-card-count">#{lec.exampleCount} examples · #{lec.exerciseCount} exercises</div>
+                </h:link>
+            </ui:repeat>
+        </div>
+    </ui:define>
+</ui:composition>

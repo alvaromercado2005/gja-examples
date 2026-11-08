@@ -1,0 +1,22 @@
+# Build output
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+nbproject/
+nbactions.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and local databases
+*.log
+*.mv.db
+*.trace.db

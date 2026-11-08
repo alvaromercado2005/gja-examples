@@ -1,0 +1,37 @@
+[
+  {
+    "id": "L00-E01",
+    "title": "Anatomy of an example",
+    "slides": "",
+    "level": "basic",
+    "page": "/l00/hello.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l00/hello/HelloBean.java",
+      "webapp/l00/hello.xhtml"
+    ],
+    "summary": "How every example page is built: a small bean, a page using the shared template, and a live log that shows what happens inside. Here the log reveals how long a @ViewScoped bean lives.",
+    "keyPoints": [
+      "@PostConstruct runs once per bean instance, after injection - not once per click.",
+      "With @ViewScoped the same instance serves every Ajax request while you stay on the page; reloading the page creates a new one.",
+      "PITFALL: a @ViewScoped bean is stored between requests, so it must implement Serializable."
+    ]
+  },
+  {
+    "id": "L00-X01",
+    "title": "Your first fill-in exercise",
+    "slides": "",
+    "level": "exercise",
+    "page": "/l00/exercise-greeting.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l00/exercises/GreetingFormatter.java",
+      "java/cz/vutbr/fit/gja/l00/exercises/GreetingFormatterExercise.java",
+      "java/cz/vutbr/fit/gja/l00/exercises/solution/GreetingFormatterSolution.java"
+    ],
+    "summary": "Complete three TODOs in a tiny class and let a JUnit test tell you when you are right. Every exercise of the portal works this way.",
+    "keyPoints": [
+      "Each gap is marked // TODO (id, step n) with a hint, never with the answer.",
+      "The same test class checks your version and the sample solution.",
+      "PITFALL: do not open the solution before the tests are green - you learn nothing from reading it first."
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+# GJAe Examples - development environment.
+#
+#   1. mvn package            (builds portal/target/gja.war and spring-examples/target/spring-examples.jar)
+#   2. docker compose up      (starts WildFly and the Spring app)
+#
+#   Portal:            http://localhost:8080/gja
+#   Spring examples:   http://localhost:8081
+#   WildFly console:   http://localhost:9990   (user: admin / password: Admin123!)
+#
+# Re-deploy after a change: just run "mvn -pl portal package" again. portal/target is mounted
+# as WildFly's deployments folder, so WildFly sees the new gja.war and redeploys it by itself
+# (it leaves small marker files such as gja.war.deployed in portal/target - that is normal).
+
+services:
+  wildfly:
+    image: quay.io/wildfly/wildfly:latest-jdk21
+    container_name: gja-wildfly
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+    volumes:
+      - ./portal/target:/opt/jboss/wildfly/standalone/deployments
+    # "full" profile: includes JMS (lecture 3) and message-driven beans (lecture 4).
+    # A management user is created so the admin console can be used to look at queues, data sources, ...
+    command: >
+      /bin/sh -c "/opt/jboss/wildfly/bin/add-user.sh admin Admin123! --silent ;
+      /opt/jboss/wildfly/bin/standalone.sh -c standalone-full.xml -b 0.0.0.0 -bmanagement 0.0.0.0"
+
+  spring:
+    image: eclipse-temurin:21-jre
+    container_name: gja-spring
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./spring-examples/target:/app
+    command: ["java", "-jar", "/app/spring-examples.jar"]

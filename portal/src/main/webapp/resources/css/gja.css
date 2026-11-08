@@ -1,0 +1,135 @@
+/* GJAe Examples - shared styles. Only the team leader edits this file. */
+
+:root {
+    --gja-accent: #1f4e79;
+    --gja-accent-2: #2e75b6;
+    --gja-bg: #f5f7fa;
+    --gja-surface: #ffffff;
+    --gja-text: #1d2733;
+    --gja-muted: #5f6b7a;
+    --gja-line: #dde4ec;
+    --gja-warn: #fff4e0;
+    --gja-warn-line: #e09b2d;
+    --gja-pitfall: #c0392b;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--gja-text);
+    background: var(--gja-bg);
+}
+code, pre, .gja-mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+/* ---------- header ---------- */
+.gja-header {
+    display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+    padding: 12px 24px; background: var(--gja-accent); color: #fff;
+}
+.gja-brand { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; }
+.gja-brand span { font-weight: 400; opacity: .85; }
+.gja-header-note { opacity: .8; font-size: 13px; }
+
+/* ---------- layout ---------- */
+.gja-layout { display: flex; min-height: calc(100vh - 52px); }
+.gja-menu {
+    width: 290px; flex-shrink: 0; padding: 16px 12px;
+    background: var(--gja-surface); border-right: 1px solid var(--gja-line);
+}
+.gja-content { flex: 1; min-width: 0; padding: 28px 36px 60px; max-width: 1100px; }
+@media (max-width: 800px) {
+    .gja-layout { flex-direction: column; }
+    .gja-menu { width: auto; border-right: 0; border-bottom: 1px solid var(--gja-line); }
+    .gja-content { padding: 20px 16px 48px; }
+}
+
+/* ---------- menu ---------- */
+.gja-menu-lecture { margin-bottom: 4px; }
+.gja-menu-title {
+    display: block; padding: 6px 8px; border-radius: 6px;
+    color: var(--gja-text); text-decoration: none; font-weight: 600; font-size: 14px;
+}
+.gja-menu-title:hover { background: var(--gja-bg); }
+.gja-menu-lecture.is-current > .gja-menu-title { background: #eaf1f8; color: var(--gja-accent); }
+.gja-menu-num {
+    display: inline-block; min-width: 22px; text-align: center; margin-right: 4px;
+    border-radius: 4px; background: var(--gja-accent); color: #fff; font-size: 12px;
+}
+.gja-menu ul { list-style: none; margin: 4px 0 8px; padding: 0 0 0 34px; }
+.gja-menu li { font-size: 13px; padding: 2px 0; }
+.gja-menu li a { color: var(--gja-muted); text-decoration: none; }
+.gja-menu li a:hover { color: var(--gja-accent-2); text-decoration: underline; }
+.gja-menu li.is-exercise a::before { content: "\270E  "; }
+
+/* ---------- content ---------- */
+.gja-title { margin: 4px 0 8px; font-size: 28px; color: var(--gja-accent); }
+.gja-breadcrumb { font-size: 13px; color: var(--gja-muted); }
+.gja-breadcrumb a { color: var(--gja-accent-2); }
+.gja-summary { font-size: 16px; max-width: 75ch; }
+.gja-muted { color: var(--gja-muted); font-size: 13px; }
+.gja-section { margin-top: 28px; }
+.gja-section h2 {
+    font-size: 18px; margin: 0 0 10px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--gja-line); color: var(--gja-accent);
+}
+.gja-demo {
+    background: var(--gja-surface); border: 1px solid var(--gja-line);
+    border-radius: 8px; padding: 18px;
+}
+.gja-box {
+    background: #eaf1f8; border-left: 4px solid var(--gja-accent-2);
+    padding: 12px 16px; border-radius: 4px; margin: 12px 0;
+}
+.gja-box-warn { background: var(--gja-warn); border-left-color: var(--gja-warn-line); }
+
+/* Live log shown by many demos (lifecycle calls, generated SQL, ...) */
+.gja-log {
+    background: #1d2733; color: #d7e3f0; padding: 12px 14px; border-radius: 6px;
+    font-family: ui-monospace, Consolas, monospace; font-size: 13px; white-space: pre-wrap;
+    max-height: 320px; overflow: auto; margin: 12px 0 0;
+}
+
+/* ---------- tags ---------- */
+.gja-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.gja-tag {
+    display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px;
+    background: var(--gja-accent); color: #fff; margin-right: 4px;
+}
+.gja-tag-plain { background: #eaf1f8; color: var(--gja-accent); }
+.gja-level-basic { background: #3a8e55; }
+.gja-level-intermediate { background: #2e75b6; }
+.gja-level-extended { background: #7b4fa8; }
+.gja-level-exercise { background: #d9822b; }
+.gja-legend { font-size: 13px; color: var(--gja-muted); margin: 8px 0 20px; line-height: 2; }
+
+/* ---------- key points ---------- */
+.gja-keypoints { padding-left: 20px; }
+.gja-keypoints li { margin: 4px 0; }
+.gja-keypoints li.is-pitfall { color: var(--gja-pitfall); font-weight: 600; }
+
+/* ---------- source code ---------- */
+.gja-path { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--gja-muted); margin-bottom: 6px; }
+.gja-sources pre { margin: 0; max-height: 600px; overflow: auto; border-radius: 6px; border: 1px solid var(--gja-line); }
+.gja-sources pre code { font-size: 13px; }
+
+/* ---------- home cards ---------- */
+.gja-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.gja-card {
+    display: flex; flex-direction: column; gap: 6px; padding: 16px;
+    background: var(--gja-surface); border: 1px solid var(--gja-line); border-radius: 10px;
+    color: var(--gja-text); text-decoration: none; transition: box-shadow .15s, transform .15s;
+}
+.gja-card:hover { box-shadow: 0 6px 18px rgba(31, 78, 121, .12); transform: translateY(-2px); }
+.gja-card-num { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--gja-accent-2); }
+.gja-card-title { font-size: 18px; font-weight: 700; color: var(--gja-accent); }
+.gja-card-text { font-size: 14px; color: var(--gja-muted); flex: 1; }
+.gja-card-count { font-size: 12px; color: var(--gja-muted); border-top: 1px solid var(--gja-line); padding-top: 6px; }
+
+/* ---------- tables ---------- */
+.gja-table { width: 100%; border-collapse: collapse; background: var(--gja-surface); }
+.gja-table th, .gja-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--gja-line); vertical-align: top; }
+.gja-table th { background: var(--gja-accent); color: #fff; font-weight: 600; font-size: 13px; }
+.gja-table td a { color: var(--gja-accent-2); font-weight: 600; }

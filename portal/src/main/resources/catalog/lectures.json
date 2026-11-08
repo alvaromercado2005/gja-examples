@@ -1,0 +1,50 @@
+[
+  {
+    "number": 0,
+    "title": "How to use these examples",
+    "summary": "Start here: how every example page is organised and how the fill-in exercises work.",
+    "topics": ["Portal", "Exercises"]
+  },
+  {
+    "number": 1,
+    "title": "Servlets and Java Server Pages",
+    "summary": "Servlet lifecycle, sessions, filters and listeners, annotations, JSP, JavaBeans, EL and JSTL.",
+    "topics": ["Servlets", "Annotations", "JSP", "EL", "JSTL"]
+  },
+  {
+    "number": 2,
+    "title": "Testing, Maven and JAX",
+    "summary": "Testing levels, JUnit, Arquillian, Selenium, Maven, CDI, REST with JAX-RS, JAXB and SOAP with JAX-WS.",
+    "topics": ["JUnit", "Maven", "CDI", "JAX-RS", "JAXB", "JAX-WS"]
+  },
+  {
+    "number": 3,
+    "title": "Java Message Service",
+    "summary": "Queues and topics, the JMS 2.0 API, asynchronous consumers, message types and acknowledge modes.",
+    "topics": ["JMS", "Queue", "Topic"]
+  },
+  {
+    "number": 4,
+    "title": "EJB and Jakarta Faces",
+    "summary": "Session beans, transactions, timers and message-driven beans; the Faces lifecycle, validation and navigation.",
+    "topics": ["EJB", "Transactions", "JSF", "Facelets"]
+  },
+  {
+    "number": 5,
+    "title": "PrimeFaces",
+    "summary": "Rich components on top of Jakarta Faces: data tables, lazy loading, dialogs and charts.",
+    "topics": ["PrimeFaces", "DataTable", "LazyDataModel"]
+  },
+  {
+    "number": 6,
+    "title": "Java Persistence API and Hibernate",
+    "summary": "Entities, the persistence context, relationships, JPQL, HQL, Criteria, native SQL, caching and interceptors.",
+    "topics": ["JPA", "Hibernate", "HQL", "Criteria API"]
+  },
+  {
+    "number": 7,
+    "title": "Spring",
+    "summary": "Dependency injection with Spring, Spring MVC, Spring Boot and Spring Data (separate application).",
+    "topics": ["Spring", "Spring Boot", "Spring MVC", "Spring Data"]
+  }
+]

@@ -1,0 +1,62 @@
+<!--
+  Home page of one lecture: lecture.xhtml?n=6
+  Lists its examples and exercises in the order of catalog/lNN.json.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/main.xhtml">
+
+    <ui:define name="title">Lecture #{lectureView.n} · GJAe Examples</ui:define>
+
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="n" value="#{lectureView.n}"/>
+        </f:metadata>
+    </ui:define>
+
+    <ui:define name="content">
+
+        <ui:fragment rendered="#{empty lectureView.lecture}">
+            <div class="gja-box gja-box-warn">Unknown lecture. <h:link outcome="/index" value="Back to all lectures"/></div>
+        </ui:fragment>
+
+        <ui:fragment rendered="#{not empty lectureView.lecture}">
+            <div class="gja-breadcrumb"><h:link outcome="/index" value="All lectures"/> / Lecture #{lectureView.n}</div>
+            <h1 class="gja-title">#{lectureView.lecture.number}. #{lectureView.lecture.title}</h1>
+            <p class="gja-summary">#{lectureView.lecture.summary}</p>
+
+            <ui:fragment rendered="#{empty lectureView.lecture.examples}">
+                <div class="gja-box">The examples of this lecture are being written. Come back soon.</div>
+            </ui:fragment>
+
+            <ui:fragment rendered="#{not empty lectureView.lecture.examples}">
+                <p class="gja-muted">Recommended order: from top to bottom. Exercises come after the examples they review.</p>
+                <table class="gja-table">
+                    <thead>
+                        <tr><th>ID</th><th>Example</th><th>Level</th><th>Slides</th></tr>
+                    </thead>
+                    <tbody>
+                        <ui:repeat value="#{lectureView.lecture.examples}" var="ex">
+                            <tr>
+                                <td class="gja-mono">#{ex.id}</td>
+                                <td>
+                                    <ui:fragment rendered="#{not ex.external}">
+                                        <h:link outcome="#{ex.page}" value="#{ex.title}"/>
+                                    </ui:fragment>
+                                    <ui:fragment rendered="#{ex.external}">
+                                        <h:outputLink value="#{ex.page}" target="_blank">#{ex.title} &#8599;</h:outputLink>
+                                    </ui:fragment>
+                                    <div class="gja-muted">#{ex.summary}</div>
+                                </td>
+                                <td><span class="gja-tag gja-level-#{ex.level}">#{ex.level}</span></td>
+                                <td>#{ex.slides}</td>
+                            </tr>
+                        </ui:repeat>
+                    </tbody>
+                </table>
+            </ui:fragment>
+        </ui:fragment>
+    </ui:define>
+</ui:composition>
