@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<head>
+    <meta charset="UTF-8">
+    <title>L02-E03: Session Counter</title>
+</head>
+<body>
+    <h2>L02-E03: Jakarta EE Session Scoped Bean</h2>
+    <p>You have reloaded this page (or visited sections of this session) a total of:</p>
+    <h3 style="color: blue;"><h:outputText value="#{sessionBean.visitCount}" /> times.</h3>
+    
+    <p><h:outputLink value="session.xhtml">Refresh Page</h:outputLink></p>
+</body>
+</html>

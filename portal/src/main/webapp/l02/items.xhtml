@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.core">
+<head>
+    <meta charset="UTF-8">
+    <title>L02-E05: Dependency Injection</title>
+</head>
+<body>
+    <h2>L02-E05: CDI Service Injection</h2>
+
+    <h3>Current Items List:</h3>
+    <ul>
+        <h:dataTable value="#{itemBean.items}" var="item">
+            <h:column>
+                #{item}
+            </h:column>
+        </h:dataTable>
+    </ul>
+
+    <h3>Add New Item:</h3>
+    <h:form>
+        <h:outputLabel for="itemName" value="Item Name: " />
+        <h:inputText id="itemName" value="#{itemBean.newItemName}" required="true" />
+        <h:commandButton value="Add Item" action="#{itemBean.addItem}" />
+    </h:form>
+</body>
+</html>
