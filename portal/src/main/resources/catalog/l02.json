@@ -1,1 +1,23 @@
-[]
+
+{
+  "examples": [
+    {
+      "id": "L02-E03",
+      "title": "Session Scoped Bean",
+      "summary": "Demonstrates state persistence across user requests using @SessionScoped and CDI.",
+      "keyPoints": [
+        "@SessionScoped annotation for state retention",
+        "Tracking visit counts per HTTP session"
+      ]
+    },
+    {
+      "id": "L02-E05",
+      "title": "Dependency Injection & Service Layer",
+      "summary": "Demonstrates decoupling business logic into an @ApplicationScoped service and injecting it via @Inject.",
+      "keyPoints": [
+        "Application-scoped service beans",
+        "Dependency injection using @Inject in Jakarta EE"
+      ]
+    }
+  ]
+}
