@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 
-@Named("validationBean")
+@Named("l02ValidationBean")
 @RequestScoped
 public class ValidationBean {
 

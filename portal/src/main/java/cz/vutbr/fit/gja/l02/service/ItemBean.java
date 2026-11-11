@@ -6,7 +6,7 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-@Named("itemBean")
+@Named("l02ItemBean")
 @RequestScoped
 public class ItemBean {
 

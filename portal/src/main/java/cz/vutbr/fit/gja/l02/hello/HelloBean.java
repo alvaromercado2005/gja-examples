@@ -3,7 +3,7 @@ package cz.vutbr.fit.gja.l02.hello;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
-@Named("helloBean")
+@Named("l02HelloBean")
 @RequestScoped
 public class HelloBean {
     private String name = "World";

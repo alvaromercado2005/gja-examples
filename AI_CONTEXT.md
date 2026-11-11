@@ -18,6 +18,8 @@ PROJECT
 - UI: Facelets (Jakarta Faces 4) + PrimeFaces 14. Namespaces: xmlns:h="jakarta.faces.html",
   xmlns:f="jakarta.faces.core", xmlns:ui="jakarta.faces.facelets", xmlns:p="primefaces".
 - Package of an example: cz.vutbr.fit.gja.lNN.<example>. Page: portal/src/main/webapp/lNN/<example>.xhtml.
+- Bean names must be unique in the whole portal: always prefix them with the lecture,
+  e.g. @Named("l03QueueBean"). Never use a bare @Named on a class with a common name.
 
 HOW AN EXAMPLE PAGE IS WRITTEN (copy of the model page)
 <ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"

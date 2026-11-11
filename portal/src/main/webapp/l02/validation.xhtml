@@ -14,12 +14,12 @@
         <h:messages globalOnly="false" style="color: red;" /><br/>
 
         <h:outputLabel for="username" value="Username: " />
-        <h:inputText id="username" value="#{validationBean.username}" /><br/><br/>
+        <h:inputText id="username" value="#{l02ValidationBean.username}" /><br/><br/>
 
         <h:outputLabel for="email" value="Email: " />
-        <h:inputText id="email" value="#{validationBean.email}" /><br/><br/>
+        <h:inputText id="email" value="#{l02ValidationBean.email}" /><br/><br/>
 
-        <h:commandButton value="Submit and Validate" action="#{validationBean.validateAndSubmit}" />
+        <h:commandButton value="Submit and Validate" action="#{l02ValidationBean.validateAndSubmit}" />
     </h:form>
 </body>
 </html>

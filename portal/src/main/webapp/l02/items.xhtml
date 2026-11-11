@@ -11,7 +11,7 @@
 
     <h3>Current Items List:</h3>
     <ul>
-        <h:dataTable value="#{itemBean.items}" var="item">
+        <h:dataTable value="#{l02ItemBean.items}" var="item">
             <h:column>
                 #{item}
             </h:column>
@@ -21,8 +21,8 @@
     <h3>Add New Item:</h3>
     <h:form>
         <h:outputLabel for="itemName" value="Item Name: " />
-        <h:inputText id="itemName" value="#{itemBean.newItemName}" required="true" />
-        <h:commandButton value="Add Item" action="#{itemBean.addItem}" />
+        <h:inputText id="itemName" value="#{l02ItemBean.newItemName}" required="true" />
+        <h:commandButton value="Add Item" action="#{l02ItemBean.addItem}" />
     </h:form>
 </body>
 </html>

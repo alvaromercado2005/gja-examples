@@ -6,7 +6,7 @@ import java.util.List;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Named;
 
-@Named("itemService")
+@Named("l02ItemService")
 @ApplicationScoped
 public class ItemService {
 

@@ -5,7 +5,7 @@ import java.io.Serializable;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
-@Named("sessionBean")
+@Named("l02SessionBean")
 @SessionScoped
 public class SessionBean implements Serializable {
     private static final long serialVersionUID = 1L;

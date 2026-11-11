@@ -3,7 +3,7 @@ package cz.vutbr.fit.gja.l02.form;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
-@Named("formBean")
+@Named("l02FormBean")
 @RequestScoped
 public class FormBean {
     private String fullName;
