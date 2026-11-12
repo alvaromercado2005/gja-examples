@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L02-E03"/>
+
+    <ui:define name="demo">
+        <h:form>
+            <h3>Container Integration with Arquillian and ShrinkWrap</h3>
+            <p>Demonstrates deploying a micro-archive into WildFly to test CDI injection inside a real container.</p>
+            <p><b>PITFALL:</b> Requires a running container environment, so it is placed under the separate Maven profile <code>-Pit</code>.</p>
+        </h:form>
+    </ui:define>
+</ui:composition>

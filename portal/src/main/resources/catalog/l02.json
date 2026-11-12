@@ -1,1 +1,104 @@
-[]
+[
+  {
+    "id": "L02-E01",
+    "title": "Test Levels",
+    "slides": "1-10",
+    "level": "basic",
+    "page": "/l02/test-levels.xhtml",
+    "sources": [
+      "webapp/l02/test-levels.xhtml"
+    ],
+    "summary": "Explains unit, integration, system, and acceptance testing levels.",
+    "keyPoints": [
+      "Unit tests isolate single components.",
+      "PITFALL: Do not rely on external databases or networks in pure unit tests."
+    ]
+  },
+  {
+    "id": "L02-E02",
+    "title": "JUnit 5 Testing",
+    "slides": "11-20",
+    "level": "basic",
+    "page": "/l02/junit.xhtml",
+    "sources": [
+      "webapp/l02/junit.xhtml"
+    ],
+    "summary": "Demonstrates JUnit 5 assertions, fixtures, parameterized tests, and suites.",
+    "keyPoints": [
+      "Use @BeforeEach and @AfterEach for test fixtures.",
+      "PITFALL: Tests must pass successfully during mvn package execution."
+    ]
+  },
+  {
+    "id": "L02-E03",
+    "title": "Arquillian and ShrinkWrap",
+    "slides": "21-30",
+    "level": "intermediate",
+    "page": "/l02/arquillian.xhtml",
+    "sources": [
+      "webapp/l02/arquillian.xhtml"
+    ],
+    "summary": "Integration testing inside a container using Arquillian and ShrinkWrap.",
+    "keyPoints": [
+      "PITFALL: Requires a running container, so it must be placed in a separate Maven profile (-Pit)."
+    ]
+  },
+  {
+    "id": "L02-E04",
+    "title": "Selenium Browser Testing",
+    "slides": "31-39",
+    "level": "intermediate",
+    "page": "/l02/selenium.xhtml",
+    "sources": [
+      "webapp/l02/selenium.xhtml"
+    ],
+    "summary": "End-to-end acceptance testing automating a web browser with Selenium.",
+    "keyPoints": [
+      "PITFALL: Requires browser drivers and a running server; run under the -Pit profile."
+    ]
+  },
+  {
+    "id": "L02-E05",
+    "title": "Maven Lifecycles and Scopes",
+    "slides": "40-50",
+    "level": "basic",
+    "page": "/l02/maven.xhtml",
+    "sources": [
+      "webapp/l02/maven.xhtml"
+    ],
+    "summary": "Explains Maven build lifecycles, phases, dependency scopes, and plugins.",
+    "keyPoints": [
+      "Understand dependency scopes: compile, provided, runtime, test.",
+      "PITFALL: 'provided' dependencies are not transitive and must be supplied by the container."
+    ]
+  },
+  {
+    "id": "L02-E06",
+    "title": "CDI: Injection Order and Scopes",
+    "slides": "51-60",
+    "level": "intermediate",
+    "page": "/l02/cdi-order.xhtml",
+    "sources": [
+      "webapp/l02/cdi-order.xhtml"
+    ],
+    "summary": "Shows lifecycle order: constructor -> field injection -> @PostConstruct.",
+    "keyPoints": [
+      "Injected fields are null inside the constructor.",
+      "PITFALL: Do initialization requiring injected beans inside @PostConstruct, never in the constructor."
+    ]
+  },
+  {
+    "id": "L02-X01",
+    "title": "Testing and CDI Exercise",
+    "slides": "71-75",
+    "level": "exercise",
+    "page": "/l02/exercise.xhtml",
+    "sources": [
+      "webapp/l02/exercise.xhtml"
+    ],
+    "summary": "Complete the missing assertions in JUnit tests and CDI lifecycle hooks.",
+    "keyPoints": [
+      "Fill in the TODOs to get the tests passing."
+    ]
+  }
+]

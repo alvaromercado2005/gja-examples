@@ -80,42 +80,58 @@
     "summary": "Demonstrates the use of servlet filters for request processing and application listeners.",
     "keyPoints": [
       "Filters intercept requests and responses before they reach servlets.",
-      "Failing to call chain.doFilter blocks the execution flow."
+      "PITFALL: Failing to call chain.doFilter blocks the execution flow."
     ]
   },
-
   {
-  "id": "L01-E06",
-  "title": "Custom Annotations and Reflection",
-  "description": "Demonstrates defining custom annotations and inspecting them at runtime via Java reflection.",
-  "view": "annotations.xhtml",
-  "sources": [
-    "java/cz/vutbr/fit/gja/l01/annotations/Info.java",
-    "java/cz/vutbr/fit/gja/l01/annotations/SampleComponent.java",
-    "java/cz/vutbr/fit/gja.l01/annotations/AnnotationBean.java",
-    "webapp/l01/annotations.xhtml"
-  ]
-},
-
-{
-  "id": "L01-E07",
-  "title": "JSP Internals and Syntax",
-  "description": "Demonstrates JSP directives, declarations, scriptlets, expressions, and their translation into servlets.",
-  "view": "jsp-demo.xhtml",
-  "sources": [
-    "webapp/l01/jsp-demo.xhtml",
-    "webapp/l01/jsp-demo.jsp"
-  ]
-},
-{
-  "id": "L01-E08",
-  "title": "JavaBeans, EL, and JSTL",
-  "description": "Demonstrates JavaBeans usage, differences between ${} and #{}, and JSTL tags (c:forEach, c:if).",
-  "view": "el-jstl.xhtml",
-  "sources": [
-    "java/cz/vutbr/fit/gja/l01/el/Item.java",
-    "java/cz/vutbr/fit/gja/l01/el/ElDemoBean.java",
-    "webapp/l01/el-jstl.xhtml"
-  ]
-}
+    "id": "L01-E06",
+    "title": "Custom Annotations and Reflection",
+    "slides": "51-60",
+    "level": "intermediate",
+    "page": "/l01/annotations.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/annotations/Info.java",
+      "java/cz/vutbr/fit/gja/l01/annotations/SampleComponent.java",
+      "java/cz/vutbr/fit/gja/l01/annotations/AnnotationBean.java",
+      "webapp/l01/annotations.xhtml"
+    ],
+    "summary": "Demonstrates defining custom annotations and inspecting them at runtime via Java reflection.",
+    "keyPoints": [
+      "Annotations must use @Retention(RetentionPolicy.RUNTIME) to be read via reflection.",
+      "PITFALL: Without runtime retention, getAnnotation() returns null at execution time."
+    ]
+  },
+  {
+    "id": "L01-E07",
+    "title": "JSP Internals and Syntax",
+    "slides": "61-70",
+    "level": "basic",
+    "page": "/l01/jsp-demo.xhtml",
+    "sources": [
+      "webapp/l01/jsp-demo.xhtml",
+      "webapp/l01/jsp-demo.jsp"
+    ],
+    "summary": "Demonstrates JSP directives, declarations, scriptlets, expressions, and their translation into servlets.",
+    "keyPoints": [
+      "JSPs are translated into servlet classes by the container.",
+      "PITFALL: Putting complex business logic inside JSP scriptlets violates the MVC pattern."
+    ]
+  },
+  {
+    "id": "L01-E08",
+    "title": "JavaBeans, EL, and JSTL",
+    "slides": "71-80",
+    "level": "intermediate",
+    "page": "/l01/el-jstl.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/el/Item.java",
+      "java/cz/vutbr/fit/gja/l01/el/ElDemoBean.java",
+      "webapp/l01/el-jstl.xhtml"
+    ],
+    "summary": "Demonstrates JavaBeans usage, differences between ${} and #{}, and JSTL tags (c:forEach, c:if).",
+    "keyPoints": [
+      "Unified EL allows accessing bean properties directly.",
+      "PITFALL: ${} evaluates immediately, whereas #{} evaluates lazily (deferred evaluation)."
+    ]
+  }
 ]
