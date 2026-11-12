@@ -1,28 +1,38 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:ui="jakarta.faces.core">
-<head>
-    <meta charset="UTF-8">
-    <title>L02-E05: Dependency Injection</title>
-</head>
-<body>
-    <h2>L02-E05: CDI Service Injection</h2>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
 
-    <h3>Current Items List:</h3>
-    <ul>
-        <h:dataTable value="#{l02ItemBean.items}" var="item">
-            <h:column>
-                #{item}
-            </h:column>
-        </h:dataTable>
-    </ul>
+    <ui:param name="exampleId" value="L02-E05"/>
 
-    <h3>Add New Item:</h3>
-    <h:form>
-        <h:outputLabel for="itemName" value="Item Name: " />
-        <h:inputText id="itemName" value="#{l02ItemBean.newItemName}" required="true" />
-        <h:commandButton value="Add Item" action="#{l02ItemBean.addItem}" />
-    </h:form>
-</body>
-</html>
+    <ui:define name="demo">
+        <h:form id="itemForm">
+            <div style="display:flex; flex-direction:column; gap:12px; max-width:400px;">
+                <h3>CDI Dependency Injection Demo</h3>
+                
+                <div style="display:flex; gap:8px;">
+                    <p:inputText id="newItem" value="#{l02ItemBean.newItemName}" placeholder="Enter item name" />
+                    <p:commandButton value="Add Item" action="#{l02ItemBean.addItem}" update="itemList newItem" />
+                </div>
+
+                <p:dataTable id="itemList" value="#{l02ItemBean.items}" var="item" style="margin-top:12px;">
+                    <p:column headerText="Items Managed by Injected Service">
+                        <h:outputText value="#{item}" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>About Service Injection</h2>
+            <p>
+                This page uses <code>l02ItemBean</code> which receives <code>l02ItemService</code> via <code>@Inject</code>.
+                Business logic is cleanly separated from the JSF view controller.
+            </p>
+        </section>
+    </ui:define>
+</ui:composition>

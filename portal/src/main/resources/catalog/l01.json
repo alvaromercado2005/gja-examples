@@ -1,1 +1,121 @@
-[]
+[
+  {
+    "id": "L01-E01",
+    "title": "Servlet Lifecycle",
+    "slides": "1-10",
+    "level": "basic",
+    "page": "/l01/lifecycle.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/LifecycleServlet.java",
+      "webapp/l01/lifecycle.xhtml",
+      "webapp/l01/lifecycle.jsp"
+    ],
+    "summary": "Demonstrates servlet lifecycle methods (init, service, destroy) and single instance behavior.",
+    "keyPoints": [
+      "Servlets are instantiated only once per container.",
+      "Track lifecycle events using the ServletContext."
+    ]
+  },
+  {
+    "id": "L01-E02",
+    "title": "doGet vs doPost",
+    "slides": "11-20",
+    "level": "basic",
+    "page": "/l01/form.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/ParametersServlet.java",
+      "webapp/l01/form.xhtml",
+      "webapp/l01/form.jsp"
+    ],
+    "summary": "Demonstrates the handling of HTTP GET and POST requests in servlets.",
+    "keyPoints": [
+      "PITFALL: Always escape user input to prevent XSS vulnerabilities."
+    ]
+  },
+  {
+    "id": "L01-E03",
+    "title": "Thread Safety",
+    "slides": "21-30",
+    "level": "intermediate",
+    "page": "/l01/threads.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/threads/ThreadSafetyServlet.java",
+      "webapp/l01/threads.xhtml",
+      "webapp/l01/thread-test.jsp"
+    ],
+    "summary": "Demonstrates race conditions in servlets and how to handle thread safety.",
+    "keyPoints": [
+      "PITFALL: Servlets are singletons; instance variables are shared across threads and prone to race conditions."
+    ]
+  },
+  {
+    "id": "L01-E04",
+    "title": "Session and Cookies",
+    "slides": "31-40",
+    "level": "basic",
+    "page": "/l01/session.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/session/SessionServlet.java",
+      "webapp/l01/session.xhtml",
+      "webapp/l01/session-test.jsp"
+    ],
+    "summary": "Demonstrates HTTP sessions and cookie management in servlets.",
+    "keyPoints": [
+      "Use HttpSession to maintain user state across requests.",
+      "PITFALL: Handle cookie encoding properly to avoid spaces and invalid characters."
+    ]
+  },
+  {
+    "id": "L01-E05",
+    "title": "Filters and Listeners",
+    "slides": "41-50",
+    "level": "extended",
+    "page": "/l01/filters.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/filters/LoggingFilter.java",
+      "java/cz/vutbr/fit/gja/l01/listeners/AppListener.java",
+      "webapp/l01/filters.xhtml",
+      "webapp/l01/filter-test.jsp"
+    ],
+    "summary": "Demonstrates the use of servlet filters for request processing and application listeners.",
+    "keyPoints": [
+      "Filters intercept requests and responses before they reach servlets.",
+      "Failing to call chain.doFilter blocks the execution flow."
+    ]
+  },
+
+  {
+  "id": "L01-E06",
+  "title": "Custom Annotations and Reflection",
+  "description": "Demonstrates defining custom annotations and inspecting them at runtime via Java reflection.",
+  "view": "annotations.xhtml",
+  "sources": [
+    "java/cz/vutbr/fit/gja/l01/annotations/Info.java",
+    "java/cz/vutbr/fit/gja/l01/annotations/SampleComponent.java",
+    "java/cz/vutbr/fit/gja.l01/annotations/AnnotationBean.java",
+    "webapp/l01/annotations.xhtml"
+  ]
+},
+
+{
+  "id": "L01-E07",
+  "title": "JSP Internals and Syntax",
+  "description": "Demonstrates JSP directives, declarations, scriptlets, expressions, and their translation into servlets.",
+  "view": "jsp-demo.xhtml",
+  "sources": [
+    "webapp/l01/jsp-demo.xhtml",
+    "webapp/l01/jsp-demo.jsp"
+  ]
+},
+{
+  "id": "L01-E08",
+  "title": "JavaBeans, EL, and JSTL",
+  "description": "Demonstrates JavaBeans usage, differences between ${} and #{}, and JSTL tags (c:forEach, c:if).",
+  "view": "el-jstl.xhtml",
+  "sources": [
+    "java/cz/vutbr/fit/gja/l01/el/Item.java",
+    "java/cz/vutbr/fit/gja/l01/el/ElDemoBean.java",
+    "webapp/l01/el-jstl.xhtml"
+  ]
+}
+]

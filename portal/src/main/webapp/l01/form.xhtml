@@ -1,0 +1,29 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E02"/>
+
+    <ui:define name="demo">
+        <h:form id="formDemo">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <h3>GET vs POST Request Handling</h3>
+                <p>Submit data using GET or POST to see how parameters are handled safely.</p>
+                
+                <h:inputText value="#{l01ParametersBean.inputText}" placeholder="Enter text here"/>
+                
+                <div style="display:flex; gap:8px;">
+                    <p:commandButton value="Submit GET" action="#{l01ParametersBean.submitGet}" update="log"/>
+                    <p:commandButton value="Submit POST" action="#{l01ParametersBean.submitPost}" update="log"/>
+                </div>
+
+                <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                    <h:outputText value="#{l01ParametersBean.logText}" escape="false"/>
+                </h:panelGroup>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

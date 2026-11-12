@@ -1,0 +1,24 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E01"/>
+
+    <ui:define name="demo">
+        <h:form id="lifecycleForm">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <h3>Servlet Lifecycle Demonstration</h3>
+                <p>Click the button below to trigger the servlet and view its lifecycle events.</p>
+                
+                <p:commandButton value="Call Servlet" action="#{l01LifecycleBean.callServlet}" update="log"/>
+
+                <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                    <h:outputText value="#{l01LifecycleBean.logText}" escape="false"/>
+                </h:panelGroup>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

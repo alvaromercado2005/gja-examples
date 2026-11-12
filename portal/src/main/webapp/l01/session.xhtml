@@ -1,0 +1,29 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E04"/>
+
+    <ui:define name="demo">
+        <h:form id="sessionForm">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <h3>Session and Cookie Management</h3>
+                <p>Manage session state and cookies securely.</p>
+                
+                <h:inputText value="#{l01SessionBean.sessionData}" placeholder="Data to store in session"/>
+                
+                <div style="display:flex; gap:8px;">
+                    <p:commandButton value="Save to Session" action="#{l01SessionBean.saveData}" update="log"/>
+                    <p:commandButton value="Invalidate Session" action="#{l01SessionBean.invalidateSession}" update="log"/>
+                </div>
+
+                <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                    <h:outputText value="#{l01SessionBean.logText}" escape="false"/>
+                </h:panelGroup>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

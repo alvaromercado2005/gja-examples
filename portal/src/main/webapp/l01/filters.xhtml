@@ -1,0 +1,24 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E05"/>
+
+    <ui:define name="demo">
+        <h:form id="filterForm">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <h3>Filters and Listeners Demonstration</h3>
+                <p>Test servlet filters intercepting requests and application lifecycle listeners.</p>
+                
+                <p:commandButton value="Trigger Filter and Listener" action="#{l01FilterBean.triggerFilter}" update="log"/>
+
+                <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                    <h:outputText value="#{l01FilterBean.logText}" escape="false"/>
+                </h:panelGroup>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,24 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E03"/>
+
+    <ui:define name="demo">
+        <h:form id="threadForm">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <h3>Thread Safety and Race Conditions</h3>
+                <p>Simulate concurrent requests to test safe vs unsafe counters under multi-threaded execution.</p>
+                
+                <p:commandButton value="Run Concurrent Requests" action="#{l01ThreadBean.runSimulation}" update="log"/>
+
+                <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                    <h:outputText value="#{l01ThreadBean.logText}" escape="false"/>
+                </h:panelGroup>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
