@@ -1,1 +1,118 @@
-[]
+[
+  {
+    "id": "L03-E01",
+    "title": "Queue versus topic",
+    "slides": "",
+    "level": "basic",
+    "page": "/l03/l03-e01.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/JmsDemoBean.java",
+      "webapp/l03/l03-e01.xhtml"
+    ],
+    "summary": "Send one message to a queue and one to a topic, then compare two consumers.",
+    "keyPoints": [
+      "A queue delivers each message once; a topic publishes to each active subscriber.",
+      "PITFALL: a topic subscriber created after send() misses a non-durable message."
+    ]
+  },
+  {
+    "id": "L03-E02",
+    "title": "The simplified JMS API",
+    "slides": "",
+    "level": "basic",
+    "page": "/l03/l03-e02.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/JmsDemoBean.java",
+      "webapp/l03/l03-e02.xhtml"
+    ],
+    "summary": "Use JMSContext, JMSProducer and JMSConsumer to exchange one message.",
+    "keyPoints": [
+      "The simplified API avoids manual Connection and Session setup.",
+      "PITFALL: an injected JMSContext is container-managed and must not be closed by application code."
+    ]
+  },
+  {
+    "id": "L03-E03",
+    "title": "Asynchronous reception with MessageListener",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l03/l03-e03.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/AsyncQueueListener.java",
+      "java/cz/vutbr/fit/gja/l03/AsyncDemoBean.java",
+      "webapp/l03/l03-e03.xhtml"
+    ],
+    "summary": "Send a message from a web request and observe its later delivery to a message-driven bean.",
+    "keyPoints": [
+      "A message-driven bean receives messages asynchronously through onMessage().",
+      "The message selector isolates this demo from other queue messages.",
+      "PITFALL: setMessageListener is not permitted on a web-container consumer."
+    ]
+  },
+  {
+    "id": "L03-E04",
+    "title": "JMS message types",
+    "slides": "",
+    "level": "basic",
+    "page": "/l03/l03-e04.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/JmsDemoBean.java",
+      "webapp/l03/l03-e04.xhtml"
+    ],
+    "summary": "Send and receive Text, Map, Object, Bytes and Stream messages.",
+    "keyPoints": [
+      "Each message type offers a different body representation.",
+      "PITFALL: reading a null StreamMessage value as primitive char throws NullPointerException."
+    ]
+  },
+  {
+    "id": "L03-E05",
+    "title": "Acknowledgement and transaction rollback",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l03/l03-e05.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/JmsTransactionBean.java",
+      "webapp/l03/l03-e05.xhtml"
+    ],
+    "summary": "Compare AUTO and DUPS_OK modes while observing the effect of a JTA rollback on a queued message.",
+    "keyPoints": [
+      "A message sent in a rolled-back JTA transaction is not delivered.",
+      "DUPS_OK may redeliver in failure scenarios; it does not duplicate every message.",
+      "PITFALL: CLIENT_ACKNOWLEDGE is not a usable session mode in a Jakarta EE web container."
+    ]
+  },
+  {
+    "id": "L03-E06",
+    "title": "Shared durable topic subscription",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l03/l03-e06.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/DurableTopicBean.java",
+      "webapp/l03/l03-e06.xhtml"
+    ],
+    "summary": "Publish while a subscriber is disconnected and receive the retained message after reconnecting.",
+    "keyPoints": [
+      "A durable subscription retains matching topic messages with no active consumer.",
+      "A shared durable subscription can be used without setting a client ID.",
+      "PITFALL: close the consumer before calling unsubscribe()."
+    ]
+  },
+  {
+    "id": "L03-X01",
+    "title": "Exercise: asynchronous JMS consumer",
+    "slides": "",
+    "level": "exercise",
+    "page": "/l03/l03-x01.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l03/exercises/AsyncConsumerExercise.java",
+      "java/cz/vutbr/fit/gja/l03/exercises/solution/AsyncConsumerSolution.java"
+    ],
+    "summary": "Read a JMS text body in onMessage and signal failure so the container can redeliver.",
+    "keyPoints": [
+      "Use Message.getBody(String.class).",
+      "Convert JMSException into a runtime exception for container rollback."
+    ]
+  }
+]
