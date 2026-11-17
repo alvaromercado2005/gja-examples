@@ -1,0 +1,22 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L02-EXT"/>
+    <ui:define name="demo">
+        <h:form>
+            <p>Both services add 2 and 3. REST uses an HTTP URL and plain text here; SOAP exposes an XML operation through a WSDL contract.</p>
+            <table><thead><tr><th>Aspect</th><th>REST</th><th>SOAP</th></tr></thead>
+                <tbody>
+                    <tr><td>Request</td><td>GET URL and query parameters</td><td>XML operation envelope</td></tr>
+                    <tr><td>Result</td><td>Plain text and HTTP status</td><td>Typed XML response</td></tr>
+                    <tr><td>Contract</td><td>Resource and media type</td><td>WSDL service and port</td></tr>
+                    <tr><td>State</td><td>Both demo operations are stateless</td><td>Both demo operations are stateless</td></tr>
+                </tbody>
+            </table>
+            <h:commandButton value="Run both clients" action="#{l02Comparison.run}"/>
+            <h:panelGroup layout="block" styleClass="gja-log">
+                <h:outputText value="#{l02Comparison.result}" style="white-space:pre-wrap"/>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

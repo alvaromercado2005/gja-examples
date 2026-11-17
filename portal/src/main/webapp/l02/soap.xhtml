@@ -1,0 +1,19 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L02-E14"/>
+    <ui:define name="demo">
+        <h:form>
+            <p>Two JAX-WS endpoints implement the same operation with document/literal and RPC/literal bindings.</p>
+            <p>Left <h:inputText value="#{l02SoapClient.left}"/> Right <h:inputText value="#{l02SoapClient.right}"/></p>
+            <p><h:commandButton value="Call document port" action="#{l02SoapClient.callDocument}"/>
+               <h:commandButton value="Call RPC port" action="#{l02SoapClient.callRpc}"/></p>
+            <h:panelGroup layout="block" styleClass="gja-log"><h:outputText value="#{l02SoapClient.result}"/></h:panelGroup>
+        </h:form>
+        <p>Compare the generated contracts:
+            <h:outputLink value="#{request.contextPath}/DocumentCalculatorService?wsdl">Document WSDL</h:outputLink>
+            and <h:outputLink value="#{request.contextPath}/RpcCalculatorService?wsdl">RPC WSDL</h:outputLink>.
+        </p>
+    </ui:define>
+</ui:composition>

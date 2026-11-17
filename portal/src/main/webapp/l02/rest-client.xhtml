@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L02-E12"/>
+    <ui:define name="demo">
+        <h:form>
+            <p>This page calls the REST service through the JAX-RS Client API on the server. Inspect the method, URL, status and body below.</p>
+            <p>Text <h:inputText value="#{l02RestClient.text}"/> ID <h:inputText value="#{l02RestClient.id}"/></p>
+            <p><h:commandButton value="GET all" action="#{l02RestClient.list}"/>
+               <h:commandButton value="POST" action="#{l02RestClient.create}"/>
+               <h:commandButton value="PUT by ID" action="#{l02RestClient.update}"/>
+               <h:commandButton value="DELETE by ID" action="#{l02RestClient.delete}"/></p>
+            <h:panelGroup layout="block" styleClass="gja-log"><h:outputText value="#{l02RestClient.result}" style="white-space:pre-wrap"/></h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>
