@@ -30,6 +30,13 @@
             <artifactId>primefaces</artifactId>
             <classifier>jakarta</classifier>
         </dependency>
+        <!-- Lecture 6 explicitly demonstrates Hibernate APIs; WildFly provides the runtime. -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+            <scope>provided</scope>
+        </dependency>
 
         <!-- Tests -->
         <dependency>
@@ -59,6 +66,12 @@
                 <includes>
                     <include>**/*.java</include>
                 </includes>
+            </resource>
+            <!-- Show the two Java SE examples in the same portal source viewer. -->
+            <resource>
+                <directory>../jpa-se/src/main/java</directory>
+                <targetPath>sources/java</targetPath>
+                <includes><include>**/*.java</include></includes>
             </resource>
             <resource>
                 <directory>src/main/webapp</directory>

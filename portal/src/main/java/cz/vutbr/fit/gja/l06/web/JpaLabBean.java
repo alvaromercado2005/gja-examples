@@ -1,0 +1,178 @@
+package cz.vutbr.fit.gja.l06.web;
+
+import cz.vutbr.fit.gja.l06.model.Customer;
+import cz.vutbr.fit.gja.l06.model.Employee;
+import cz.vutbr.fit.gja.l06.model.Enrollment;
+import cz.vutbr.fit.gja.l06.model.EnrollmentId;
+import cz.vutbr.fit.gja.l06.model.Project;
+import cz.vutbr.fit.gja.l06.model.Registration;
+import cz.vutbr.fit.gja.l06.model.RegistrationId;
+import cz.vutbr.fit.gja.l06.model.Sale;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Named;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
+import jakarta.transaction.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Small, independent live demonstrations of the JPA concepts in lecture 6.
+ * Each public action runs in one transaction and writes its observations to the page.
+ */
+@Named("l06JpaLab")
+@RequestScoped
+@Transactional
+public class JpaLabBean {
+    @PersistenceContext(unitName = "gja")
+    private EntityManager em;
+
+    private String result = "Press Run to see the result.";
+
+    private static String unique(String prefix) {
+        return prefix + "-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    /** L06-E01: a simple generated key, @EmbeddedId and record @IdClass. */
+    public void identity() {
+        Customer customer = new Customer(unique("Customer"));
+        em.persist(customer);
+        EnrollmentId key = new EnrollmentId(customer.getId(), 6L);
+        Enrollment enrollment = new Enrollment(key, "active");
+        em.persist(enrollment);
+        RegistrationId recordKey = new RegistrationId(customer.getId(), 7L);
+        em.persist(new Registration(recordKey.studentId(), recordKey.workshopId(), "registered"));
+        em.flush();
+        result = "@Id generated customer id: " + customer.getId()
+                + "\n@EmbeddedId enrollment key: (" + key.getStudentId() + ", " + key.getCourseId() + ")"
+                + "\nFound by composite key: " + em.find(Enrollment.class, key).getStatus();
+        result += "\n@IdClass record key: (" + recordKey.studentId() + ", " + recordKey.workshopId() + ")"
+                + "\nFound by record key: " + em.find(Registration.class, recordKey).getStatus();
+    }
+
+    /** L06-E03: two finds inside one persistence context have Java identity. */
+    public void context() {
+        Customer original = new Customer(unique("Context"));
+        em.persist(original);
+        em.flush();
+        Long id = original.getId();
+        em.clear(); // Force the first find to load from the database.
+        Customer first = em.find(Customer.class, id);
+        Customer second = em.find(Customer.class, id);
+        boolean same = first == second;
+        boolean beforeDetach = em.contains(first);
+        em.detach(first);
+        result = "Two find() calls return the same object: " + same
+                + "\ncontains() before detach: " + beforeDetach
+                + "\ncontains() after detach: " + em.contains(first)
+                + "\nLook for only one SELECT in the WildFly SQL log.";
+    }
+
+    /** L06-E04: persist, find, detach, merge, refresh and remove. */
+    public void operations() {
+        Customer customer = new Customer(unique("Operations"));
+        em.persist(customer);
+        em.flush();
+        Long id = customer.getId();
+        Customer found = em.find(Customer.class, id);
+        em.detach(found);
+        found.setName("changed while detached");
+        Customer managed = em.merge(found);
+        boolean different = managed != found;
+        em.flush();
+        managed.setName("unflushed change");
+        em.refresh(managed); // Reload the database value, discarding the unflushed change.
+        String refreshed = managed.getName();
+        em.remove(managed);
+        em.flush();
+        result = "persist() id: " + id + "\nfind() returned object: " + (found != null)
+                + "\nmerge() returned a different managed instance: " + different
+                + "\nrefresh() restored: " + refreshed
+                + "\nfind() after remove(): " + em.find(Customer.class, id);
+    }
+
+    /** L06-E05: named, dynamic and native queries, pagination and a bulk update. */
+    public void queries() {
+        String name = unique("Query");
+        em.persist(new Customer(name));
+        em.flush();
+        List<Customer> dynamic = em.createQuery("select c from Customer c where c.name = :name", Customer.class)
+                .setParameter("name", name).setMaxResults(1).getResultList();
+        List<Customer> named = em.createNamedQuery("Customer.byName", Customer.class)
+                .setParameter("name", name).getResultList();
+        Object nativeCount = em.createNativeQuery("select count(*) from gja_customer").getSingleResult();
+        int updated = em.createQuery("update Customer c set c.name = :newName where c.name = :oldName")
+                .setParameter("newName", name + "-updated").setParameter("oldName", name).executeUpdate();
+        em.clear(); // Bulk updates bypass already-managed entity instances.
+        result = "Dynamic query rows: " + dynamic.size() + "\nNamed query rows: " + named.size()
+                + "\nNative SQL total rows: " + nativeCount + "\nBulk update rows: " + updated;
+    }
+
+    /** L06-E07: maintain both Java sides while only the owning side writes each FK. */
+    public void relationships() {
+        Customer customer = new Customer(unique("Buyer"));
+        Sale sale = new Sale(new BigDecimal("24.50"));
+        customer.addSale(sale);
+        em.persist(customer);
+        em.persist(sale);
+        Employee employee = new Employee(unique("Employee"));
+        Project project = new Project(unique("Project"));
+        employee.addProject(project);
+        em.persist(project);
+        em.persist(employee);
+        em.flush();
+        result = "Sale " + sale.getId() + " belongs to customer " + sale.getCustomer().getId()
+                + "\nCustomer.sales contains sale: " + customer.getSales().contains(sale)
+                + "\nEmployee.projects contains project: " + employee.getProjects().contains(project)
+                + "\nProject.employees contains employee: " + project.getEmployees().contains(employee);
+    }
+
+    /** L06-E10: the EntityManager reports whether an instance is currently managed. */
+    public void states() {
+        Customer customer = new Customer(unique("State"));
+        boolean transientState = em.contains(customer);
+        em.persist(customer);
+        boolean persistentState = em.contains(customer);
+        em.flush();
+        em.detach(customer);
+        boolean detachedState = em.contains(customer);
+        Customer merged = em.merge(customer);
+        result = "Transient contains(): " + transientState
+                + "\nPersistent contains(): " + persistentState
+                + "\nDetached contains(): " + detachedState
+                + "\nmerge() returns a managed copy: " + (em.contains(merged) && merged != customer);
+    }
+
+    /** L06-E12: a type-safe criteria query with a filter and sort order. */
+    public void criteria() {
+        String prefix = unique("Criteria");
+        em.persist(new Customer(prefix + "-A"));
+        em.persist(new Customer(prefix + "-B"));
+        em.flush();
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<String> query = cb.createQuery(String.class);
+        Root<Customer> root = query.from(Customer.class);
+        query.select(root.get("name"))
+                .where(cb.like(root.get("name"), prefix + "%"))
+                .orderBy(cb.desc(root.get("name")));
+        result = "CriteriaBuilder result (descending): " + em.createQuery(query).getResultList();
+    }
+
+    /** L06-E13: a parameterized native SQL query that returns entity instances. */
+    public void nativeSql() {
+        String name = unique("Native");
+        em.persist(new Customer(name));
+        em.flush();
+        @SuppressWarnings("unchecked")
+        List<Customer> found = em.createNativeQuery("select * from gja_customer where name = ?1", Customer.class)
+                .setParameter(1, name).getResultList();
+        result = "Native SQL returned " + found.size() + " Customer entity; name=" + found.getFirst().getName();
+    }
+
+    public String getResult() { return result; }
+}

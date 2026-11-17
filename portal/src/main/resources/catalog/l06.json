@@ -1,1 +1,323 @@
-[]
+[
+  {
+    "id": "L06-E01",
+    "title": "Entities and composite identity",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e01.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e01.xhtml",
+      "java/cz/vutbr/fit/gja/l06/model/Enrollment.java",
+      "java/cz/vutbr/fit/gja/l06/model/EnrollmentId.java",
+      "java/cz/vutbr/fit/gja/l06/model/Registration.java",
+      "java/cz/vutbr/fit/gja/l06/model/RegistrationId.java"
+    ],
+    "summary": "Compare a generated @Id, an @EmbeddedId and a record-based @IdClass.",
+    "keyPoints": [
+      "A simple generated ID and an @EmbeddedId identify two persisted objects.",
+      "Hibernate 7 supports a record as @IdClass in this demo.",
+      "PITFALL: a composite key must implement value equality."
+    ]
+  },
+  {
+    "id": "L06-E02",
+    "title": "Generated identifiers",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e02.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/ids/IdGenerationBean.java",
+      "java/cz/vutbr/fit/gja/l06/ids/UserIdGenerator.java",
+      "webapp/l06/l06-e02.xhtml"
+    ],
+    "summary": "Compare IDENTITY, SEQUENCE, UUID and a custom Hibernate identifier generator.",
+    "keyPoints": [
+      "@IdGeneratorType connects a typed annotation to a generator.",
+      "A sequence and a UUID do not require an identity column.",
+      "PITFALL: the demo-only in-memory custom counter must not be used for persistent production data."
+    ]
+  },
+  {
+    "id": "L06-E03",
+    "title": "Persistence context identity",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e03.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e03.xhtml"
+    ],
+    "summary": "Two find() calls for the same key return one Java instance in a persistence context.",
+    "keyPoints": [
+      "The first find loads a row and the second reuses the managed instance.",
+      "PITFALL: detach() removes the object from the persistence context."
+    ]
+  },
+  {
+    "id": "L06-E04",
+    "title": "EntityManager operations",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e04.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e04.xhtml"
+    ],
+    "summary": "Compare persist, find, merge, refresh and remove in one transaction.",
+    "keyPoints": [
+      "merge() returns a managed copy; refresh() discards unflushed changes.",
+      "PITFALL: the detached object passed to merge() remains detached."
+    ]
+  },
+  {
+    "id": "L06-E05",
+    "title": "JPA queries",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e05.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e05.xhtml"
+    ],
+    "summary": "Run dynamic JPQL, a named query, native SQL and a bulk update.",
+    "keyPoints": [
+      "Parameters prevent query-string concatenation; setMaxResults limits rows.",
+      "PITFALL: bulk updates bypass already managed entities."
+    ]
+  },
+  {
+    "id": "L06-E06",
+    "title": "Annotated and XML field mappings",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e06.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/mapping/AnnotatedDocument.java",
+      "java/cz/vutbr/fit/gja/l06/mapping/XmlDocument.java",
+      "webapp/l06/l06-e06.xhtml"
+    ],
+    "summary": "Map fields with annotations and with a standard JPA orm.xml file.",
+    "keyPoints": [
+      "@Column changes the column mapping; @Lob stores large text.",
+      "@Transient excludes a field from persistence.",
+      "PITFALL: basic-field LAZY is a hint and may require bytecode enhancement."
+    ]
+  },
+  {
+    "id": "L06-E07",
+    "title": "Entity relationships",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e07.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e07.xhtml"
+    ],
+    "summary": "Compare an owning @ManyToOne with an inverse @OneToMany and a join table.",
+    "keyPoints": [
+      "Customer-Sale and Employee-Project are shared models for other lectures.",
+      "PITFALL: mappedBy does not own the foreign key."
+    ]
+  },
+  {
+    "id": "L06-E08",
+    "title": "JPA in Java SE",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e08.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/jpase/examples/JpaSeTransactions.java",
+      "java/cz/vutbr/fit/gja/jpase/examples/JpaNote.java"
+    ],
+    "summary": "Bootstrap a RESOURCE_LOCAL persistence unit and commit or roll back EntityTransaction.",
+    "keyPoints": [
+      "Run mvn -pl jpa-se compile exec:java -Dexec.args=L06-E08.",
+      "PITFALL: Java SE transactions must be managed explicitly."
+    ]
+  },
+  {
+    "id": "L06-E09",
+    "title": "Native Hibernate and XML mapping",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e09.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/jpase/examples/HibernateBootstrap.java",
+      "java/cz/vutbr/fit/gja/jpase/examples/NativeXmlNote.java"
+    ],
+    "summary": "Use SessionFactory, Session, Transaction and an hbm.xml mapping in Java SE.",
+    "keyPoints": [
+      "Run mvn -pl jpa-se compile exec:java -Dexec.args=L06-E09.",
+      "PITFALL: hbm.xml is a legacy mapping format in Hibernate 7."
+    ]
+  },
+  {
+    "id": "L06-E10",
+    "title": "Entity states",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e10.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e10.xhtml"
+    ],
+    "summary": "Observe transient, managed and detached states with contains().",
+    "keyPoints": [
+      "persist() manages an object; detach() stops tracking it; merge() returns a managed copy.",
+      "PITFALL: merge() does not reattach the same Java instance."
+    ]
+  },
+  {
+    "id": "L06-E11",
+    "title": "Hibernate Query Language",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e11.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/hql/HqlBean.java",
+      "java/cz/vutbr/fit/gja/l06/hql/CustomerName.java",
+      "webapp/l06/l06-e11.xhtml"
+    ],
+    "summary": "Use Hibernate SelectionQuery and MutationQuery for sorting, DTO projection, aggregation and updates.",
+    "keyPoints": [
+      "HQL names Java entities and properties, not SQL tables.",
+      "A constructor expression can project results into a DTO.",
+      "PITFALL: a bulk mutation bypasses objects already held in the persistence context."
+    ]
+  },
+  {
+    "id": "L06-E12",
+    "title": "CriteriaBuilder queries",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e12.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e12.xhtml"
+    ],
+    "summary": "Build a filtered and sorted query through the Criteria API.",
+    "keyPoints": [
+      "CriteriaBuilder composes predicates and order without writing JPQL text.",
+      "PITFALL: the old Hibernate Criteria API is removed; use Jakarta CriteriaBuilder."
+    ]
+  },
+  {
+    "id": "L06-E13",
+    "title": "Native SQL query",
+    "slides": "",
+    "level": "basic",
+    "page": "/l06/l06-e13.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+      "webapp/l06/l06-e13.xhtml"
+    ],
+    "summary": "Run a parameterized native SQL query mapped back to Customer.",
+    "keyPoints": [
+      "Mapping an SQL result to an entity lets the EntityManager track it.",
+      "PITFALL: SQL table names are database-specific, unlike JPQL entity names."
+    ]
+  },
+  {
+    "id": "L06-E14",
+    "title": "First- and second-level cache",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e14.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/cache/CachedNote.java",
+      "java/cz/vutbr/fit/gja/l06/cache/CacheBean.java",
+      "webapp/l06/l06-e14.xhtml"
+    ],
+    "summary": "Compare first-level identity, second-level cache hits, query cache hits and a BYPASS database read.",
+    "keyPoints": [
+      "The persistence context is the first-level cache.",
+      "An entity marked @Cacheable can be loaded from the second-level cache.",
+      "PITFALL: clear() does not evict the second-level cache."
+    ]
+  },
+  {
+    "id": "L06-E15",
+    "title": "Hibernate Interceptor callbacks",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l06/l06-e15.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/interceptor/TraceInterceptor.java",
+      "java/cz/vutbr/fit/gja/l06/interceptor/InterceptorBean.java",
+      "webapp/l06/l06-e15.xhtml"
+    ],
+    "summary": "Trace per-session callbacks for persist, load, dirty flush and remove.",
+    "keyPoints": [
+      "An Interceptor can observe persistence operations for one Session.",
+      "Callbacks should not change the entity state unless intentional.",
+      "PITFALL: old EmptyInterceptor examples use outdated methods."
+    ]
+  },
+  {
+    "id": "L06-EXT",
+    "title": "The N plus one query problem",
+    "slides": "",
+    "level": "extended",
+    "page": "/l06/l06-ext.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/nplusone/NPlusOneService.java",
+      "java/cz/vutbr/fit/gja/l06/nplusone/NPlusOneBean.java",
+      "webapp/l06/l06-ext.xhtml"
+    ],
+    "summary": "Count SQL statements for lazy collection traversal and for a JOIN FETCH query.",
+    "keyPoints": [
+      "A lazy loop may run one extra SELECT per parent row.",
+      "JOIN FETCH loads the selected association in one query.",
+      "PITFALL: LAZY does not by itself prevent N plus one queries."
+    ]
+  },
+  {
+    "id": "L06-X01",
+    "title": "Exercise: bidirectional relationship",
+    "slides": "",
+    "level": "exercise",
+    "page": "/l06/l06-x01.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/exercises/CustomerSaleExercise.java",
+      "java/cz/vutbr/fit/gja/l06/exercises/solution/CustomerSaleSolution.java"
+    ],
+    "summary": "Add mappedBy on the inverse side and @JoinColumn on the owning side.",
+    "keyPoints": [
+      "Sale.customer owns the foreign key.",
+      "Keep both Java references in sync."
+    ]
+  },
+  {
+    "id": "L06-X02",
+    "title": "Exercise: three HQL queries",
+    "slides": "",
+    "level": "exercise",
+    "page": "/l06/l06-x02.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/exercises/HqlExercise.java",
+      "java/cz/vutbr/fit/gja/l06/exercises/solution/HqlSolution.java"
+    ],
+    "summary": "Write a filtered order, a grouped count and an amount filter in HQL.",
+    "keyPoints": [
+      "Use entity properties rather than SQL column names.",
+      "Bind :prefix and :minimum as parameters."
+    ]
+  },
+  {
+    "id": "L06-X03",
+    "title": "Exercise: predict entity states",
+    "slides": "",
+    "level": "exercise",
+    "page": "/l06/l06-x03.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l06/exercises/StateExercise.java",
+      "java/cz/vutbr/fit/gja/l06/exercises/solution/StateSolution.java"
+    ],
+    "summary": "Predict contains() across new, persist, detach and merge.",
+    "keyPoints": [
+      "The original instance remains detached after merge.",
+      "The returned copy is managed."
+    ]
+  }
+]
