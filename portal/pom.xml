@@ -74,6 +74,16 @@
                 <includes><include>**/*.java</include></includes>
             </resource>
             <resource>
+                <directory>src/main/wsdl</directory>
+                <targetPath>sources/wsdl</targetPath>
+                <includes><include>**/*.wsdl</include></includes>
+            </resource>
+            <resource>
+                <directory>${project.build.directory}/generated-sources/wsimport</directory>
+                <targetPath>sources/generated</targetPath>
+                <includes><include>**/*.java</include></includes>
+            </resource>
+            <resource>
                 <directory>src/main/webapp</directory>
                 <targetPath>sources/webapp</targetPath>
                 <includes>
@@ -87,6 +97,34 @@
         </resources>
 
         <plugins>
+            <!-- Regenerate the two typed SOAP clients from checked-in WSDLs at build time. -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>4.0.5</version>
+                <executions>
+                    <execution>
+                        <id>document-client</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/wsdl</wsdlDirectory>
+                            <wsdlFiles><wsdlFile>DocumentCalculatorService.wsdl</wsdlFile></wsdlFiles>
+                            <packageName>cz.vutbr.fit.gja.l02.soap.generated.document</packageName>
+                            <wsdlLocation>http://127.0.0.1:8080/gja/DocumentCalculatorService?wsdl</wsdlLocation>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>rpc-client</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/wsdl</wsdlDirectory>
+                            <wsdlFiles><wsdlFile>RpcCalculatorService.wsdl</wsdlFile></wsdlFiles>
+                            <packageName>cz.vutbr.fit.gja.l02.soap.generated.rpc</packageName>
+                            <wsdlLocation>http://127.0.0.1:8080/gja/RpcCalculatorService?wsdl</wsdlLocation>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>

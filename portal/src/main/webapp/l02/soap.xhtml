@@ -15,5 +15,7 @@
             <h:outputLink value="#{request.contextPath}/DocumentCalculatorService?wsdl">Document WSDL</h:outputLink>
             and <h:outputLink value="#{request.contextPath}/RpcCalculatorService?wsdl">RPC WSDL</h:outputLink>.
         </p>
+        <p>Metro's <code>wsimport</code> generates the typed client classes from the checked-in WSDLs
+           during <code>mvn -pl portal generate-sources</code>. Inspect those classes below.</p>
     </ui:define>
 </ui:composition>

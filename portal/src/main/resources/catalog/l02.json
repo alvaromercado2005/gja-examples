@@ -79,13 +79,17 @@
       "java/cz/vutbr/fit/gja/l02/soap/DocumentCalculator.java",
       "java/cz/vutbr/fit/gja/l02/soap/RpcCalculator.java",
       "java/cz/vutbr/fit/gja/l02/soap/SoapClientBean.java",
+      "wsdl/DocumentCalculatorService.wsdl",
+      "wsdl/RpcCalculatorService.wsdl",
+      "generated/cz/vutbr/fit/gja/l02/soap/generated/document/DocumentCalculatorService.java",
+      "generated/cz/vutbr/fit/gja/l02/soap/generated/rpc/RpcCalculatorService.java",
       "webapp/l02/soap.xhtml"
     ],
-    "summary": "Compare document/literal and RPC/literal SOAP endpoints, their generated WSDLs and a typed JAX-WS client.",
+    "summary": "Compare document/literal and RPC/literal SOAP endpoints, their WSDLs and clients generated with wsimport.",
     "keyPoints": [
       "@WebService publishes the endpoint and its WSDL.",
-      "Service.create loads a WSDL and getPort creates a typed client.",
-      "PITFALL: service and port QNames must match the published WSDL."
+      "Metro wsimport generates typed service and port classes from the WSDLs during the Maven build.",
+      "PITFALL: regenerate the client if the WSDL contract changes."
     ]
   },
   {

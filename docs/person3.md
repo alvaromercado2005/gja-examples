@@ -16,7 +16,9 @@ mvn -pl jpa-se compile exec:java -Dexec.args=L06-E09
 
 Open `http://localhost:8080/gja` for the portal. REST resources are under
 `/gja/api`; the SOAP WSDLs are `/gja/DocumentCalculatorService?wsdl` and
-`/gja/RpcCalculatorService?wsdl`.
+`/gja/RpcCalculatorService?wsdl`. The WSDL snapshots in `portal/src/main/wsdl`
+are compiled by Metro's `wsimport` Maven plugin during `generate-sources`;
+the SOAP page calls the generated service and port classes.
 
 ## Exercises
 

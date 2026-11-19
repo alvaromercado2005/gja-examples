@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="https://gja.fit.vutbr.cz/examples/soap" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="RpcCalculatorService" targetNamespace="https://gja.fit.vutbr.cz/examples/soap">
+  <wsdl:message name="add">
+    <wsdl:part name="left" type="xsd:int">
+    </wsdl:part>
+    <wsdl:part name="right" type="xsd:int">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addResponse">
+    <wsdl:part name="return" type="xsd:int">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="RpcCalculator">
+    <wsdl:operation name="add">
+      <wsdl:input message="tns:add" name="add">
+    </wsdl:input>
+      <wsdl:output message="tns:addResponse" name="addResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RpcCalculatorServiceSoapBinding" type="tns:RpcCalculator">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="add">
+      <soap:operation soapAction="" style="rpc"/>
+      <wsdl:input name="add">
+        <soap:body namespace="https://gja.fit.vutbr.cz/examples/soap" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="addResponse">
+        <soap:body namespace="https://gja.fit.vutbr.cz/examples/soap" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RpcCalculatorService">
+    <wsdl:port binding="tns:RpcCalculatorServiceSoapBinding" name="RpcCalculatorPort">
+      <soap:address location="http://127.0.0.1:8080/gja/RpcCalculatorService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

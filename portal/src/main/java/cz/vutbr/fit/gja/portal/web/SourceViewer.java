@@ -70,7 +70,8 @@ public class SourceViewer {
         if (path.endsWith(".java")) {
             return "java";
         }
-        if (path.endsWith(".xhtml") || path.endsWith(".xml") || path.endsWith(".jsp") || path.endsWith(".html")) {
+        if (path.endsWith(".xhtml") || path.endsWith(".xml") || path.endsWith(".wsdl")
+                || path.endsWith(".jsp") || path.endsWith(".html")) {
             return "xml";
         }
         if (path.endsWith(".json")) {
