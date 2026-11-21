@@ -1,0 +1,100 @@
+<!--
+  L04-E02 - Stateful Session Bean: shopping cart.
+  Add items, remove them, then press Checkout to trigger @Remove and watch @PreDestroy.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E02"/>
+
+    <ui:define name="demo">
+        <h:form id="cartForm">
+
+            <!-- Active cart panel — hidden after checkout -->
+            <ui:fragment rendered="#{not l04CartDemoBean.checkedOut}">
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <p:inputText id="itemInput"
+                                 value="#{l04CartDemoBean.newItem}"
+                                 placeholder="Item name (e.g. Coffee)"
+                                 style="width:200px"/>
+                    <p:commandButton id="addBtn"
+                                     value="Add item"
+                                     action="#{l04CartDemoBean.addItem}"
+                                     update="cartPanel lifecycleLog"
+                                     icon="pi pi-plus"/>
+                    <p:commandButton id="removeBtn"
+                                     value="Remove last"
+                                     action="#{l04CartDemoBean.removeLast}"
+                                     update="cartPanel lifecycleLog"
+                                     icon="pi pi-minus"
+                                     disabled="#{l04CartDemoBean.cartEmpty}"/>
+                    <p:commandButton id="checkoutBtn"
+                                     value="Checkout (@Remove)"
+                                     action="#{l04CartDemoBean.checkout}"
+                                     update="cartForm"
+                                     icon="pi pi-check"
+                                     styleClass="ui-button-success"
+                                     disabled="#{l04CartDemoBean.cartEmpty}"/>
+                </div>
+
+                <!-- Cart contents -->
+                <h:panelGroup id="cartPanel" layout="block" style="margin-top:14px;">
+                    <h:outputText value="Cart is empty — add an item above."
+                                  styleClass="gja-muted"
+                                  rendered="#{l04CartDemoBean.cartEmpty}"/>
+                    <ul rendered="#{not l04CartDemoBean.cartEmpty}">
+                        <ui:repeat value="#{l04CartDemoBean.items}" var="it">
+                            <li>#{it}</li>
+                        </ui:repeat>
+                    </ul>
+                </h:panelGroup>
+            </ui:fragment>
+
+            <!-- Post-checkout message -->
+            <ui:fragment rendered="#{l04CartDemoBean.checkedOut}">
+                <p:message severity="info"
+                           summary="#{l04CartDemoBean.checkoutMessage}"
+                           style="display:block; margin-bottom:10px;"/>
+                <p class="gja-muted">
+                    The @Stateful bean has been destroyed (see lifecycle log below).
+                    Reload the page to start a new cart.
+                </p>
+            </ui:fragment>
+
+            <!-- Lifecycle log — always visible -->
+            <h:panelGroup id="lifecycleLog" layout="block" styleClass="gja-log"
+                          style="margin-top:12px;">
+                <h:outputText value="Lifecycle events will appear here as you interact with the cart."
+                              styleClass="gja-muted"
+                              rendered="#{empty l04CartDemoBean.lifecycleLogText}"/>
+                <h:outputText value="#{l04CartDemoBean.lifecycleLogText}"
+                              rendered="#{not empty l04CartDemoBean.lifecycleLogText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>How @Stateful differs from @Stateless</h2>
+            <p>
+                The container creates one <code>@Stateful</code> instance per client and
+                keeps it alive between calls. Fields like the item list survive across
+                requests because it is always the same Java object serving you.
+                Compare this with <code>@Stateless</code> (L04-E01) where any pool instance
+                could serve any request.
+            </p>
+            <p>
+                When the container needs memory it may <em>passivate</em> the bean: it
+                serialises it to disk (<code>@PrePassivate</code>) and brings it back when
+                needed (<code>@PostActivate</code>). That is why all fields must be
+                serialisable.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>
