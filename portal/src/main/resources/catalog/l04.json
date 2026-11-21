@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "L04-E01",
+    "title": "Stateless Session Bean and the instance pool",
+    "slides": "",
+    "level": "basic",
+    "page": "/l04/stateless-pool.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/pool/PoolBean.java",
+      "java/cz/vutbr/fit/gja/l04/pool/PoolDemoBean.java",
+      "webapp/l04/stateless-pool.xhtml"
+    ],
+    "summary": "WildFly keeps a pool of @Stateless instances and may dispatch consecutive calls to different instances. Because a stateless bean holds no conversational state, this is safe and transparent to the caller.",
+    "keyPoints": [
+      "Each call to a @Stateless bean is dispatched to a free pool instance; when it returns the instance goes back to the pool.",
+      "Consecutive calls from the same client may be served by different instances — the identity hash codes in the log reveal this.",
+      "PITFALL: never store per-client data in an instance field of a @Stateless bean. It will be shared with other clients or lost between calls."
+    ]
+  }
+]
