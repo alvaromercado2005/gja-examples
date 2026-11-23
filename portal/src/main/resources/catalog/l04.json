@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "L04-E07",
+    "title": "Message-Driven Bean (MDB): asynchronous JMS consumer",
+    "slides": "20",
+    "level": "intermediate",
+    "page": "/l04/mdb.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/mdb/MdbMessageStore.java",
+      "java/cz/vutbr/fit/gja/l04/mdb/GjaQueueMdb.java",
+      "java/cz/vutbr/fit/gja/l04/mdb/MdbDemoBean.java",
+      "webapp/l04/mdb.xhtml"
+    ],
+    "summary": "Implements a @MessageDriven bean listening on java:app/jms/GjaQueue and compares the HTTP producer thread against the asynchronous EJB worker thread.",
+    "keyPoints": [
+      "MDBs are stateless, pooled by the container, and invoked asynchronously when messages arrive at the configured JMS queue or topic.",
+      "Clients never call an MDB directly via @EJB — they decouple through JMS destinations.",
+      "PITFALL: throwing a RuntimeException inside onMessage() rolls back the container transaction and causes the broker to repeatedly redeliver the message."
+    ]
+  }
+]
