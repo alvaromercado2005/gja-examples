@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "L04-E12",
+    "title": "JSF immediate=\"true\": skipping validation on Cancel",
+    "slides": "46, 51, 57",
+    "level": "basic",
+    "page": "/l04/jsf-immediate.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/immediate/ImmediatePhaseListener.java",
+      "java/cz/vutbr/fit/gja/l04/immediate/JsfImmediateDemoBean.java",
+      "webapp/l04/jsf-immediate.xhtml"
+    ],
+    "summary": "Demonstrates how immediate=\"true\" on a Cancel button runs its action during Apply Request Values and jumps to Render Response, bypassing required-field validation.",
+    "keyPoints": [
+      "immediate=\"true\" on a UICommand executes its ActionEvent at the end of Phase 2 (Apply Request Values) instead of Phase 5.",
+      "Calling FacesContext.renderResponse() inside an immediate action skips Process Validations, Update Model Values, and Invoke Application.",
+      "PITFALL: on a UIInput component, immediate=\"true\" validates that input earlier (in Phase 2) rather than skipping validation."
+    ]
+  }
+]
