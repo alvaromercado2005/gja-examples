@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "L04-E03",
+    "title": "Singleton Session Bean: startup order and concurrency",
+    "slides": "14",
+    "level": "basic",
+    "page": "/l04/singleton.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/singleton/SecondaryBean.java",
+      "java/cz/vutbr/fit/gja/l04/singleton/PrimaryBean.java",
+      "java/cz/vutbr/fit/gja/l04/singleton/SingletonDemoBean.java",
+      "webapp/l04/singleton.xhtml"
+    ],
+    "summary": "Demonstrates a single shared EJB instance per JVM, eager initialization with @Startup, deterministic boot order with @DependsOn, and container-managed @Lock(READ/WRITE) concurrency.",
+    "keyPoints": [
+      "A @Singleton EJB has only one instance per JVM shared by every user and session.",
+      "@Startup initializes the bean at deployment time, and @DependsOn(\"SecondaryBean\") forces SecondaryBean to initialize first.",
+      "PITFALL: under default container-managed concurrency, every business method defaults to @Lock(LockType.WRITE) — annotate read-only methods with @Lock(LockType.READ) so readers do not block each other."
+    ]
+  }
+]
