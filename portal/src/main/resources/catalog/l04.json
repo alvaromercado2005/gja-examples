@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "L04-E11",
+    "title": "JSF Validation: skipping model update and action phases",
+    "slides": "47, 51, 66",
+    "level": "basic",
+    "page": "/l04/jsf-validation.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/validation/ValidationPhaseListener.java",
+      "java/cz/vutbr/fit/gja/l04/validation/JsfValidationDemoBean.java",
+      "webapp/l04/jsf-validation.xhtml"
+    ],
+    "summary": "Combines declarative <f:validateLength> and a custom validator method with a PhaseListener to prove that validation errors skip Update Model Values and Invoke Application.",
+    "keyPoints": [
+      "Standard validators (<f:validateLength>, <f:validateLongRange>) and custom validators run in Phase 3 (Process Validations).",
+      "When validation fails, JSF jumps straight from Phase 3 to Phase 6 (Render Response).",
+      "PITFALL: because Phase 4 (Update Model Values) is skipped on error, the backing bean property retains its previous valid value rather than the rejected input."
+    ]
+  }
+]
