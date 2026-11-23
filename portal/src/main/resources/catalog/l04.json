@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "L04-E04",
+    "title": "@Local vs @Remote: pass-by-reference vs pass-by-value",
+    "slides": "16-17",
+    "level": "basic",
+    "page": "/l04/local-remote.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/localremote/Payload.java",
+      "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessor.java",
+      "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessorLocal.java",
+      "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessorRemote.java",
+      "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessorBean.java",
+      "java/cz/vutbr/fit/gja/l04/localremote/LocalRemoteDemoBean.java",
+      "webapp/l04/local-remote.xhtml"
+    ],
+    "summary": "Invokes the same @Stateless EJB through its @Local and @Remote business interfaces to prove that @Local passes object references while @Remote serializes a deep copy.",
+    "keyPoints": [
+      "@Local calls run in the same JVM with no serialization overhead and pass parameters by reference.",
+      "@Remote calls support remote JVMs and always pass parameters by value (serialize + deserialize).",
+      "PITFALL: all parameters and return types of a @Remote interface must implement Serializable, or the call fails at runtime."
+    ]
+  }
+]
