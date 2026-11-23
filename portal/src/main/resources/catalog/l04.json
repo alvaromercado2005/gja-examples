@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "L04-E10",
+    "title": "Jakarta Faces Lifecycle: tracing all 6 phases",
+    "slides": "44-51",
+    "level": "basic",
+    "page": "/l04/jsf-lifecycle.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/lifecycle/LifecycleTrackerListener.java",
+      "java/cz/vutbr/fit/gja/l04/lifecycle/JsfLifecycleDemoBean.java",
+      "webapp/l04/jsf-lifecycle.xhtml"
+    ],
+    "summary": "Uses a JSF PhaseListener to log beforePhase and afterPhase across all six lifecycle phases, pinpointing exactly when bean setters and action methods execute.",
+    "keyPoints": [
+      "Bean setters run in Phase 4 (Update Model Values), whereas action methods run in Phase 5 (Invoke Application).",
+      "Attaching <f:phaseListener> inside a view traces only that page without polluting global faces-config.xml.",
+      "PITFALL: on an initial GET request (non-postback), JSF skips phases 2-5 and jumps directly from Restore View to Render Response."
+    ]
+  }
+]
