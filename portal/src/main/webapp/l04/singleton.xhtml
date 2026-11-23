@@ -1,0 +1,66 @@
+<!--
+  L04-E03 - Singleton Session Bean: startup order and concurrency.
+  Shows @Startup + @DependsOn initialization log and @Lock(READ/WRITE) access.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E03"/>
+
+    <ui:define name="demo">
+        <h:form id="singletonForm">
+
+            <div class="gja-box">
+                <strong>Singleton JVM instance:</strong>
+                <code>@#{l04SingletonDemoBean.singletonInstanceId}</code>
+                — Shared counter value:
+                <strong><h:outputText id="counterVal" value="#{l04SingletonDemoBean.counter}"/></strong>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+                <p:inputText id="callerInput"
+                             value="#{l04SingletonDemoBean.callerName}"
+                             placeholder="Caller label (e.g. Client-1)"
+                             style="width:200px"/>
+                <p:commandButton id="writeBtn"
+                                 value="Increment (@Lock WRITE)"
+                                 action="#{l04SingletonDemoBean.increment}"
+                                 update="counterVal accessLog"
+                                 icon="pi pi-lock"/>
+                <p:commandButton id="readBtn"
+                                 value="Refresh value (@Lock READ)"
+                                 update="counterVal accessLog"
+                                 icon="pi pi-eye"
+                                 styleClass="ui-button-secondary"/>
+            </div>
+
+            <!-- Startup and concurrency log -->
+            <h:panelGroup id="accessLog" layout="block" styleClass="gja-log" style="margin-top:12px;">
+                <h:outputText value="#{l04SingletonDemoBean.accessLogText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>Startup ordering and locking in @Singleton</h2>
+            <p>
+                Unlike <code>@Stateless</code> (pooled instances) or <code>@Stateful</code>
+                (one instance per client), a <code>@Singleton</code> bean has a single shared
+                instance for the entire application. Adding <code>@Startup</code> forces the
+                container to instantiate it during deployment instead of waiting for the first call.
+            </p>
+            <p>
+                When multiple startup singletons depend on each other, <code>@DependsOn("SecondaryBean")</code>
+                ensures <code>SecondaryBean</code> runs its <code>@PostConstruct</code> before
+                <code>PrimaryBean</code> initializes.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>
