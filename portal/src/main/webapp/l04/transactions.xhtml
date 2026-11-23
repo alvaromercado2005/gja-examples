@@ -1,0 +1,100 @@
+<!--
+  L04-E05 - Container-Managed Transactions (CMT) propagation matrix.
+  Interactive table testing all 6 TransactionAttributeType values with and without an active TX.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E05"/>
+
+    <ui:define name="demo">
+        <h:form id="txForm">
+
+            <div style="margin-bottom:12px;">
+                <p:commandButton id="runAllBtn"
+                                 value="Run all 12 combinations"
+                                 action="#{l04TransactionsDemoBean.runAll}"
+                                 update="txTable txLog"
+                                 icon="pi pi-play"/>
+            </div>
+
+            <h:panelGroup id="txTable" layout="block">
+                <table class="gja-table">
+                    <thead>
+                        <tr>
+                            <th>@TransactionAttribute</th>
+                            <th>Caller has NO TX</th>
+                            <th>Caller HAS active TX (TX1)</th>
+                            <th>Specification rule</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ui:repeat value="#{l04TransactionsDemoBean.rows}" var="r">
+                            <tr>
+                                <td><code>#{r.attribute}</code></td>
+                                <td>
+                                    <p:commandButton value="Test"
+                                                     action="#{l04TransactionsDemoBean.testWithoutTx(r)}"
+                                                     update=":txForm:txTable :txForm:txLog"
+                                                     styleClass="ui-button-sm ui-button-secondary"
+                                                     style="margin-right:8px;"/>
+                                    <h:outputText value="#{r.withoutTxResult}"
+                                                  rendered="#{not r.withoutTxError}"/>
+                                    <h:outputText value="#{r.withoutTxResult}"
+                                                  rendered="#{r.withoutTxError}"
+                                                  style="color:#c0392b; font-weight:600;"/>
+                                </td>
+                                <td>
+                                    <p:commandButton value="Test"
+                                                     action="#{l04TransactionsDemoBean.testWithTx(r)}"
+                                                     update=":txForm:txTable :txForm:txLog"
+                                                     styleClass="ui-button-sm"
+                                                     style="margin-right:8px;"/>
+                                    <h:outputText value="#{r.withTxResult}"
+                                                  rendered="#{not r.withTxError}"/>
+                                    <h:outputText value="#{r.withTxResult}"
+                                                  rendered="#{r.withTxError}"
+                                                  style="color:#c0392b; font-weight:600;"/>
+                                </td>
+                                <td class="gja-muted">#{r.specRule}</td>
+                            </tr>
+                        </ui:repeat>
+                    </tbody>
+                </table>
+            </h:panelGroup>
+
+            <h:panelGroup id="txLog" layout="block" styleClass="gja-log" style="margin-top:12px;">
+                <h:outputText value="Click 'Run all 12 combinations' or test an individual cell to inspect JTA transaction IDs."
+                              styleClass="gja-muted"
+                              rendered="#{empty l04TransactionsDemoBean.traceLogText}"/>
+                <h:outputText value="#{l04TransactionsDemoBean.traceLogText}"
+                              rendered="#{not empty l04TransactionsDemoBean.traceLogText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>Container-Managed vs. Bean-Managed Transactions</h2>
+            <p>
+                By default, EJBs use <strong>Container-Managed Transactions (CMT)</strong>:
+                the container starts, propagates, suspends, or rolls back JTA transactions
+                automatically around business method calls based on <code>@TransactionAttribute</code>.
+                If no annotation is specified, <code>TransactionAttributeType.REQUIRED</code> applies.
+            </p>
+            <p>
+                For fine-grained manual control across non-JDBC resources, a bean can opt into
+                <strong>Bean-Managed Transactions (BMT)</strong> via
+                <code>@TransactionManagement(TransactionManagementType.BEAN)</code> and inject
+                <code>UserTransaction</code> (<code>begin()</code> / <code>commit()</code> /
+                <code>rollback()</code>).
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

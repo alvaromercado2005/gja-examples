@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "L04-E05",
+    "title": "EJB Transactions: propagation attributes matrix",
+    "slides": "27-29",
+    "level": "intermediate",
+    "page": "/l04/transactions.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/transactions/CalleeTxBean.java",
+      "java/cz/vutbr/fit/gja/l04/transactions/CallerTxBean.java",
+      "java/cz/vutbr/fit/gja/l04/transactions/TxMatrixRow.java",
+      "java/cz/vutbr/fit/gja/l04/transactions/TransactionsDemoBean.java",
+      "webapp/l04/transactions.xhtml"
+    ],
+    "summary": "Interactive 6x2 propagation matrix testing REQUIRED, REQUIRES_NEW, MANDATORY, SUPPORTS, NOT_SUPPORTED, and NEVER both with and without an active JTA transaction.",
+    "keyPoints": [
+      "REQUIRED is the default @TransactionAttribute on every CMT EJB method.",
+      "REQUIRES_NEW and NOT_SUPPORTED suspend the caller's active transaction until the callee returns.",
+      "MANDATORY throws EJBTransactionRequiredException without a TX, whereas NEVER throws EJBException if a TX is active.",
+      "PITFALL: calling another method on 'this' inside the same EJB bypasses the container proxy, so @TransactionAttribute on the inner method has no effect."
+    ]
+  }
+]
