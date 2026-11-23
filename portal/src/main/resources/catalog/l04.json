@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "L04-E15",
+    "title": "JSF value vs. binding: data vs. UIComponent instance",
+    "slides": "57, 64",
+    "level": "basic",
+    "page": "/l04/jsf-binding.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/binding/JsfBindingDemoBean.java",
+      "webapp/l04/jsf-binding.xhtml"
+    ],
+    "summary": "Binds a single h:inputText using both value (the String data) and binding (the HtmlInputText UIComponent object) to inspect and programmatically style the component.",
+    "keyPoints": [
+      "value=\"#{...}\" binds only the underlying model property, keeping the backing bean decoupled from JSF UI classes.",
+      "binding=\"#{...}\" injects the actual UIComponent instance from the view tree so Java code can inspect or mutate it.",
+      "PITFALL: UIComponent is not Serializable and belongs to a single request tree — always keep binding properties on a @RequestScoped bean."
+    ]
+  }
+]
