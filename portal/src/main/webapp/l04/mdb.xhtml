@@ -1,0 +1,85 @@
+<!--
+  L04-E07 - Message-Driven Bean (MDB) consuming from JMS queue java:app/jms/GjaQueue.
+  Sends a JMS TextMessage and displays asynchronous consumption on MDB worker threads.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E07"/>
+
+    <ui:define name="demo">
+        <h:form id="mdbForm">
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <p:inputText id="msgInput"
+                             value="#{l04MdbDemoBean.messageText}"
+                             placeholder="Message payload for GjaQueue"
+                             style="width:260px"/>
+
+                <p:commandButton id="sendBtn"
+                                 value="Send to GjaQueue"
+                                 action="#{l04MdbDemoBean.sendMessage}"
+                                 update="producerLog mdbLog"
+                                 icon="pi pi-send"/>
+
+                <p:commandButton id="refreshBtn"
+                                 value="Refresh MDB inbox"
+                                 update="mdbLog"
+                                 icon="pi pi-refresh"
+                                 styleClass="ui-button-secondary"/>
+
+                <p:commandButton id="clearBtn"
+                                 value="Clear logs"
+                                 action="#{l04MdbDemoBean.clearLogs}"
+                                 update="producerLog mdbLog"
+                                 icon="pi pi-trash"
+                                 styleClass="ui-button-secondary"/>
+            </div>
+
+            <h3 style="margin:14px 0 4px; font-size:14px; color:var(--gja-accent);">
+                1. Synchronous Producer Log (HTTP request thread)
+            </h3>
+            <h:panelGroup id="producerLog" layout="block" styleClass="gja-log">
+                <h:outputText value="No messages sent yet."
+                              styleClass="gja-muted"
+                              rendered="#{empty l04MdbDemoBean.producerLogText}"/>
+                <h:outputText value="#{l04MdbDemoBean.producerLogText}"
+                              rendered="#{not empty l04MdbDemoBean.producerLogText}"/>
+            </h:panelGroup>
+
+            <h3 style="margin:14px 0 4px; font-size:14px; color:var(--gja-accent);">
+                2. Asynchronous MDB Consumer Log (@MessageDriven on java:app/jms/GjaQueue)
+            </h3>
+            <h:panelGroup id="mdbLog" layout="block" styleClass="gja-log">
+                <h:outputText value="Waiting for messages (click 'Refresh MDB inbox' if delivery arrived slightly after render)..."
+                              styleClass="gja-muted"
+                              rendered="#{empty l04MdbDemoBean.mdbLogText}"/>
+                <h:outputText value="#{l04MdbDemoBean.mdbLogText}"
+                              rendered="#{not empty l04MdbDemoBean.mdbLogText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>How Message-Driven Beans work in Jakarta EE</h2>
+            <p>
+                A <strong>Message-Driven Bean (MDB)</strong> is a stateless, transaction-aware
+                enterprise bean that acts as an asynchronous JMS event listener[cite: 22]. Unlike Session
+                Beans, clients never obtain a reference to an MDB; instead, they send messages to a
+                JMS destination (<code>java:app/jms/GjaQueue</code>) and the EJB container dispatches
+                each message to <code>onMessage(Message)</code> using a pooled MDB instance[cite: 22].
+            </p>
+            <p>
+                Compare the thread names in both logs above: the producer runs on WildFly's HTTP
+                worker thread, whereas the MDB runs on a separate asynchronous JMS/EJB pool thread.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

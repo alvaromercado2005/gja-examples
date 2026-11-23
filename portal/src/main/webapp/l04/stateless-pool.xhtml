@@ -1,0 +1,55 @@
+<!--
+  L04-E01 - Stateless Session Bean and the instance pool.
+  Press "Call 5 times" and watch the identity hash codes in the log.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E01"/>
+
+    <ui:define name="demo">
+        <h:form id="poolForm">
+            <!-- A single button triggers 5 consecutive EJB calls on the server.
+                 update="log" means only the log panel is re-rendered via Ajax,
+                 so the page does not reload (this is a @RequestScoped bean anyway). -->
+            <p:commandButton id="callBtn"
+                             value="Call 5 times"
+                             action="#{l04PoolDemoBean.callMultipleTimes}"
+                             update="log"
+                             icon="pi pi-play"/>
+
+            <!-- .gja-log is the shared monospace log style defined by the leader. -->
+            <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                <h:outputText value="#{l04PoolDemoBean.logText}"
+                              rendered="#{l04PoolDemoBean.called}"/>
+                <h:outputText value="Press the button to start the demo."
+                              rendered="#{not l04PoolDemoBean.called}"
+                              styleClass="gja-muted"/>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>How the EJB pool works</h2>
+            <p>
+                The container creates a fixed number of <code>@Stateless</code> instances at startup
+                (the <em>pool</em>). Each incoming call is dispatched to a free instance; when the
+                method returns the instance goes back to the pool. Because no instance holds
+                per-client state, any instance can serve any client — that is the contract of
+                <code>@Stateless</code>.
+            </p>
+            <p>
+                The identity hash code printed above is a lightweight proxy for object identity.
+                If you see the same value every time, the container happened to reuse the same
+                instance (the pool had only one idle instance at that moment). Try clicking rapidly
+                in two browser tabs at the same time to see different values.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

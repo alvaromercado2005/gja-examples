@@ -1,0 +1,64 @@
+<!--
+  L04-E04 - @Local vs @Remote business interfaces.
+  Compares pass-by-reference (@Local) and pass-by-value (@Remote) on a mutable object.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E04"/>
+
+    <ui:define name="demo">
+        <h:form id="localRemoteForm">
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <p:inputText id="labelInput"
+                             value="#{l04LocalRemoteDemoBean.initialLabel}"
+                             placeholder="Initial payload label"
+                             style="width:200px"/>
+                <p:commandButton id="localBtn"
+                                 value="Call @Local (by reference)"
+                                 action="#{l04LocalRemoteDemoBean.invokeLocal}"
+                                 update="callLog"
+                                 icon="pi pi-link"/>
+                <p:commandButton id="remoteBtn"
+                                 value="Call @Remote (by value)"
+                                 action="#{l04LocalRemoteDemoBean.invokeRemote}"
+                                 update="callLog"
+                                 icon="pi pi-clone"
+                                 styleClass="ui-button-secondary"/>
+            </div>
+
+            <h:panelGroup id="callLog" layout="block" styleClass="gja-log" style="margin-top:12px;">
+                <h:outputText value="Click @Local or @Remote to compare object identity hashes and mutation."
+                              styleClass="gja-muted"
+                              rendered="#{empty l04LocalRemoteDemoBean.logText}"/>
+                <h:outputText value="#{l04LocalRemoteDemoBean.logText}"
+                              rendered="#{not empty l04LocalRemoteDemoBean.logText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>Why @Local and @Remote behave differently</h2>
+            <p>
+                A <code>@Local</code> interface is used when client and EJB run inside the
+                same JVM. The container passes object references directly, avoiding network and
+                serialization overhead — which also means any mutation inside the EJB changes
+                the caller's object.
+            </p>
+            <p>
+                A <code>@Remote</code> interface supports distributed clients across JVMs.
+                To preserve location transparency, the container serializes and deserializes
+                all arguments and return values (<strong>pass-by-value</strong>), even when
+                called locally.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>
