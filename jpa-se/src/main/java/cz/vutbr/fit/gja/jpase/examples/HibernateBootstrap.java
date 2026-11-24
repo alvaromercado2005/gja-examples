@@ -24,6 +24,8 @@ public final class HibernateBootstrap {
                 Transaction transaction = session.beginTransaction();
                 try {
                     session.persist(new NativeNote("native Hibernate"));
+                    // PITFALL: hbm.xml is a legacy mapping format in Hibernate 7; new code maps
+                    // entities with annotations or a standard orm.xml.
                     session.persist(new NativeXmlNote("mapped by hbm.xml"));
                     transaction.commit();
                 } catch (RuntimeException ex) {

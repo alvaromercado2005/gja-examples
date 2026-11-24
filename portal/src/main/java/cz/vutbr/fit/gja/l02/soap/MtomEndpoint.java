@@ -14,6 +14,8 @@ import jakarta.xml.ws.soap.MTOM;
  */
 @WebService(serviceName = "MtomService", portName = "MtomPort",
         targetNamespace = "https://gja.fit.vutbr.cz/examples/soap")
+// PITFALL: base64Binary in the WSDL alone does not mean MTOM - without @MTOM the
+// bytes are sent inline as base64 text (about 33% larger).
 @MTOM(enabled = true, threshold = 0)
 public class MtomEndpoint {
     @WebMethod

@@ -48,6 +48,8 @@ public class RestClientBean implements Serializable {
                 default -> throw new IllegalArgumentException(method);
             };
             try (response) {
+                // PITFALL: a 404 or 500 still returns a Response - check getStatus() before
+                // treating the body as a valid note.
                 String responseBody = response.hasEntity() ? response.readEntity(String.class) : "(empty body)";
                 result = method + " " + url + "\nHTTP " + response.getStatus()
                         + "\nLocation: " + response.getHeaderString("Location") + "\n" + responseBody;

@@ -1,6 +1,12 @@
 package cz.vutbr.fit.gja.l06.exercises;
 
-/** L06-X02: write three HQL queries against the shared Customer and Sale entities. */
+/**
+ * <b>L06-X02 - Exercise: HQL queries</b>
+ * <p><b>Task:</b> write three HQL queries against the shared Customer and Sale entities.</p>
+ * <p><b>Check your solution:</b> remove @Disabled from
+ * {@code src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest} and run mvn -pl portal test.</p>
+ * <p><b>Sample solution:</b> exercises.solution.HqlSolution</p>
+ */
 public final class HqlExercise {
     private HqlExercise() { }
 

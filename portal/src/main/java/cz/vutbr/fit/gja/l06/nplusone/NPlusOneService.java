@@ -28,6 +28,8 @@ public class NPlusOneService {
         List<Customer> customers = em.createQuery(
                         "select c from Customer c where c.name like :pattern", Customer.class)
                 .setParameter("pattern", prefix + "%").getResultList();
+        // PITFALL: LAZY does not prevent N+1 - it only delays it: each getSales() here
+        // runs one extra SELECT per customer. JOIN FETCH below uses a single query.
         return customers.stream().mapToInt(c -> c.getSales().size()).sum();
     }
 

@@ -4,7 +4,13 @@ import jakarta.jms.Message;
 import jakarta.jms.MessageListener;
 import java.util.function.Consumer;
 
-/** L03-X01: finish the callback used by a container-managed asynchronous consumer. */
+/**
+ * <b>L03-X01 - Exercise: asynchronous consumer</b>
+ * <p><b>Task:</b> finish the onMessage() callback used by a container-managed asynchronous consumer, including its error handling.</p>
+ * <p><b>Check your solution:</b> remove @Disabled from
+ * {@code src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest} and run mvn -pl portal test.</p>
+ * <p><b>Sample solution:</b> exercises.solution.AsyncConsumerSolution</p>
+ */
 public class AsyncConsumerExercise implements MessageListener {
     private final Consumer<String> inbox;
 

@@ -39,6 +39,8 @@ public class DurableTopicBean {
             try (JMSConsumer reconnected = context.createSharedDurableConsumer(topic, subscription, selector)) {
                 received = reconnected.receiveBody(String.class, 2000);
             }
+            // PITFALL: close the durable consumer before unsubscribe(), otherwise the
+            // subscription is still active and unsubscribe() fails.
             context.unsubscribe(subscription);
             result = "Consumer disconnected before send().\nReceived after reconnect: " + received
                     + "\nSubscription removed with unsubscribe().";
