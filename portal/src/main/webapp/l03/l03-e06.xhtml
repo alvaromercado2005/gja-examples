@@ -1,0 +1,13 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L03-E06"/>
+    <ui:define name="demo">
+        <h:form>
+            <p>A shared durable subscription stays registered while its consumer is closed. The message is published during that gap.</p>
+            <h:commandButton value="Run" action="#{l03Durable.run}"/>
+            <h:panelGroup layout="block" styleClass="gja-log"><h:outputText value="#{l03Durable.result}" style="white-space:pre-wrap"/></h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

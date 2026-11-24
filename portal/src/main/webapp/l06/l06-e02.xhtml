@@ -1,0 +1,13 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L06-E02"/>
+    <ui:define name="demo">
+        <h:form>
+            <p>Persist four entities and compare their IDENTITY, SEQUENCE, UUID and custom IDs.</p>
+            <h:commandButton value="Run" action="#{l06Ids.run}"/>
+            <h:panelGroup layout="block" styleClass="gja-log"><h:outputText value="#{l06Ids.result}" style="white-space:pre-wrap"/></h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

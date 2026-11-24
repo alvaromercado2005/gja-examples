@@ -1,0 +1,15 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L02-E11"/>
+    <ui:define name="demo">
+        <p>Open the links and compare the three JSON fields returned by the same resource method.</p>
+        <ul>
+            <li><h:outputLink value="#{request.contextPath}/api/parameters/book">Path only</h:outputLink></li>
+            <li><h:outputLink value="#{request.contextPath}/api/parameters/book?language=en">Path and query</h:outputLink></li>
+            <li><h:outputLink value="#{request.contextPath}/api/parameters/book;edition=2?language=en">Path, matrix and query</h:outputLink></li>
+        </ul>
+        <p><code>/book;edition=2?language=en</code> uses a semicolon for the matrix parameter and a question mark for the query parameter.</p>
+    </ui:define>
+</ui:composition>

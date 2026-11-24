@@ -1,6 +1,8 @@
 package cz.vutbr.fit.gja.jpase;
 
 import cz.vutbr.fit.gja.jpase.smoke.SmokeCheck;
+import cz.vutbr.fit.gja.jpase.examples.JpaSeTransactions;
+import cz.vutbr.fit.gja.jpase.examples.HibernateBootstrap;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -23,8 +25,8 @@ public final class Launcher {
 
     static {
         EXAMPLES.put("SMOKE", SmokeCheck::run); // checks that JPA + H2 work; delete when real examples exist
-        // EXAMPLES.put("L06-E08", JpaInJavaSe::run);
-        // EXAMPLES.put("L06-E09", HibernateNativeBootstrap::run);
+        EXAMPLES.put("L06-E08", JpaSeTransactions::run);
+        EXAMPLES.put("L06-E09", HibernateBootstrap::run);
     }
 
     private Launcher() {

@@ -1,0 +1,10 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L06-E08"/>
+    <ui:define name="demo">
+        <p>This Java SE example runs from the terminal, outside WildFly.</p>
+        <p><code>mvn -pl jpa-se compile exec:java -Dexec.args=L06-E08</code></p>
+        <p>Inspect the transaction output and the source code below.</p>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,15 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L02-E15"/>
+    <ui:define name="demo">
+        <h:form enctype="multipart/form-data">
+            <p>Select a file of up to 1 MB. The JAX-WS client enables MTOM and sends its bytes to the SOAP endpoint.</p>
+            <h:inputFile value="#{l02Mtom.file}"/>
+            <h:commandButton value="Send file" action="#{l02Mtom.send}"/>
+            <h:panelGroup layout="block" styleClass="gja-log"><h:outputText value="#{l02Mtom.result}" style="white-space:pre-wrap"/></h:panelGroup>
+        </h:form>
+        <p><h:outputLink value="#{request.contextPath}/MtomService?wsdl">Inspect the MTOM WSDL</h:outputLink></p>
+    </ui:define>
+</ui:composition>
