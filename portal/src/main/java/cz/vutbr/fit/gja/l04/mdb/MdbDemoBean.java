@@ -44,7 +44,8 @@ public class MdbDemoBean implements Serializable {
         String payload = (messageText == null || messageText.isBlank())
                 ? "Ping message" : messageText.trim();
 
-        jmsContext.createProducer().send(gjaQueue, payload);
+        // The property must match the messageSelector of GjaQueueMdb (the queue is shared).
+        jmsContext.createProducer().setProperty("gjaDemo", "L04-E07").send(gjaQueue, payload);
         producerLog.add("Producer thread [" + Thread.currentThread().getName()
                 + "] sent -> \"" + payload + "\"");
     }
