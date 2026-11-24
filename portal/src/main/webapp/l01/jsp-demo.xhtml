@@ -1,0 +1,22 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E07"/>
+
+    <ui:define name="demo">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <h3>JSP Internals and Syntax</h3>
+            <p>Demonstrates JSP directives, declarations, scriptlets, expressions, and their translation into servlets.</p>
+            
+            <p>Click the button below to open the standalone JSP demonstration page:</p>
+            
+            <h:outputLink value="jsp-demo.jsp" styleClass="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" style="padding: 10px 20px; text-decoration: none; width: fit-content;">
+                <h:outputText value="Open JSP Demo Page" styleClass="ui-button-text"/>
+            </h:outputLink>
+        </div>
+    </ui:define>
+</ui:composition>

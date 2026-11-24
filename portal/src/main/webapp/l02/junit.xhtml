@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L02-E02"/>
+
+    <ui:define name="demo">
+        <h:form>
+            <h3>JUnit 5 Core Features</h3>
+            <p>Demonstrates assertions, fixtures (@BeforeEach, @AfterEach), and parameterized tests.</p>
+            <p><b>Try it:</b> Run <code>mvn test</code> or <code>mvn package</code> in your terminal to execute all unit tests successfully.</p>
+        </h:form>
+    </ui:define>
+</ui:composition>

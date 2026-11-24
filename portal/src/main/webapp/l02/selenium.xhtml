@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L02-E04"/>
+
+    <ui:define name="demo">
+        <h:form>
+            <h3>End-to-End Acceptance Testing with Selenium</h3>
+            <p>Automates a real web browser to interact with the portal, fill out forms, and verify results.</p>
+            <p><b>PITFALL:</b> Needs browser drivers and an active server instance; executed via the <code>-Pit</code> Maven profile.</p>
+        </h:form>
+    </ui:define>
+</ui:composition>

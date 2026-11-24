@@ -12,6 +12,7 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <!-- Entities used by the examples. Add yours here. -->
         <class>cz.vutbr.fit.gja.jpase.smoke.SmokeNote</class>
+        <class>cz.vutbr.fit.gja.jpase.examples.JpaNote</class>
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:gja;DB_CLOSE_DELAY=-1"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>

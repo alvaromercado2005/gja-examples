@@ -1,1 +1,250 @@
-[]
+[
+  {
+    "id": "L02-E01",
+    "title": "Test Levels",
+    "slides": "1-10",
+    "level": "basic",
+    "page": "/l02/test-levels.xhtml",
+    "sources": [
+      "webapp/l02/test-levels.xhtml"
+    ],
+    "summary": "Explains unit, integration, system, and acceptance testing levels.",
+    "keyPoints": [
+      "Unit tests isolate single components.",
+      "PITFALL: Do not rely on external databases or networks in pure unit tests."
+    ]
+  },
+  {
+    "id": "L02-E02",
+    "title": "JUnit 5 Testing",
+    "slides": "11-20",
+    "level": "basic",
+    "page": "/l02/junit.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/junit/Calculator.java",
+      "webapp/l02/junit.xhtml"
+    ],
+    "summary": "Demonstrates JUnit 5 assertions, fixtures, parameterized tests, and suites.",
+    "keyPoints": [
+      "Use @BeforeEach and @AfterEach for test fixtures.",
+      "PITFALL: Tests must pass successfully during mvn package execution."
+    ]
+  },
+  {
+    "id": "L02-E03",
+    "title": "Arquillian and ShrinkWrap",
+    "slides": "21-30",
+    "level": "intermediate",
+    "page": "/l02/arquillian.xhtml",
+    "sources": [
+      "webapp/l02/arquillian.xhtml"
+    ],
+    "summary": "Integration testing inside a container using Arquillian and ShrinkWrap.",
+    "keyPoints": [
+      "PITFALL: Requires a running container, so it must be placed in a separate Maven profile (-Pit)."
+    ]
+  },
+  {
+    "id": "L02-E04",
+    "title": "Selenium Browser Testing",
+    "slides": "31-39",
+    "level": "intermediate",
+    "page": "/l02/selenium.xhtml",
+    "sources": [
+      "webapp/l02/selenium.xhtml"
+    ],
+    "summary": "End-to-end acceptance testing automating a web browser with Selenium.",
+    "keyPoints": [
+      "PITFALL: Requires browser drivers and a running server; run under the -Pit profile."
+    ]
+  },
+  {
+    "id": "L02-E05",
+    "title": "Maven Lifecycles and Scopes",
+    "slides": "40-50",
+    "level": "basic",
+    "page": "/l02/maven.xhtml",
+    "sources": [
+      "webapp/l02/maven.xhtml"
+    ],
+    "summary": "Explains Maven build lifecycles, phases, dependency scopes, and plugins.",
+    "keyPoints": [
+      "Understand dependency scopes: compile, provided, runtime, test.",
+      "PITFALL: 'provided' dependencies are not transitive and must be supplied by the container."
+    ]
+  },
+  {
+    "id": "L02-E06",
+    "title": "CDI: Injection Order and Scopes",
+    "slides": "51-60",
+    "level": "intermediate",
+    "page": "/l02/cdi-order.xhtml",
+    "sources": [
+      "webapp/l02/cdi-order.xhtml"
+    ],
+    "summary": "Shows lifecycle order: constructor -> field injection -> @PostConstruct.",
+    "keyPoints": [
+      "Injected fields are null inside the constructor.",
+      "PITFALL: Do initialization requiring injected beans inside @PostConstruct, never in the constructor."
+    ]
+  },
+  {
+    "id": "L02-E10",
+    "title": "REST CRUD with JAX-RS",
+    "slides": "",
+    "level": "basic",
+    "page": "/l02/rest-crud.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/rest/NoteResource.java",
+      "java/cz/vutbr/fit/gja/l02/rest/Note.java",
+      "webapp/l02/rest-crud.xhtml"
+    ],
+    "summary": "Create, read, update and delete an in-memory note through a JSON REST resource.",
+    "keyPoints": [
+      "@Path and HTTP method annotations map requests to Java methods.",
+      "POST returns 201 with a Location header; DELETE returns 204.",
+      "PITFALL: blank input returns 400 and an unknown ID returns 404."
+    ]
+  },
+  {
+    "id": "L02-E11",
+    "title": "Path, query and matrix parameters",
+    "slides": "",
+    "level": "basic",
+    "page": "/l02/rest-parameters.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/rest/ParameterResource.java",
+      "webapp/l02/rest-parameters.xhtml"
+    ],
+    "summary": "Compare three ways to pass data in a REST URL.",
+    "keyPoints": [
+      "@PathParam reads a path segment; @QueryParam reads the query string.",
+      "@MatrixParam reads a semicolon parameter attached to a path segment.",
+      "PITFALL: a matrix parameter does not use the query string separator ?."
+    ]
+  },
+  {
+    "id": "L02-E12",
+    "title": "Calling REST with the JAX-RS client",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l02/rest-client.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/rest/RestClientBean.java",
+      "webapp/l02/rest-client.xhtml"
+    ],
+    "summary": "Send HTTP requests through ClientBuilder and inspect status, headers and body.",
+    "keyPoints": [
+      "The client targets a URL and sends a request with a selected media type.",
+      "Close Response and Client after reading the body.",
+      "PITFALL: a server error should be inspected by status, not treated as a valid note."
+    ]
+  },
+  {
+    "id": "L02-E13",
+    "title": "JAXB object and XML round trip",
+    "slides": "",
+    "level": "basic",
+    "page": "/l02/jaxb.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/xml/Student.java",
+      "java/cz/vutbr/fit/gja/l02/xml/JaxbBean.java",
+      "webapp/l02/jaxb.xhtml"
+    ],
+    "summary": "Marshal an annotated Student object to XML and unmarshal it back.",
+    "keyPoints": [
+      "@XmlRootElement defines the XML root name.",
+      "Marshaller writes XML; Unmarshaller reconstructs a Java object.",
+      "PITFALL: the JAXB model needs a no-argument constructor."
+    ]
+  },
+  {
+    "id": "L02-E14",
+    "title": "JAX-WS document and RPC SOAP",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l02/soap.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/soap/DocumentCalculator.java",
+      "java/cz/vutbr/fit/gja/l02/soap/RpcCalculator.java",
+      "java/cz/vutbr/fit/gja/l02/soap/SoapClientBean.java",
+      "wsdl/DocumentCalculatorService.wsdl",
+      "wsdl/RpcCalculatorService.wsdl",
+      "generated/cz/vutbr/fit/gja/l02/soap/generated/document/DocumentCalculatorService.java",
+      "generated/cz/vutbr/fit/gja/l02/soap/generated/rpc/RpcCalculatorService.java",
+      "webapp/l02/soap.xhtml"
+    ],
+    "summary": "Compare document/literal and RPC/literal SOAP endpoints, their WSDLs and clients generated with wsimport.",
+    "keyPoints": [
+      "@WebService publishes the endpoint and its WSDL.",
+      "Metro wsimport generates typed service and port classes from the WSDLs during the Maven build.",
+      "PITFALL: regenerate the client if the WSDL contract changes."
+    ]
+  },
+  {
+    "id": "L02-E15",
+    "title": "Binary SOAP with MTOM",
+    "slides": "",
+    "level": "intermediate",
+    "page": "/l02/mtom.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/soap/MtomEndpoint.java",
+      "java/cz/vutbr/fit/gja/l02/soap/MtomClientBean.java",
+      "webapp/l02/mtom.xhtml"
+    ],
+    "summary": "Send a small uploaded file as binary data through a JAX-WS service with MTOM enabled.",
+    "keyPoints": [
+      "@MTOM enables binary optimization on the endpoint.",
+      "The client enables MTOMFeature when creating the port.",
+      "PITFALL: base64Binary in a WSDL does not by itself mean MTOM is enabled."
+    ]
+  },
+  {
+    "id": "L02-EXT",
+    "title": "REST versus SOAP",
+    "slides": "",
+    "level": "extended",
+    "page": "/l02/comparison.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/rest/CalculatorResource.java",
+      "java/cz/vutbr/fit/gja/l02/ComparisonBean.java",
+      "webapp/l02/comparison.xhtml"
+    ],
+    "summary": "Call REST and SOAP clients side by side and compare their contracts and payloads.",
+    "keyPoints": [
+      "REST uses HTTP methods and resource URLs; SOAP uses operations described by WSDL.",
+      "The REST response exposes an HTTP status; SOAP returns the typed operation result.",
+      "PITFALL: SOAP and REST are not interchangeable wire formats."
+    ]
+  },
+  {
+    "id": "L02-X01",
+    "title": "Testing and CDI Exercise",
+    "slides": "71-75",
+    "level": "exercise",
+    "page": "/l02/exercise.xhtml",
+    "sources": [
+      "webapp/l02/exercise.xhtml"
+    ],
+    "summary": "Complete the missing assertions in JUnit tests and CDI lifecycle hooks.",
+    "keyPoints": [
+      "Fill in the TODOs to get the tests passing."
+    ]
+  },
+  {
+    "id": "L02-X10",
+    "title": "Exercise: complete a REST resource",
+    "slides": "",
+    "level": "exercise",
+    "page": "/l02/l02-x10.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l02/exercises/RestResourceExercise.java",
+      "java/cz/vutbr/fit/gja/l02/exercises/solution/RestResourceSolution.java"
+    ],
+    "summary": "Add GET and POST mappings, a path parameter and a text body to a notes resource.",
+    "keyPoints": [
+      "Fill the method annotations and implementation in RestResourceExercise.",
+      "Enable Person3ExerciseTest after completing the TODOs."
+    ]
+  }
+]

@@ -70,10 +70,10 @@
             <h2>How Message-Driven Beans work in Jakarta EE</h2>
             <p>
                 A <strong>Message-Driven Bean (MDB)</strong> is a stateless, transaction-aware
-                enterprise bean that acts as an asynchronous JMS event listener[cite: 22]. Unlike Session
+                enterprise bean that acts as an asynchronous JMS event listener. Unlike Session
                 Beans, clients never obtain a reference to an MDB; instead, they send messages to a
                 JMS destination (<code>java:app/jms/GjaQueue</code>) and the EJB container dispatches
-                each message to <code>onMessage(Message)</code> using a pooled MDB instance[cite: 22].
+                each message to <code>onMessage(Message)</code> using a pooled MDB instance.
             </p>
             <p>
                 Compare the thread names in both logs above: the producer runs on WildFly's HTTP

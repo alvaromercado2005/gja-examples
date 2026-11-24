@@ -7,8 +7,7 @@
 </head>
 <body>
     <h2>L01-E01: Servlet Lifecycle Example</h2>
-    <p>Click the link below to invoke the servlet and watch how it behaves in the server logs:</p>
-    <a href="${pageContext.request.contextPath}/l01/lifecycle" target="_blank">Run Servlet Lifecycle</a>
+    <p>Click the link below to invoke the servlet and see the response of the servlet:</p>
+    <a href="${pageContext.request.contextPath}/l01/hello" target="_blank">Run Servlet Lifecycle</a>
 </body>
 </html>
-```[cite: 8, 64, 70]

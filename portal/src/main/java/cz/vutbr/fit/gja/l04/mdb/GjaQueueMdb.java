@@ -33,9 +33,13 @@ import jakarta.jms.TextMessage;
  */
 // LEGACY: Older EJB 3.0 examples used @MessageDriven(mappedName = "QuestionQueue").
 // Jakarta EE 10 standardizes portable activationConfig properties with destinationLookup.
+// PITFALL: an MDB without a messageSelector takes EVERY message of the queue. GjaQueue is
+// shared with the lecture 3 demos, so without the selector this MDB "steals" their messages
+// and their synchronous receive() returns null. MdbDemoBean sets the matching property.
 @MessageDriven(activationConfig = {
         @ActivationConfigProperty(propertyName = "destinationLookup", propertyValue = "java:app/jms/GjaQueue"),
-        @ActivationConfigProperty(propertyName = "destinationType", propertyValue = "jakarta.jms.Queue")
+        @ActivationConfigProperty(propertyName = "destinationType", propertyValue = "jakarta.jms.Queue"),
+        @ActivationConfigProperty(propertyName = "messageSelector", propertyValue = "gjaDemo = 'L04-E07'")
 })
 public class GjaQueueMdb implements MessageListener {
 

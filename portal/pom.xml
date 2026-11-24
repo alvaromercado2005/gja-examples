@@ -30,12 +30,63 @@
             <artifactId>primefaces</artifactId>
             <classifier>jakarta</classifier>
         </dependency>
+        <!-- Lecture 6 explicitly demonstrates Hibernate APIs; WildFly provides the runtime. -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+            <scope>provided</scope>
+        </dependency>
 
-        <!-- Tests -->
+        <!-- Tests: JUnit 5 explicit modules -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
+            <artifactId>junit-jupiter-api</artifactId>
             <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Arquillian JUnit 5 Container Integration -->
+        <dependency>
+            <groupId>org.jboss.arquillian.junit5</groupId>
+            <artifactId>arquillian-junit5-container</artifactId>
+            <version>1.7.1.Final</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Arquillian Weld Embedded Container (Required for local/embedded execution) -->
+        <dependency>
+            <groupId>org.jboss.arquillian.container</groupId>
+            <artifactId>arquillian-weld-embedded</artifactId>
+            <version>4.0.1.Final</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ShrinkWrap API for creating micro-archives -->
+        <dependency>
+            <groupId>org.jboss.shrinkwrap.resolver</groupId>
+            <artifactId>shrinkwrap-resolver-impl-maven</artifactId>
+            <version>3.3.1</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- CDI API 4.1 (Required for InvokerBuilder in tests) -->
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <version>4.1.0</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -60,6 +111,22 @@
                     <include>**/*.java</include>
                 </includes>
             </resource>
+            <!-- Show the two Java SE examples in the same portal source viewer. -->
+            <resource>
+                <directory>../jpa-se/src/main/java</directory>
+                <targetPath>sources/java</targetPath>
+                <includes><include>**/*.java</include></includes>
+            </resource>
+            <resource>
+                <directory>src/main/wsdl</directory>
+                <targetPath>sources/wsdl</targetPath>
+                <includes><include>**/*.wsdl</include></includes>
+            </resource>
+            <resource>
+                <directory>${project.build.directory}/generated-sources/wsimport</directory>
+                <targetPath>sources/generated</targetPath>
+                <includes><include>**/*.java</include></includes>
+            </resource>
             <resource>
                 <directory>src/main/webapp</directory>
                 <targetPath>sources/webapp</targetPath>
@@ -74,6 +141,34 @@
         </resources>
 
         <plugins>
+            <!-- Regenerate the two typed SOAP clients from checked-in WSDLs at build time. -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>4.0.5</version>
+                <executions>
+                    <execution>
+                        <id>document-client</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/wsdl</wsdlDirectory>
+                            <wsdlFiles><wsdlFile>DocumentCalculatorService.wsdl</wsdlFile></wsdlFiles>
+                            <packageName>cz.vutbr.fit.gja.l02.soap.generated.document</packageName>
+                            <wsdlLocation>http://127.0.0.1:8080/gja/DocumentCalculatorService?wsdl</wsdlLocation>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>rpc-client</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/wsdl</wsdlDirectory>
+                            <wsdlFiles><wsdlFile>RpcCalculatorService.wsdl</wsdlFile></wsdlFiles>
+                            <packageName>cz.vutbr.fit.gja.l02.soap.generated.rpc</packageName>
+                            <wsdlLocation>http://127.0.0.1:8080/gja/RpcCalculatorService?wsdl</wsdlLocation>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>

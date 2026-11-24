@@ -61,14 +61,14 @@
             <p>
                 During Phase 3 (<strong>Process Validations</strong>), JSF evaluates standard
                 validators such as <code>&lt;f:validateLength&gt;</code> and custom validator
-                methods/classes[cite: 68]. If any validator fails or throws
+                methods/classes. If any validator fails or throws
                 <code>ValidatorException</code>, JSF marks the component invalid, queues a
-                <code>FacesMessage</code>, and calls <code>FacesContext.renderResponse()</code>[cite: 49, 68].
+                <code>FacesMessage</code>, and calls <code>FacesContext.renderResponse()</code>.
             </p>
             <p>
                 As a result, Phase 4 (<strong>Update Model Values</strong>) and Phase 5
                 (<strong>Invoke Application</strong>) are completely bypassed, guaranteeing that
-                backing bean properties never hold unvalidated data[cite: 49, 53].
+                backing bean properties never hold unvalidated data.
             </p>
         </section>
     </ui:define>

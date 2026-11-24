@@ -1,0 +1,13 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+    <ui:param name="exampleId" value="L03-E05"/>
+    <ui:define name="demo">
+        <h:form>
+            <p>The first send is rolled back with JTA. The second send commits and is received. The session mode values are shown below.</p>
+            <h:commandButton value="Run" action="#{l03Transactions.run}"/>
+            <h:panelGroup layout="block" styleClass="gja-log"><h:outputText value="#{l03Transactions.result}" style="white-space:pre-wrap"/></h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>
