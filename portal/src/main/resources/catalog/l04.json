@@ -187,5 +187,44 @@
                           "binding=\"#{...}\" injects the actual UIComponent instance from the view tree so Java code can inspect or mutate it.",
                           "PITFALL: UIComponent is not Serializable and belongs to a single request tree ÔÇö always keep binding properties on a @RequestScoped bean."
                       ]
-    }
+    },
+    {
+    "id": "L04-X01",
+    "title": "Exercise: EJB transaction propagation attributes",
+    "slides": "27-29",
+    "level": "exercise",
+    "page": "/l04/exercise-transactions.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/exercises/OrderTransactionService.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/OrderTransactionExercise.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/solution/OrderTransactionSolution.java"
+    ],
+    "summary": "Annotate four EJB business methods with the appropriate @TransactionAttributeType (REQUIRED, REQUIRES_NEW, MANDATORY, NEVER) and verify them with JUnit 5.",
+    "keyPoints": [
+      "REQUIRED joins an existing transaction or creates a new one if none is active.",
+      "REQUIRES_NEW suspends any outer transaction and commits independently.",
+      "MANDATORY requires an active caller transaction, while NEVER forbids any active transaction.",
+      "PITFALL: do not open OrderTransactionSolution before removing @Disabled and running OrderTransactionExerciseTest."
+    ]
+  }
+    },
+    {
+    "id": "L04-X02",
+    "title": "Exercise: JSF lifecycle phases and short-circuiting",
+    "slides": "45-48, 51, 57",
+    "level": "exercise",
+    "page": "/l04/exercise-lifecycle.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/exercises/JsfLifecycleQuiz.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/JsfLifecycleExercise.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/solution/JsfLifecycleSolution.java"
+    ],
+    "summary": "Order the 6 Jakarta Faces lifecycle phases for a normal postback, a validation failure, and an immediate=\"true\" cancel action, verified with JUnit 5.",
+    "keyPoints": [
+      "A standard JSF postback runs 6 phases: RESTORE_VIEW, APPLY_REQUEST_VALUES, PROCESS_VALIDATIONS, UPDATE_MODEL_VALUES, INVOKE_APPLICATION, RENDER_RESPONSE.",
+      "When validation fails in Phase 3, JSF calls renderResponse() and jumps directly to RENDER_RESPONSE without modifying model properties.",
+      "With immediate=\"true\" on a Cancel button, renderResponse() is triggered in Phase 2, skipping validation as well.",
+      "PITFALL: do not open JsfLifecycleSolution before removing @Disabled and running JsfLifecycleExerciseTest."
+    ]
+  }
 ]
