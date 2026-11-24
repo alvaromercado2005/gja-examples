@@ -17,6 +17,10 @@ import jakarta.inject.Named;
 @Named("l01ElBean")
 @RequestScoped
 public class ElDemoBean {
+    // PITFALL: in a Facelets (.xhtml) page ${} in plain text is evaluated at render time just
+    // like #{}; the immediate/deferred difference is visible in JSP and in input components,
+    // which need #{} because they also call the setter on submit.
+    // Also: c:forEach runs when the view is BUILT, before components like h:outputText render.
     private String message = "Hello from CDI Bean via Expression Language!";
     private List<Item> items;
 

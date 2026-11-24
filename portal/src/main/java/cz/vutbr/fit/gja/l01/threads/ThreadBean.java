@@ -45,8 +45,9 @@ public class ThreadBean {
         // Execute concurrent tasks
         for (int i = 0; i < numberOfThreads; i++) {
             executor.submit(() -> {
-                // Non-atomic read-modify-write operation (vulnerable to race condition)
-                unsafeCounter++; 
+                // PITFALL: ++ is read-modify-write (3 steps), not atomic: two threads can read
+                // the same value and one increment is lost.
+                unsafeCounter++;
                 
                 // Thread-safe atomic increment
                 safeCounter.incrementAndGet(); 
@@ -65,8 +66,11 @@ public class ThreadBean {
         StringBuilder sb = new StringBuilder();
         sb.append("<b>Simulation Results (100 concurrent tasks):</b><br/>");
         sb.append("Expected value: 100<br/>");
+        // A race is not guaranteed on every run, so only claim it when an update was really lost.
         sb.append("Unsafe counter value: ").append(unsafeCounter)
-          .append(" <span style='color:red;'>(Race condition occurred!)</span><br/>");
+          .append(unsafeCounter < numberOfThreads
+                  ? " <span style='color:red;'>(Race condition occurred!)</span><br/>"
+                  : " (no update lost this time - run it again)<br/>");
         sb.append("Safe counter value (AtomicInteger): ").append(safeCounter.get());
         
         this.logText = sb.toString();

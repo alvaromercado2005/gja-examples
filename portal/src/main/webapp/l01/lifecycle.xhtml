@@ -8,17 +8,20 @@
     <ui:param name="exampleId" value="L01-E01"/>
 
     <ui:define name="demo">
-        <h:form id="lifecycleForm">
-            <div style="display:flex; flex-direction:column; gap:12px;">
-                <h3>Servlet Lifecycle Demonstration</h3>
-                <p>Click the button below to trigger the servlet and view its lifecycle events.</p>
-                
-                <p:commandButton value="Call Servlet" action="#{l01LifecycleBean.callServlet}" update="log"/>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <h3>Servlet Lifecycle Demonstration</h3>
+            <p>Click the button below to call the servlet. Its HTML response is shown in the box.</p>
 
-                <h:panelGroup id="log" layout="block" styleClass="gja-log">
-                    <h:outputText value="#{l01LifecycleBean.logText}" escape="false"/>
-                </h:panelGroup>
+            <!-- A plain link, not a Faces action: the browser sends a real GET to the servlet
+                 and the response is loaded into the iframe below. -->
+            <a href="#{request.contextPath}/l01/hello" target="l01-e01-out"
+               class="ui-button ui-widget ui-state-default ui-corner-all"
+               style="padding:8px 16px; text-decoration:none; width:fit-content;">Call Servlet</a>
+
+            <div class="gja-log">
+                <iframe name="l01-e01-out" title="Servlet response"
+                        style="width:100%; height:200px; border:0; background:#fff;"></iframe>
             </div>
-        </h:form>
+        </div>
     </ui:define>
 </ui:composition>

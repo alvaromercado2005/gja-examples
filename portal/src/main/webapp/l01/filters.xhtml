@@ -11,13 +11,26 @@
         <h:form id="filterForm">
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <h3>Filters and Listeners Demonstration</h3>
-                <p>Test servlet filters intercepting requests and application lifecycle listeners.</p>
-                
-                <p:commandButton value="Trigger Filter and Listener" action="#{l01FilterBean.triggerFilter}" update="log"/>
+                <p>Test servlet filters intercepting requests and application lifecycle listeners.
+                   Call the servlet, then refresh the log: LoggingFilter wrote one line before and
+                   one after the servlet. Notice it also logs the requests of this very page,
+                   because it is mapped to <code>/l01/*</code>.</p>
 
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <a href="#{request.contextPath}/l01/hello" target="l01-e05-out"
+                       class="ui-button ui-widget ui-state-default ui-corner-all"
+                       style="padding:8px 16px; text-decoration:none;">Trigger Filter (call HelloServlet)</a>
+                    <p:commandButton value="Refresh log" process="@this" update="log"/>
+                </div>
+
+                <!-- AppListener creates the log at startup; LoggingFilter appends to it. -->
                 <h:panelGroup id="log" layout="block" styleClass="gja-log">
-                    <h:outputText value="#{l01FilterBean.logText}" escape="false"/>
+                    <ui:repeat value="#{applicationScope.l01FilterLog.toArray()}" var="line">#{line}
+</ui:repeat>
                 </h:panelGroup>
+
+                <iframe name="l01-e05-out" title="Servlet response"
+                        style="width:100%; height:140px; border:1px solid #ccc; background:#fff;"></iframe>
             </div>
         </h:form>
     </ui:define>

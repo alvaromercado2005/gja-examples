@@ -6,14 +6,15 @@
     "level": "basic",
     "page": "/l01/lifecycle.xhtml",
     "sources": [
-      "java/cz/vutbr/fit/gja/l01/LifecycleServlet.java",
+      "java/cz/vutbr/fit/gja/l01/HelloServlet.java",
       "webapp/l01/lifecycle.xhtml",
       "webapp/l01/lifecycle.jsp"
     ],
     "summary": "Demonstrates servlet lifecycle methods (init, service, destroy) and single instance behavior.",
     "keyPoints": [
       "Servlets are instantiated only once per container.",
-      "Track lifecycle events using the ServletContext."
+      "Track lifecycle events using the ServletContext.",
+      "PITFALL: There is one servlet instance for all requests, so its fields are shared between threads."
     ]
   },
   {
@@ -23,7 +24,7 @@
     "level": "basic",
     "page": "/l01/form.xhtml",
     "sources": [
-      "java/cz/vutbr/fit/gja/l01/ParametersServlet.java",
+      "java/cz/vutbr/fit/gja/l01/parameters/ParametersServlet.java",
       "webapp/l01/form.xhtml",
       "webapp/l01/form.jsp"
     ],
@@ -40,6 +41,7 @@
     "page": "/l01/threads.xhtml",
     "sources": [
       "java/cz/vutbr/fit/gja/l01/threads/ThreadSafetyServlet.java",
+      "java/cz/vutbr/fit/gja/l01/threads/ThreadBean.java",
       "webapp/l01/threads.xhtml",
       "webapp/l01/thread-test.jsp"
     ],

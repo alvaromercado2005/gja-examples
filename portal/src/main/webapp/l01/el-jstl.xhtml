@@ -11,11 +11,11 @@
     <ui:define name="demo">
         <div style="display:flex; flex-direction:column; gap:12px;">
             <h3>JavaBeans, Expression Language (EL), and JSTL</h3>
-            <p>Demonstrates differences between <code>${}</code> (immediate evaluation) and <code>#{}</code> (deferred evaluation), alongside JSTL iteration and conditionals.</p>
+            <p>Demonstrates differences between <code>\${}</code> (immediate evaluation) and <code>\#{}</code> (deferred evaluation), alongside JSTL iteration and conditionals.</p>
             
             <div style="background:#f4f4f4; padding:12px; border-radius:4px; display:flex; flex-direction:column; gap:6px;">
-                <div><strong>Immediate (${}):</strong> ${l01ElBean.message}</div>
-                <div><strong>Deferred (#{...} inside Facelets component):</strong> <h:outputText value="#{l01ElBean.message}" /></div>
+                <div><strong>Immediate (\${}):</strong> ${l01ElBean.message}</div>
+                <div><strong>Deferred (\#{...} inside Facelets component):</strong> <h:outputText value="#{l01ElBean.message}" /></div>
             </div>
 
             <h4>Product Catalog using JSTL (&lt;c:forEach&gt; and &lt;c:if&gt;)</h4>

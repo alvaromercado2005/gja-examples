@@ -11,12 +11,15 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 
+import cz.vutbr.fit.gja.l01.listeners.AppListener;
+
 /**
  * <b>L01-E05 - Servlet Filters and Request Interception</b>
  *
  * <p><b>Demonstrates:</b> Intercepting HTTP requests and responses before they reach servlets or JSPs.</p>
  * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 41-50.</p>
- * <p><b>Try it:</b> Navigate to any /l01/* URL and check the server console or logs to see the filter interception.</p>
+ * <p><b>Try it:</b> Lecture 1 &gt; Filters and Listeners: call the servlet, press "Refresh log"
+ * and see the line written before and the line written after the servlet.</p>
  * <p><b>Pitfall:</b> Always call chain.doFilter(request, response) inside a filter; forgetting it will hang the client request indefinitely.</p>
  */
 @WebFilter(filterName = "LoggingFilter", urlPatterns = {"/l01/*"})
@@ -32,13 +35,17 @@ public class LoggingFilter implements Filter {
             throws IOException, ServletException {
         
         HttpServletRequest httpRequest = (HttpServletRequest) request;
-        System.out.println("[LOGGING FILTER] Requested URL: " + httpRequest.getRequestURI());
+        // Written to the shared log shown on the L01-E05 page (not System.out, which nobody sees).
+        AppListener.log(request.getServletContext(),
+                "[LOGGING FILTER] Requested URL: " + httpRequest.getRequestURI());
 
         // PITFALL: Forgetting to call chain.doFilter() will prevent the request from reaching its destination.
         // Continue the request chain to the target servlet, JSP, or resource
         chain.doFilter(request, response);
-        
-        System.out.println("[LOGGING FILTER] Response sent for: " + httpRequest.getRequestURI());
+
+        // Runs after the servlet has produced the response: a filter wraps the whole call.
+        AppListener.log(request.getServletContext(),
+                "[LOGGING FILTER] Response sent for: " + httpRequest.getRequestURI());
     }
 
     @Override

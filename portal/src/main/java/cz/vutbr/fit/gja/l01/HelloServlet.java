@@ -9,11 +9,28 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+/**
+ * <b>L01-E01 - Servlet Lifecycle and Basic Request Handling</b>
+ *
+ * <p><b>Demonstrates:</b> a servlet mapped with {@code @WebServlet}; the container creates it
+ * once and calls {@code service()} (here {@code doGet()}) for every request.</p>
+ *
+ * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 1-10.</p>
+ *
+ * <p><b>Try it:</b> Lecture 1 &gt; Servlet Lifecycle, press "Call Servlet": the HTML written by
+ * {@code doGet()} appears in the box.</p>
+ *
+ * <p><b>Pitfall:</b> there is only one instance for all requests, so instance fields are shared
+ * between threads (see L01-E03).</p>
+ *
+ * @see jakarta.servlet.http.HttpServlet
+ */
 // Maps this servlet to the URL pattern "/l01/hello"
 @WebServlet(name = "HelloServlet", urlPatterns = {"/l01/hello"})
 public class HelloServlet extends HttpServlet {
 
-    // Handles HTTP GET requests to demonstrate the servlet lifecycle and request processing
+    // PITFALL: doGet() runs on many threads at once on the SAME servlet object - never keep
+    // per-request data in fields of this class; use local variables or the request.
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
