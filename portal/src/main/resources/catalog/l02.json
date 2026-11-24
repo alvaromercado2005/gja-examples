@@ -21,6 +21,7 @@
     "level": "basic",
     "page": "/l02/junit.xhtml",
     "sources": [
+      "java/cz/vutbr/fit/gja/l02/junit/Calculator.java",
       "webapp/l02/junit.xhtml"
     ],
     "summary": "Demonstrates JUnit 5 assertions, fixtures, parameterized tests, and suites.",
