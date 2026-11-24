@@ -13,7 +13,7 @@
         "summary":  "WildFly keeps a pool of @Stateless instances and may dispatch consecutive calls to different instances. Because a stateless bean holds no conversational state, this is safe and transparent to the caller.",
         "keyPoints":  [
                           "Each call to a @Stateless bean is dispatched to a free pool instance; when it returns the instance goes back to the pool.",
-                          "Consecutive calls from the same client may be served by different instances ÔÇö the identity hash codes in the log reveal this.",
+                          "Consecutive calls from the same client may be served by different instances — the identity hash codes in the log reveal this.",
                           "PITFALL: never store per-client data in an instance field of a @Stateless bean. It will be shared with other clients or lost between calls."
                       ]
     },
@@ -28,11 +28,11 @@
                         "java/cz/vutbr/fit/gja/l04/cart/CartDemoBean.java",
                         "webapp/l04/stateful-cart.xhtml"
                     ],
-        "summary":  "A @Stateful EJB keeps its instance fields alive between calls for one specific client. The container may passivate (serialize) the bean to disk and reactivate it ÔÇö @PrePassivate and @PostActivate make this lifecycle visible.",
+        "summary":  "A @Stateful EJB keeps its instance fields alive between calls for one specific client. The container may passivate (serialize) the bean to disk and reactivate it — @PrePassivate and @PostActivate make this lifecycle visible.",
         "keyPoints":  [
                           "One @Stateful instance per client: the same Java object serves every request from that client, so fields survive between calls.",
                           "Always call a @Remove method to free server memory; without it the bean lives until the session times out.",
-                          "@PrePassivate / @PostActivate fire when the container serialises the bean to disk and restores it ÔÇö all fields must be Serializable.",
+                          "@PrePassivate / @PostActivate fire when the container serialises the bean to disk and restores it — all fields must be Serializable.",
                           "PITFALL: calling any method after @Remove throws NoSuchEJBException. Guard the UI with a flag (checkedOut) to prevent this."
                       ]
     },
@@ -52,7 +52,7 @@
         "keyPoints":  [
                           "A @Singleton EJB has only one instance per JVM shared by every user and session.",
                           "@Startup initializes the bean at deployment time, and @DependsOn(\"SecondaryBean\") forces SecondaryBean to initialize first.",
-                          "PITFALL: under default container-managed concurrency, every business method defaults to @Lock(LockType.WRITE) ÔÇö annotate read-only methods with @Lock(LockType.READ) so readers do not block each other."
+                          "PITFALL: under default container-managed concurrency, every business method defaults to @Lock(LockType.WRITE) — annotate read-only methods with @Lock(LockType.READ) so readers do not block each other."
                       ]
     },
     {
@@ -113,7 +113,7 @@
         "summary":  "Implements a @MessageDriven bean listening on java:app/jms/GjaQueue and compares the HTTP producer thread against the asynchronous EJB worker thread.",
         "keyPoints":  [
                           "MDBs are stateless, pooled by the container, and invoked asynchronously when messages arrive at the configured JMS queue or topic.",
-                          "Clients never call an MDB directly via @EJB ÔÇö they decouple through JMS destinations.",
+                          "Clients never call an MDB directly via @EJB — they decouple through JMS destinations.",
                           "PITFALL: throwing a RuntimeException inside onMessage() rolls back the container transaction and causes the broker to repeatedly redeliver the message."
                       ]
     },
@@ -185,7 +185,7 @@
         "keyPoints":  [
                           "value=\"#{...}\" binds only the underlying model property, keeping the backing bean decoupled from JSF UI classes.",
                           "binding=\"#{...}\" injects the actual UIComponent instance from the view tree so Java code can inspect or mutate it.",
-                          "PITFALL: UIComponent is not Serializable and belongs to a single request tree ÔÇö always keep binding properties on a @RequestScoped bean."
+                          "PITFALL: UIComponent is not Serializable and belongs to a single request tree — always keep binding properties on a @RequestScoped bean."
                       ]
     },
     {

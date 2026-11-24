@@ -74,14 +74,14 @@
                 (<strong>Invoke Application</strong>), which can never be reached if Phase 3
                 (<strong>Process Validations</strong>) fails. Setting <code>immediate="true"</code>
                 on a command component moves its event processing to Phase 2
-                (<strong>Apply Request Values</strong>)[cite: 59].
+                (<strong>Apply Request Values</strong>).
             </p>
             <p>
                 When the Cancel action calls <code>FacesContext.renderResponse()</code>, JSF skips
                 validation, model updates, and normal action invocation, jumping straight to
-                <strong>Render Response</strong>[cite: 48, 53]. Note that on an input component
+                <strong>Render Response</strong>. Note that on an input component
                 (<code>UIInput</code>), <code>immediate="true"</code> means the opposite: that
-                input is converted and validated <em>earlier</em> (in Phase 2 instead of Phase 3)[cite: 59].
+                input is converted and validated <em>earlier</em> (in Phase 2 instead of Phase 3).
             </p>
         </section>
     </ui:define>
