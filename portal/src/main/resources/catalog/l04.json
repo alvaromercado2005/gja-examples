@@ -187,5 +187,24 @@
                           "binding=\"#{...}\" injects the actual UIComponent instance from the view tree so Java code can inspect or mutate it.",
                           "PITFALL: UIComponent is not Serializable and belongs to a single request tree ÔÇö always keep binding properties on a @RequestScoped bean."
                       ]
-    }
+    },
+    {
+    "id": "L04-X01",
+    "title": "Exercise: EJB transaction propagation attributes",
+    "slides": "27-29",
+    "level": "exercise",
+    "page": "/l04/exercise-transactions.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/exercises/OrderTransactionService.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/OrderTransactionExercise.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/solution/OrderTransactionSolution.java"
+    ],
+    "summary": "Annotate four EJB business methods with the appropriate @TransactionAttributeType (REQUIRED, REQUIRES_NEW, MANDATORY, NEVER) and verify them with JUnit 5.",
+    "keyPoints": [
+      "REQUIRED joins an existing transaction or creates a new one if none is active.",
+      "REQUIRES_NEW suspends any outer transaction and commits independently.",
+      "MANDATORY requires an active caller transaction, while NEVER forbids any active transaction.",
+      "PITFALL: do not open OrderTransactionSolution before removing @Disabled and running OrderTransactionExerciseTest."
+    ]
+  }
 ]
