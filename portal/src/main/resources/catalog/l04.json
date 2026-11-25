@@ -2,7 +2,7 @@
     {
         "id":  "L04-E01",
         "title":  "Stateless Session Bean and the instance pool",
-        "slides":  "",
+        "slides":  "8-9",
         "level":  "basic",
         "page":  "/l04/stateless-pool.xhtml",
         "sources":  [
@@ -20,20 +20,21 @@
     {
         "id":  "L04-E02",
         "title":  "Stateful Session Bean: shopping cart",
-        "slides":  "",
+        "slides":  "10-13",
         "level":  "basic",
         "page":  "/l04/stateful-cart.xhtml",
         "sources":  [
                         "java/cz/vutbr/fit/gja/l04/cart/CartBean.java",
                         "java/cz/vutbr/fit/gja/l04/cart/CartDemoBean.java",
+                        "java/cz/vutbr/fit/gja/l04/cart/CartLifecycleLogBean.java",
                         "webapp/l04/stateful-cart.xhtml"
                     ],
-        "summary":  "A @Stateful EJB keeps its instance fields alive between calls for one specific client. The container may passivate (serialize) the bean to disk and reactivate it — @PrePassivate and @PostActivate make this lifecycle visible.",
+        "summary":  "A @Stateful EJB keeps its instance fields alive between calls for one specific client. Storing lifecycle callbacks in an external @SessionScoped bean keeps @PostConstruct, @Remove, and @PreDestroy visible in the log after checkout.",
         "keyPoints":  [
                           "One @Stateful instance per client: the same Java object serves every request from that client, so fields survive between calls.",
                           "Always call a @Remove method to free server memory; without it the bean lives until the session times out.",
                           "@PrePassivate / @PostActivate fire when the container serialises the bean to disk and restores it — all fields must be Serializable.",
-                          "PITFALL: calling any method after @Remove throws NoSuchEJBException. Guard the UI with a flag (checkedOut) to prevent this."
+                          "PITFALL: keep lifecycle logs outside the @Stateful bean; calling any method on the EJB after @Remove throws NoSuchEJBException."
                       ]
     },
     {

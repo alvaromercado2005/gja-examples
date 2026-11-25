@@ -2,6 +2,7 @@ package cz.vutbr.fit.gja.l04.cart;
 
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
@@ -10,14 +11,23 @@ import java.util.List;
 /**
  * <b>L04-E02 - Stateful Session Bean: shopping cart (demo backing bean)</b>
  *
- * <p>CDI backing bean for the cart demo. Holds a reference to the {@link CartBean}
- * and routes UI actions to it. Uses {@code @SessionScoped} so the same cart
- * survives across page navigations within one browser session.</p>
+ * <p><b>Demonstrates:</b> routing UI actions from JSF to a {@code @Stateful} EJB
+ * while reading lifecycle callbacks from an external {@link CartLifecycleLogBean}
+ * so the log stays intact after {@code @Remove} destroys the EJB.</p>
  *
- * <p>{@code @SessionScoped} requires {@link Serializable} for the same reason as
- * {@code @ViewScoped}: the session may be passivated.</p>
+ * <p><b>Slides:</b> GJA 4 (EJB and Jakarta Faces), slides 10–13.</p>
+ *
+ * <p><b>Try it:</b> add items, click "Checkout (@Remove)", and verify that
+ * {@code @PostConstruct}, {@code addItem}, {@code checkout}, {@code @Remove}, and
+ * {@code @PreDestroy} all remain visible in the log box.</p>
+ *
+ * <p><b>Pitfall:</b> after {@code @Remove} completes, calling any business method
+ * on the injected {@code @EJB} proxy throws {@code jakarta.ejb.NoSuchEJBException}.
+ * Always guard the UI with a flag ({@code checkedOut}) so no further EJB methods
+ * are invoked once removed.</p>
  *
  * @see CartBean
+ * @see CartLifecycleLogBean
  */
 @Named("l04CartDemoBean")
 @SessionScoped
@@ -30,6 +40,9 @@ public class CartDemoBean implements Serializable {
     @EJB
     private CartBean cart;
 
+    @Inject
+    private CartLifecycleLogBean logBean;
+
     private String newItem = "";
     private String checkoutMessage;
     private boolean checkedOut = false;
@@ -38,9 +51,9 @@ public class CartDemoBean implements Serializable {
     // UI actions
     // -------------------------------------------------------------------------
 
-    /** Called by the "Add" button. */
+    /** Called by the "Add item" button. */
     public void addItem() {
-        if (newItem != null && !newItem.isBlank()) {
+        if (!checkedOut && newItem != null && !newItem.isBlank()) {
             cart.addItem(newItem.trim());
             newItem = "";
         }
@@ -48,19 +61,24 @@ public class CartDemoBean implements Serializable {
 
     /** Called by the "Remove last" button. */
     public void removeLast() {
-        cart.removeLastItem();
+        if (!checkedOut) {
+            cart.removeLastItem();
+        }
     }
 
     /**
-     * Called by the "Checkout" button.
-     * After this, the @Stateful bean is destroyed and the cart cannot be used again.
+     * Called by the "Checkout (@Remove)" button.
+     * After this, the @Stateful bean is destroyed and cannot be called again,
+     * while the external CartLifecycleLogBean preserves the @PreDestroy log entry.
      */
     public void checkout() {
-        checkoutMessage = cart.checkout();
-        checkedOut = true;
-        // PITFALL: after @Remove the EJB reference is invalid. Any further call
-        // would throw jakarta.ejb.NoSuchEJBException. The UI hides the cart
-        // panel after checkout to prevent accidental access.
+        if (!checkedOut) {
+            checkoutMessage = cart.checkout();
+            checkedOut = true;
+            // PITFALL: after @Remove the EJB reference is invalid. Any further call
+            // would throw jakarta.ejb.NoSuchEJBException. The UI hides the cart
+            // panel after checkout to prevent accidental access.
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -72,11 +90,11 @@ public class CartDemoBean implements Serializable {
     }
 
     public List<String> getLifecycleLog() {
-        return checkedOut ? List.of() : cart.getLifecycleLog();
+        return logBean.getEntries();
     }
 
     public String getLifecycleLogText() {
-        return String.join("\n", getLifecycleLog());
+        return String.join("\n", logBean.getEntries());
     }
 
     public String getNewItem() { return newItem; }
