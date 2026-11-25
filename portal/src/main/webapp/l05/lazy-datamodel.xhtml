@@ -1,0 +1,131 @@
+<!--
+  L05-E03 - PrimeFaces LazyDataModel:
+  Database-backed pagination (setFirstResult / setMaxResults) over 1,200 Sale rows
+  compared against eager full-table loading.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L05-E03"/>
+
+    <ui:define name="demo">
+        <h:form id="lazyForm">
+            <p>
+                Database currently stores <strong>#{l05LazyDataModelBean.totalRowsInDb}</strong>
+                <code>Sale</code> records (from <code>l06.model</code>). Change pages, sort columns,
+                or filter by customer name below and watch the SQL pagination log.
+            </p>
+
+            <!-- Lazy DataTable: queries only 15 rows per page via setFirstResult/setMaxResults -->
+            <p:dataTable id="lazySalesTable"
+                         var="sale"
+                         value="#{l05LazyDataModelBean.lazyModel}"
+                         lazy="true"
+                         paginator="true"
+                         rows="15"
+                         rowsPerPageTemplate="10,15,30,50"
+                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} sales"
+                         style="margin-bottom: 1rem;">
+
+                <p:ajax event="page" update=":lazyForm:queryLogBox"/>
+                <p:ajax event="sort" update=":lazyForm:queryLogBox"/>
+                <p:ajax event="filter" update=":lazyForm:queryLogBox"/>
+
+                <p:column headerText="Sale ID" sortBy="#{sale.id}" style="width: 110px;">
+                    <h:outputText value="#{sale.id}"/>
+                </p:column>
+
+                <p:column headerText="Customer"
+                          field="customer.name"
+                          sortBy="#{sale.customer.name}"
+                          filterBy="#{sale.customer.name}"
+                          filterMatchMode="contains">
+                    <h:outputText value="#{sale.customer.name}"/>
+                </p:column>
+
+                <p:column headerText="Total (EUR)" sortBy="#{sale.total}" style="width: 150px; text-align: right;">
+                    <h:outputText value="#{sale.total}">
+                        <f:convertNumber type="currency" currencySymbol="€"/>
+                    </h:outputText>
+                </p:column>
+            </p:dataTable>
+
+            <!-- Action buttons: compare against non-lazy eager load & clear log -->
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <p:commandButton value="Compare: load ALL #{l05LazyDataModelBean.totalRowsInDb} rows eagerly"
+                                 icon="pi pi-database"
+                                 styleClass="ui-button-warning"
+                                 action="#{l05LazyDataModelBean.loadEagerComparison}"
+                                 update="eagerPanel queryLogBox"/>
+
+                <p:commandButton value="Clear query log"
+                                 icon="pi pi-trash"
+                                 styleClass="ui-button-secondary"
+                                 action="#{l05LazyDataModelBean.clearLog}"
+                                 update="queryLogBox"/>
+            </div>
+
+            <!-- Live JPA pagination log visible on page -->
+            <h:panelGroup id="queryLogBox" layout="block" styleClass="gja-log" style="margin-bottom: 1rem;">
+                <h:outputText value="Click another page or sort header to see setFirstResult/setMaxResults queries."
+                              styleClass="gja-muted"
+                              rendered="#{empty l05LazyDataModelBean.queryLogText}"/>
+                <h:outputText value="#{l05LazyDataModelBean.queryLogText}"
+                              rendered="#{not empty l05LazyDataModelBean.queryLogText}"/>
+            </h:panelGroup>
+
+            <!-- Non-lazy comparison table (shown after clicking Compare) -->
+            <h:panelGroup id="eagerPanel" layout="block">
+                <ui:fragment rendered="#{not empty l05LazyDataModelBean.eagerSales}">
+                    <div class="gja-box" style="margin-bottom: 0.75rem;">
+                        <strong>Non-lazy comparison table:</strong> loaded all
+                        <strong>#{l05LazyDataModelBean.eagerSales.size()}</strong> rows into JVM memory
+                        in one unbounded query (even though the paginator still shows 15 rows at a time).
+                    </div>
+
+                    <p:dataTable var="eagerSale"
+                                 value="#{l05LazyDataModelBean.eagerSales}"
+                                 paginator="true"
+                                 rows="15"
+                                 currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} (all in RAM)">
+                        <p:column headerText="Sale ID" style="width: 110px;">
+                            <h:outputText value="#{eagerSale.id}"/>
+                        </p:column>
+                        <p:column headerText="Customer">
+                            <h:outputText value="#{eagerSale.customer.name}"/>
+                        </p:column>
+                        <p:column headerText="Total (EUR)" style="width: 150px; text-align: right;">
+                            <h:outputText value="#{eagerSale.total}">
+                                <f:convertNumber type="currency" currencySymbol="€"/>
+                            </h:outputText>
+                        </p:column>
+                    </p:dataTable>
+                </ui:fragment>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>Why LazyDataModel matters for large datasets</h2>
+            <p>
+                A standard <code>&lt;p:dataTable value="&#35;{bean.allRows}"&gt;</code> fetches every row
+                from the database into server memory and slices pages in Java. With 1,200+ rows (or
+                millions in production), that wastes heap memory and network bandwidth on every view.
+            </p>
+            <p>
+                Setting <code>lazy="true"</code> and backing the table with a
+                <code>LazyDataModel&lt;T&gt;</code> delegates paging, sorting, and filtering to
+                <code>count()</code> and <code>load(first, pageSize, sortBy, filterBy)</code>,
+                translating directly into SQL <code>OFFSET</code> / <code>FETCH FIRST</code> via JPA
+                <code>setFirstResult()</code> and <code>setMaxResults()</code>.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

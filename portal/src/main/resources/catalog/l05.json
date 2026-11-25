@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "L05-E03",
+    "title": "PrimeFaces LazyDataModel: database-level paging with JPA",
+    "slides": "24-27",
+    "level": "intermediate",
+    "page": "/l05/lazy-datamodel.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l05/lazy/LazySaleService.java",
+      "java/cz/vutbr/fit/gja/l05/lazy/L05LazyDataModelBean.java",
+      "webapp/l05/lazy-datamodel.xhtml"
+    ],
+    "summary": "Paginates 1,200 Sale entities from the database using PrimeFaces LazyDataModel (count and load with JPA setFirstResult/setMaxResults) and compares it against eager full-table loading.",
+    "keyPoints": [
+      "LazyDataModel delegates pagination, sorting, and filtering to count() and load(first, pageSize, sortBy, filterBy).",
+      "JPA setFirstResult(first) and setMaxResults(pageSize) fetch only the active page instead of loading the entire table into heap memory.",
+      "p:ajax events (page, sort, filter) update the live query log so each SQL page fetch is visible immediately.",
+      "PITFALL: use JOIN FETCH s.customer in the paginated JPQL query because Sale.customer is FetchType.LAZY and would otherwise throw LazyInitializationException during JSF rendering."
+    ]
+  }
+]
