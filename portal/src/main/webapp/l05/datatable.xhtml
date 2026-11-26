@@ -1,0 +1,147 @@
+<!--
+  L05-E02 - PrimeFaces DataTable:
+  Demonstrates sorting, per-column filtering, pagination, and single-row selection.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L05-E02"/>
+
+    <ui:define name="demo">
+        <h:form id="tableForm">
+            <!-- PITFALL: rowKey and selectionMode="single" are both required for row selection -->
+            <p:dataTable id="productsTable"
+                         widgetVar="productsTableWidget"
+                         var="item"
+                         value="#{l05TableBean.products}"
+                         filteredValue="#{l05TableBean.filteredProducts}"
+                         selectionMode="single"
+                         selection="#{l05TableBean.selectedProduct}"
+                         rowKey="#{item.id}"
+                         paginator="true"
+                         rows="6"
+                         rowsPerPageTemplate="6,10,16"
+                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} products"
+                         emptyMessage="No products match the current filter."
+                         style="margin-bottom: 1rem;">
+
+                <p:ajax event="rowSelect"
+                        listener="#{l05TableBean.onRowSelect}"
+                        update=":tableForm:selectionDetail :tableForm:eventLogBox"/>
+                <p:ajax event="rowUnselect"
+                        listener="#{l05TableBean.onRowUnselect}"
+                        update=":tableForm:selectionDetail :tableForm:eventLogBox"/>
+                <p:ajax event="sort"
+                        listener="#{l05TableBean.logInteraction('Table sorted')}"
+                        update=":tableForm:eventLogBox"/>
+                <p:ajax event="filter"
+                        listener="#{l05TableBean.logInteraction('Table filtered')}"
+                        update=":tableForm:eventLogBox"/>
+                <p:ajax event="page"
+                        listener="#{l05TableBean.logInteraction('Page changed')}"
+                        update=":tableForm:eventLogBox"/>
+
+                <p:column headerText="Code"
+                          sortBy="#{item.code}"
+                          filterBy="#{item.code}"
+                          filterMatchMode="contains"
+                          style="width: 120px;">
+                    <h:outputText value="#{item.code}"/>
+                </p:column>
+
+                <p:column headerText="Product Name"
+                          sortBy="#{item.name}"
+                          filterBy="#{item.name}"
+                          filterMatchMode="contains">
+                    <h:outputText value="#{item.name}"/>
+                </p:column>
+
+                <p:column headerText="Category"
+                          sortBy="#{item.category}"
+                          filterBy="#{item.category}"
+                          filterMatchMode="exact"
+                          style="width: 180px;">
+                    <f:facet name="filter">
+                        <p:selectOneMenu onchange="PF('productsTableWidget').filter()" style="width: 100%;">
+                            <f:selectItem itemLabel="All categories" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{l05TableBean.categories}"/>
+                        </p:selectOneMenu>
+                    </f:facet>
+                    <h:outputText value="#{item.category}"/>
+                </p:column>
+
+                <p:column headerText="Price (EUR)"
+                          sortBy="#{item.price}"
+                          style="width: 130px; text-align: right;">
+                    <h:outputText value="#{item.price}">
+                        <f:convertNumber minFractionDigits="2" maxFractionDigits="2"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Stock"
+                          sortBy="#{item.stock}"
+                          style="width: 100px; text-align: right;">
+                    <h:outputText value="#{item.stock}"/>
+                </p:column>
+            </p:dataTable>
+
+            <!-- Selected row details panel -->
+            <h:panelGroup id="selectionDetail" layout="block" styleClass="gja-box" style="margin-bottom: 1rem;">
+                <ui:fragment rendered="#{empty l05TableBean.selectedProduct}">
+                    <strong>Selected product:</strong>
+                    <span class="gja-muted">None — click any row in the DataTable above to select it.</span>
+                </ui:fragment>
+                <ui:fragment rendered="#{not empty l05TableBean.selectedProduct}">
+                    <strong>Selected product:</strong>
+                    <code>#{l05TableBean.selectedProduct.code}</code> —
+                    <strong>#{l05TableBean.selectedProduct.name}</strong>
+                    (Category: #{l05TableBean.selectedProduct.category},
+                    Price: #{l05TableBean.selectedProduct.price} EUR,
+                    Stock: #{l05TableBean.selectedProduct.stock} units)
+                    <p:commandButton value="Clear selection"
+                                     icon="pi pi-times"
+                                     styleClass="ui-button-secondary ui-button-sm"
+                                     style="margin-left: 0.75rem;"
+                                     action="#{l05TableBean.clearSelection}"
+                                     update=":tableForm:productsTable :tableForm:selectionDetail :tableForm:eventLogBox"/>
+                </ui:fragment>
+            </h:panelGroup>
+
+            <div style="margin-bottom: 0.75rem;">
+                <p:commandButton value="Clear event log"
+                                 icon="pi pi-trash"
+                                 styleClass="ui-button-secondary"
+                                 action="#{l05TableBean.clearLog}"
+                                 update=":tableForm:eventLogBox"/>
+            </div>
+
+            <!-- Live DataTable AJAX event log -->
+            <h:panelGroup id="eventLogBox" layout="block" styleClass="gja-log">
+                <h:outputText value="#{l05TableBean.eventLogText}"/>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>In-memory DataTable vs. LazyDataModel</h2>
+            <p>
+                When a dataset fits comfortably in memory (tens or a few hundred items),
+                <code>&lt;p:dataTable&gt;</code> handles sorting, filtering, pagination, and row
+                selection automatically using <code>sortBy</code>, <code>filterBy</code>,
+                <code>filteredValue</code>, and <code>selection</code>.
+            </p>
+            <p>
+                For large database tables (thousands or millions of rows), switch to
+                <code>lazy="true"</code> with a <code>LazyDataModel</code> (see <strong>L05-E03</strong>)
+                so sorting, filtering, and paging run in SQL instead of server RAM.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>
