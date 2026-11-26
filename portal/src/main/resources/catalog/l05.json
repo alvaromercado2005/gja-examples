@@ -1,21 +1,20 @@
 [
   {
-    "id": "L05-E02",
-    "title": "PrimeFaces DataTable: sorting, filtering, pagination and row selection",
-    "slides": "18-23",
-    "level": "basic",
-    "page": "/l05/datatable.xhtml",
+    "id": "L05-X01",
+    "title": "Exercise: implementing count() and load() in LazyDataModel",
+    "slides": "24-27",
+    "level": "exercise",
+    "page": "/l05/exercise-lazy-model.xhtml",
     "sources": [
-      "java/cz/vutbr/fit/gja/l05/datatable/ProductItem.java",
-      "java/cz/vutbr/fit/gja/l05/datatable/L05TableBean.java",
-      "webapp/l05/datatable.xhtml"
+      "java/cz/vutbr/fit/gja/l05/exercises/LazySaleGateway.java",
+      "java/cz/vutbr/fit/gja/l05/exercises/LazySaleExerciseModel.java",
+      "java/cz/vutbr/fit/gja/l05/exercises/solution/LazySaleSolutionModel.java"
     ],
-    "summary": "Demonstrates PrimeFaces p:dataTable with column sorting, text and dropdown filtering, client-side pagination, and single-row selection via p:ajax rowSelect.",
+    "summary": "Implement count() and load(first, pageSize, sortBy, filterBy) in a PrimeFaces LazyDataModel backed by a paged repository gateway, verified with JUnit 5.",
     "keyPoints": [
-      "sortBy and filterBy on p:column enable interactive sorting and filtering without writing custom SQL.",
-      "filteredValue stores the currently matching subset in the @ViewScoped backing bean across AJAX requests.",
-      "p:ajax events (rowSelect, sort, filter, page) push live user interactions to the page log.",
-      "PITFALL: single-row selection requires both selectionMode=\"single\" and a unique rowKey attribute on p:dataTable."
+      "count(filterBy) must apply the same filter predicate as load() so PrimeFaces computes accurate page counts.",
+      "load(first, pageSize, sortBy, filterBy) translates SortMeta and FilterMeta into repository parameters instead of loading all rows into RAM.",
+      "PITFALL: do not open LazySaleSolutionModel before removing @Disabled and running LazySaleExerciseModelTest."
     ]
   }
 ]

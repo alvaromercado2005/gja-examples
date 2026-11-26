@@ -1,0 +1,31 @@
+<!--
+  L05-X01 - Fill-in exercise: PrimeFaces LazyDataModel count() and load().
+  Displays step-by-step instructions; source tabs below show the exercise and sample solution.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L05-X01"/>
+
+    <ui:define name="demo">
+        <ol>
+            <li>Open <code>portal/src/main/java/cz/vutbr/fit/gja/l05/exercises/LazySaleExerciseModel.java</code>.</li>
+            <li>Complete <code>// TODO (L05-X01, step 1)</code> in <code>count(Map&lt;String, FilterMeta&gt;)</code>
+                so it returns the total count of rows matching the active customer filter.</li>
+            <li>Complete <code>// TODO (L05-X01, step 2)</code> in <code>load(int first, int pageSize, ...)</code>
+                so it extracts sort/filter metadata and delegates offset/limit paging to <code>LazySaleGateway</code>.</li>
+            <li>Open <code>portal/src/test/java/cz/vutbr/fit/gja/l05/exercises/LazySaleExerciseModelTest.java</code>
+                and remove the <code>@Disabled(...)</code> annotation.</li>
+            <li>Run <code>mvn -pl portal test</code>. All 3 tests green means your <code>LazyDataModel</code>
+                implementation is complete.</li>
+        </ol>
+        <div class="gja-box">
+            <strong>Tip:</strong> Compare your finished implementation with
+            <code>LazySaleSolutionModel.java</code> in the tabs below, and see it running live against
+            1,200 JPA rows in <strong>L05-E03</strong>.
+        </div>
+    </ui:define>
+
+</ui:composition>
