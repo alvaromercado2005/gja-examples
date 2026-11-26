@@ -1,21 +1,21 @@
 [
   {
-    "id": "L05-E03",
-    "title": "PrimeFaces LazyDataModel: database-level paging with JPA",
-    "slides": "24-27",
-    "level": "intermediate",
-    "page": "/l05/lazy-datamodel.xhtml",
+    "id": "L05-E02",
+    "title": "PrimeFaces DataTable: sorting, filtering, pagination and row selection",
+    "slides": "18-23",
+    "level": "basic",
+    "page": "/l05/datatable.xhtml",
     "sources": [
-      "java/cz/vutbr/fit/gja/l05/lazy/LazySaleService.java",
-      "java/cz/vutbr/fit/gja/l05/lazy/L05LazyDataModelBean.java",
-      "webapp/l05/lazy-datamodel.xhtml"
+      "java/cz/vutbr/fit/gja/l05/datatable/ProductItem.java",
+      "java/cz/vutbr/fit/gja/l05/datatable/L05TableBean.java",
+      "webapp/l05/datatable.xhtml"
     ],
-    "summary": "Paginates 1,200 Sale entities from the database using PrimeFaces LazyDataModel (count and load with JPA setFirstResult/setMaxResults) and compares it against eager full-table loading.",
+    "summary": "Demonstrates PrimeFaces p:dataTable with column sorting, text and dropdown filtering, client-side pagination, and single-row selection via p:ajax rowSelect.",
     "keyPoints": [
-      "LazyDataModel delegates pagination, sorting, and filtering to count() and load(first, pageSize, sortBy, filterBy).",
-      "JPA setFirstResult(first) and setMaxResults(pageSize) fetch only the active page instead of loading the entire table into heap memory.",
-      "p:ajax events (page, sort, filter) update the live query log so each SQL page fetch is visible immediately.",
-      "PITFALL: use JOIN FETCH s.customer in the paginated JPQL query because Sale.customer is FetchType.LAZY and would otherwise throw LazyInitializationException during JSF rendering."
+      "sortBy and filterBy on p:column enable interactive sorting and filtering without writing custom SQL.",
+      "filteredValue stores the currently matching subset in the @ViewScoped backing bean across AJAX requests.",
+      "p:ajax events (rowSelect, sort, filter, page) push live user interactions to the page log.",
+      "PITFALL: single-row selection requires both selectionMode=\"single\" and a unique rowKey attribute on p:dataTable."
     ]
   }
 ]
