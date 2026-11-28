@@ -2,7 +2,7 @@
   {
     "id": "L03-E01",
     "title": "Queue versus topic",
-    "slides": "",
+    "slides": "20-21",
     "level": "basic",
     "page": "/l03/l03-e01.xhtml",
     "sources": [
@@ -18,7 +18,7 @@
   {
     "id": "L03-E02",
     "title": "The simplified JMS API",
-    "slides": "",
+    "slides": "26-27",
     "level": "basic",
     "page": "/l03/l03-e02.xhtml",
     "sources": [
@@ -34,7 +34,7 @@
   {
     "id": "L03-E03",
     "title": "Asynchronous reception with MessageListener",
-    "slides": "",
+    "slides": "37",
     "level": "intermediate",
     "page": "/l03/l03-e03.xhtml",
     "sources": [
@@ -52,7 +52,7 @@
   {
     "id": "L03-E04",
     "title": "JMS message types",
-    "slides": "",
+    "slides": "28-32",
     "level": "basic",
     "page": "/l03/l03-e04.xhtml",
     "sources": [
@@ -68,7 +68,7 @@
   {
     "id": "L03-E05",
     "title": "Acknowledgement and transaction rollback",
-    "slides": "",
+    "slides": "38-44",
     "level": "intermediate",
     "page": "/l03/l03-e05.xhtml",
     "sources": [
@@ -85,7 +85,7 @@
   {
     "id": "L03-E06",
     "title": "Shared durable topic subscription",
-    "slides": "",
+    "slides": "21, 42",
     "level": "intermediate",
     "page": "/l03/l03-e06.xhtml",
     "sources": [
@@ -102,7 +102,7 @@
   {
     "id": "L03-X01",
     "title": "Exercise: asynchronous JMS consumer",
-    "slides": "",
+    "slides": "37",
     "level": "exercise",
     "page": "/l03/l03-x01.xhtml",
     "sources": [
