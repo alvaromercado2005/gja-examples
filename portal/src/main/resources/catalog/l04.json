@@ -1,1 +1,230 @@
-[]
+[
+    {
+        "id":  "L04-E01",
+        "title":  "Stateless Session Bean and the instance pool",
+        "slides":  "8-9",
+        "level":  "basic",
+        "page":  "/l04/stateless-pool.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/pool/PoolBean.java",
+                        "java/cz/vutbr/fit/gja/l04/pool/PoolDemoBean.java",
+                        "webapp/l04/stateless-pool.xhtml"
+                    ],
+        "summary":  "WildFly keeps a pool of @Stateless instances and may dispatch consecutive calls to different instances. Because a stateless bean holds no conversational state, this is safe and transparent to the caller.",
+        "keyPoints":  [
+                          "Each call to a @Stateless bean is dispatched to a free pool instance; when it returns the instance goes back to the pool.",
+                          "Consecutive calls from the same client may be served by different instances — the identity hash codes in the log reveal this.",
+                          "PITFALL: never store per-client data in an instance field of a @Stateless bean. It will be shared with other clients or lost between calls."
+                      ]
+    },
+    {
+        "id":  "L04-E02",
+        "title":  "Stateful Session Bean: shopping cart",
+        "slides":  "10-13",
+        "level":  "basic",
+        "page":  "/l04/stateful-cart.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/cart/CartBean.java",
+                        "java/cz/vutbr/fit/gja/l04/cart/CartDemoBean.java",
+                        "java/cz/vutbr/fit/gja/l04/cart/CartLifecycleLogBean.java",
+                        "webapp/l04/stateful-cart.xhtml"
+                    ],
+        "summary":  "A @Stateful EJB keeps its instance fields alive between calls for one specific client. Storing lifecycle callbacks in an external @SessionScoped bean keeps @PostConstruct, @Remove, and @PreDestroy visible in the log after checkout.",
+        "keyPoints":  [
+                          "One @Stateful instance per client: the same Java object serves every request from that client, so fields survive between calls.",
+                          "Always call a @Remove method to free server memory; without it the bean lives until the session times out.",
+                          "@PrePassivate / @PostActivate fire when the container serialises the bean to disk and restores it — all fields must be Serializable.",
+                          "PITFALL: keep lifecycle logs outside the @Stateful bean; calling any method on the EJB after @Remove throws NoSuchEJBException."
+                      ]
+    },
+    {
+        "id":  "L04-E03",
+        "title":  "Singleton Session Bean: startup order and concurrency",
+        "slides":  "14",
+        "level":  "basic",
+        "page":  "/l04/singleton.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/singleton/SecondaryBean.java",
+                        "java/cz/vutbr/fit/gja/l04/singleton/PrimaryBean.java",
+                        "java/cz/vutbr/fit/gja/l04/singleton/SingletonDemoBean.java",
+                        "webapp/l04/singleton.xhtml"
+                    ],
+        "summary":  "Demonstrates a single shared EJB instance per JVM, eager initialization with @Startup, deterministic boot order with @DependsOn, and container-managed @Lock(READ/WRITE) concurrency.",
+        "keyPoints":  [
+                          "A @Singleton EJB has only one instance per JVM shared by every user and session.",
+                          "@Startup initializes the bean at deployment time, and @DependsOn(\"SecondaryBean\") forces SecondaryBean to initialize first.",
+                          "PITFALL: under default container-managed concurrency, every business method defaults to @Lock(LockType.WRITE) — annotate read-only methods with @Lock(LockType.READ) so readers do not block each other."
+                      ]
+    },
+    {
+        "id":  "L04-E04",
+        "title":  "@Local vs @Remote: pass-by-reference vs pass-by-value",
+        "slides":  "16-17",
+        "level":  "basic",
+        "page":  "/l04/local-remote.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/localremote/Payload.java",
+                        "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessor.java",
+                        "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessorLocal.java",
+                        "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessorRemote.java",
+                        "java/cz/vutbr/fit/gja/l04/localremote/PayloadProcessorBean.java",
+                        "java/cz/vutbr/fit/gja/l04/localremote/LocalRemoteDemoBean.java",
+                        "webapp/l04/local-remote.xhtml"
+                    ],
+        "summary":  "Invokes the same @Stateless EJB through its @Local and @Remote business interfaces to prove that @Local passes object references while @Remote serializes a deep copy.",
+        "keyPoints":  [
+                          "@Local calls run in the same JVM with no serialization overhead and pass parameters by reference.",
+                          "@Remote calls support remote JVMs and always pass parameters by value (serialize + deserialize).",
+                          "PITFALL: all parameters and return types of a @Remote interface must implement Serializable, or the call fails at runtime."
+                      ]
+    },
+    {
+        "id":  "L04-E05",
+        "title":  "EJB Transactions: propagation attributes matrix",
+        "slides":  "27-29",
+        "level":  "intermediate",
+        "page":  "/l04/transactions.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/transactions/CalleeTxBean.java",
+                        "java/cz/vutbr/fit/gja/l04/transactions/CallerTxBean.java",
+                        "java/cz/vutbr/fit/gja/l04/transactions/TxMatrixRow.java",
+                        "java/cz/vutbr/fit/gja/l04/transactions/TransactionsDemoBean.java",
+                        "webapp/l04/transactions.xhtml"
+                    ],
+        "summary":  "Interactive 6x2 propagation matrix testing REQUIRED, REQUIRES_NEW, MANDATORY, SUPPORTS, NOT_SUPPORTED, and NEVER both with and without an active JTA transaction.",
+        "keyPoints":  [
+                          "REQUIRED is the default @TransactionAttribute on every CMT EJB method.",
+                          "REQUIRES_NEW and NOT_SUPPORTED suspend the caller\u0027s active transaction until the callee returns.",
+                          "MANDATORY throws EJBTransactionRequiredException without a TX, whereas NEVER throws EJBException if a TX is active.",
+                          "PITFALL: calling another method on \u0027this\u0027 inside the same EJB bypasses the container proxy, so @TransactionAttribute on the inner method has no effect."
+                      ]
+    },
+    {
+        "id":  "L04-E07",
+        "title":  "Message-Driven Bean (MDB): asynchronous JMS consumer",
+        "slides":  "20",
+        "level":  "intermediate",
+        "page":  "/l04/mdb.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/mdb/MdbMessageStore.java",
+                        "java/cz/vutbr/fit/gja/l04/mdb/GjaQueueMdb.java",
+                        "java/cz/vutbr/fit/gja/l04/mdb/MdbDemoBean.java",
+                        "webapp/l04/mdb.xhtml"
+                    ],
+        "summary":  "Implements a @MessageDriven bean listening on java:app/jms/GjaQueue and compares the HTTP producer thread against the asynchronous EJB worker thread.",
+        "keyPoints":  [
+                          "MDBs are stateless, pooled by the container, and invoked asynchronously when messages arrive at the configured JMS queue or topic.",
+                          "Clients never call an MDB directly via @EJB — they decouple through JMS destinations.",
+                          "PITFALL: throwing a RuntimeException inside onMessage() rolls back the container transaction and causes the broker to repeatedly redeliver the message."
+                      ]
+    },
+    {
+        "id":  "L04-E10",
+        "title":  "Jakarta Faces Lifecycle: tracing all 6 phases",
+        "slides":  "44-51",
+        "level":  "basic",
+        "page":  "/l04/jsf-lifecycle.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/lifecycle/LifecycleTrackerListener.java",
+                        "java/cz/vutbr/fit/gja/l04/lifecycle/JsfLifecycleDemoBean.java",
+                        "webapp/l04/jsf-lifecycle.xhtml"
+                    ],
+        "summary":  "Uses a JSF PhaseListener to log beforePhase and afterPhase across all six lifecycle phases, pinpointing exactly when bean setters and action methods execute.",
+        "keyPoints":  [
+                          "Bean setters run in Phase 4 (Update Model Values), whereas action methods run in Phase 5 (Invoke Application).",
+                          "Attaching \u003cf:phaseListener\u003e inside a view traces only that page without polluting global faces-config.xml.",
+                          "PITFALL: on an initial GET request (non-postback), JSF skips phases 2-5 and jumps directly from Restore View to Render Response."
+                      ]
+    },
+    {
+        "id":  "L04-E11",
+        "title":  "JSF Validation: skipping model update and action phases",
+        "slides":  "47, 51, 66",
+        "level":  "basic",
+        "page":  "/l04/jsf-validation.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/validation/ValidationPhaseListener.java",
+                        "java/cz/vutbr/fit/gja/l04/validation/JsfValidationDemoBean.java",
+                        "webapp/l04/jsf-validation.xhtml"
+                    ],
+        "summary":  "Combines declarative \u003cf:validateLength\u003e and a custom validator method with a PhaseListener to prove that validation errors skip Update Model Values and Invoke Application.",
+        "keyPoints":  [
+                          "Standard validators (\u003cf:validateLength\u003e, \u003cf:validateLongRange\u003e) and custom validators run in Phase 3 (Process Validations).",
+                          "When validation fails, JSF jumps straight from Phase 3 to Phase 6 (Render Response).",
+                          "PITFALL: because Phase 4 (Update Model Values) is skipped on error, the backing bean property retains its previous valid value rather than the rejected input."
+                      ]
+    },
+    {
+        "id":  "L04-E12",
+        "title":  "JSF immediate=\"true\": skipping validation on Cancel",
+        "slides":  "46, 51, 57",
+        "level":  "basic",
+        "page":  "/l04/jsf-immediate.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/immediate/ImmediatePhaseListener.java",
+                        "java/cz/vutbr/fit/gja/l04/immediate/JsfImmediateDemoBean.java",
+                        "webapp/l04/jsf-immediate.xhtml"
+                    ],
+        "summary":  "Demonstrates how immediate=\"true\" on a Cancel button runs its action during Apply Request Values and jumps to Render Response, bypassing required-field validation.",
+        "keyPoints":  [
+                          "immediate=\"true\" on a UICommand executes its ActionEvent at the end of Phase 2 (Apply Request Values) instead of Phase 5.",
+                          "Calling FacesContext.renderResponse() inside an immediate action skips Process Validations, Update Model Values, and Invoke Application.",
+                          "PITFALL: on a UIInput component, immediate=\"true\" validates that input earlier (in Phase 2) rather than skipping validation."
+                      ]
+    },
+    {
+        "id":  "L04-E15",
+        "title":  "JSF value vs. binding: data vs. UIComponent instance",
+        "slides":  "57, 64",
+        "level":  "basic",
+        "page":  "/l04/jsf-binding.xhtml",
+        "sources":  [
+                        "java/cz/vutbr/fit/gja/l04/binding/JsfBindingDemoBean.java",
+                        "webapp/l04/jsf-binding.xhtml"
+                    ],
+        "summary":  "Binds a single h:inputText using both value (the String data) and binding (the HtmlInputText UIComponent object) to inspect and programmatically style the component.",
+        "keyPoints":  [
+                          "value=\"#{...}\" binds only the underlying model property, keeping the backing bean decoupled from JSF UI classes.",
+                          "binding=\"#{...}\" injects the actual UIComponent instance from the view tree so Java code can inspect or mutate it.",
+                          "PITFALL: UIComponent is not Serializable and belongs to a single request tree — always keep binding properties on a @RequestScoped bean."
+                      ]
+    },
+    {
+    "id": "L04-X01",
+    "title": "Exercise: EJB transaction propagation attributes",
+    "slides": "27-29",
+    "level": "exercise",
+    "page": "/l04/exercise-transactions.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/exercises/OrderTransactionService.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/OrderTransactionExercise.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/solution/OrderTransactionSolution.java"
+    ],
+    "summary": "Annotate four EJB business methods with the appropriate @TransactionAttributeType (REQUIRED, REQUIRES_NEW, MANDATORY, NEVER) and verify them with JUnit 5.",
+    "keyPoints": [
+      "REQUIRED joins an existing transaction or creates a new one if none is active.",
+      "REQUIRES_NEW suspends any outer transaction and commits independently.",
+      "MANDATORY requires an active caller transaction, while NEVER forbids any active transaction.",
+      "PITFALL: do not open OrderTransactionSolution before removing @Disabled and running OrderTransactionExerciseTest."
+    ]
+  },
+    {
+    "id": "L04-X02",
+    "title": "Exercise: JSF lifecycle phases and short-circuiting",
+    "slides": "45-48, 51, 57",
+    "level": "exercise",
+    "page": "/l04/exercise-lifecycle.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l04/exercises/JsfLifecycleQuiz.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/JsfLifecycleExercise.java",
+      "java/cz/vutbr/fit/gja/l04/exercises/solution/JsfLifecycleSolution.java"
+    ],
+    "summary": "Order the 6 Jakarta Faces lifecycle phases for a normal postback, a validation failure, and an immediate=\"true\" cancel action, verified with JUnit 5.",
+    "keyPoints": [
+      "A standard JSF postback runs 6 phases: RESTORE_VIEW, APPLY_REQUEST_VALUES, PROCESS_VALIDATIONS, UPDATE_MODEL_VALUES, INVOKE_APPLICATION, RENDER_RESPONSE.",
+      "When validation fails in Phase 3, JSF calls renderResponse() and jumps directly to RENDER_RESPONSE without modifying model properties.",
+      "With immediate=\"true\" on a Cancel button, renderResponse() is triggered in Phase 2, skipping validation as well.",
+      "PITFALL: do not open JsfLifecycleSolution before removing @Disabled and running JsfLifecycleExerciseTest."
+    ]
+  }
+]

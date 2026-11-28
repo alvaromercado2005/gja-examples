@@ -1,0 +1,33 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-E04"/>
+
+    <ui:define name="demo">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <h3>Session and Cookie Management</h3>
+            <p>Manage session state and cookies securely. Save a name (try one with spaces),
+               then check the status again: the session and the cookie both remember it.</p>
+
+            <!-- POST stores the value in HttpSession and in a cookie, then SessionServlet
+                 redirects to its GET (Post/Redirect/Get), which reads both back. -->
+            <form action="#{request.contextPath}/l01/session" method="post" target="l01-e04-out"
+                  style="display:flex; gap:8px; align-items:center;">
+                <input type="text" name="username" placeholder="Data to store in session" required="required"/>
+                <button type="submit">Save to Session</button>
+            </form>
+            <a href="#{request.contextPath}/l01/session" target="l01-e04-out"
+               class="ui-button ui-widget ui-state-default ui-corner-all"
+               style="padding:8px 16px; text-decoration:none; width:fit-content;">Check session and cookie</a>
+
+            <div class="gja-log">
+                <iframe name="l01-e04-out" title="Servlet response"
+                        style="width:100%; height:200px; border:0; background:#fff;"></iframe>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

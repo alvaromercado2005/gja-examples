@@ -1,0 +1,76 @@
+<!--
+  L04-E11 - JSF Validation and lifecycle short-circuiting.
+  Demonstrates that failed validation skips Update Model Values and Invoke Application.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E11"/>
+
+    <ui:define name="demo">
+        <f:phaseListener type="cz.vutbr.fit.gja.l04.validation.ValidationPhaseListener"/>
+
+        <h:form id="validationForm">
+
+            <div class="gja-box">
+                <strong>Current valid value stored in model:</strong>
+                <code><h:outputText id="modelVal" value="#{l04JsfValidationDemoBean.savedCourseCode}"/></code>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+                <p:inputText id="codeInput"
+                             value="#{l04JsfValidationDemoBean.courseCode}"
+                             required="true"
+                             requiredMessage="Course code is required."
+                             validator="#{l04JsfValidationDemoBean.validateNoSpaces}"
+                             validatorMessage="Minimum 5 characters and no spaces."
+                             style="width:220px">
+                    <f:validateLength minimum="5"/>
+                </p:inputText>
+
+                <p:commandButton id="saveBtn"
+                                 value="Validate &amp; Save"
+                                 action="#{l04JsfValidationDemoBean.save}"
+                                 update="validationForm"
+                                 icon="pi pi-check"/>
+            </div>
+
+            <div style="margin-top:8px;">
+                <p:message for="codeInput"/>
+            </div>
+
+            <p class="gja-muted" style="margin-top:8px;">
+                Try submitting <code>abc</code> (too short) or <code>GJA 4</code> (contains a space)
+                and compare the phase log with a valid code like <code>GJA2026</code>.
+            </p>
+
+            <h:panelGroup id="phaseLog" layout="block" styleClass="gja-log" style="margin-top:12px;">
+                <h:outputText value="#{l04JsfValidationDemoBean.logText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>Why invalid input never reaches your backing bean</h2>
+            <p>
+                During Phase 3 (<strong>Process Validations</strong>), JSF evaluates standard
+                validators such as <code>&lt;f:validateLength&gt;</code> and custom validator
+                methods/classes. If any validator fails or throws
+                <code>ValidatorException</code>, JSF marks the component invalid, queues a
+                <code>FacesMessage</code>, and calls <code>FacesContext.renderResponse()</code>.
+            </p>
+            <p>
+                As a result, Phase 4 (<strong>Update Model Values</strong>) and Phase 5
+                (<strong>Invoke Application</strong>) are completely bypassed, guaranteeing that
+                backing bean properties never hold unvalidated data.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

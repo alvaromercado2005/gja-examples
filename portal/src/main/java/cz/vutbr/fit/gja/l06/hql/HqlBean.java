@@ -41,6 +41,8 @@ public class HqlBean {
         Long count = session.createSelectionQuery(
                 "select count(c) from Customer c where c.name like :pattern", Long.class)
                 .setParameter("pattern", prefix + "%").getSingleResult();
+        // PITFALL: a MutationQuery updates the database directly and bypasses entities
+        // already held in the persistence context - they keep their old values.
         int updated = session.createMutationQuery(
                 "update Customer c set c.name = :replacement where c.name = :old")
                 .setParameter("replacement", prefix + "-changed")

@@ -22,8 +22,23 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Small, independent live demonstrations of the JPA concepts in lecture 6.
- * Each public action runs in one transaction and writes its observations to the page.
+ * <b>L06-E01, E03, E04, E05, E07, E10, E12, E13 - JPA lab</b>
+ *
+ * <p><b>Demonstrates:</b> small, independent live demonstrations of the JPA concepts of
+ * lecture 6 (keys, persistence context, EntityManager operations, queries, relationships,
+ * entity states, Criteria API and native SQL). Each public action runs in one transaction
+ * and writes its observations to the page.</p>
+ *
+ * <p><b>Slides:</b> GJA 6 (Java Persistence API and Hibernate); slide numbers still to be
+ * filled in the catalog.</p>
+ *
+ * <p><b>Try it:</b> Lecture 6 &gt; any of the examples above, press "Run" and read the log;
+ * the generated SQL is in the WildFly log ({@code hibernate.show_sql}).</p>
+ *
+ * <p><b>Pitfall:</b> see the {@code // PITFALL:} comment in each method - every action shows
+ * one classic exam trap.</p>
+ *
+ * @see jakarta.persistence.EntityManager
  */
 @Named("l06JpaLab")
 @RequestScoped
@@ -40,6 +55,8 @@ public class JpaLabBean {
 
     /** L06-E01: a simple generated key, @EmbeddedId and record @IdClass. */
     public void identity() {
+        // PITFALL: a composite key class (EnrollmentId) needs equals()/hashCode() based on all
+        // key fields, otherwise find() by key and the persistence context cannot match it.
         Customer customer = new Customer(unique("Customer"));
         em.persist(customer);
         EnrollmentId key = new EnrollmentId(customer.getId(), 6L);
@@ -57,6 +74,8 @@ public class JpaLabBean {
 
     /** L06-E03: two finds inside one persistence context have Java identity. */
     public void context() {
+        // PITFALL: first == second only holds inside ONE persistence context; after clear()
+        // or in another transaction find() returns a different Java object.
         Customer original = new Customer(unique("Context"));
         em.persist(original);
         em.flush();
@@ -75,6 +94,8 @@ public class JpaLabBean {
 
     /** L06-E04: persist, find, detach, merge, refresh and remove. */
     public void operations() {
+        // PITFALL: merge() does NOT attach its argument - keep working with the returned
+        // instance; later changes to "found" would be ignored.
         Customer customer = new Customer(unique("Operations"));
         em.persist(customer);
         em.flush();
@@ -98,6 +119,8 @@ public class JpaLabBean {
 
     /** L06-E05: named, dynamic and native queries, pagination and a bulk update. */
     public void queries() {
+        // PITFALL: a bulk update goes straight to the database and bypasses the persistence
+        // context, so already-managed instances keep stale values until clear() or refresh().
         String name = unique("Query");
         em.persist(new Customer(name));
         em.flush();
@@ -115,6 +138,8 @@ public class JpaLabBean {
 
     /** L06-E07: maintain both Java sides while only the owning side writes each FK. */
     public void relationships() {
+        // PITFALL: only the owning side (the one without mappedBy) is written to the database;
+        // setting only Customer.sales would save no foreign key. Helper methods keep both sides.
         Customer customer = new Customer(unique("Buyer"));
         Sale sale = new Sale(new BigDecimal("24.50"));
         customer.addSale(sale);
@@ -134,6 +159,8 @@ public class JpaLabBean {
 
     /** L06-E10: the EntityManager reports whether an instance is currently managed. */
     public void states() {
+        // PITFALL: after merge() the original object is still detached (contains() is false);
+        // only the copy returned by merge() is managed.
         Customer customer = new Customer(unique("State"));
         boolean transientState = em.contains(customer);
         em.persist(customer);
@@ -150,6 +177,8 @@ public class JpaLabBean {
 
     /** L06-E12: a type-safe criteria query with a filter and sort order. */
     public void criteria() {
+        // PITFALL: root.get("name") is checked only at runtime - a typo fails when the query
+        // runs. The static metamodel (Customer_.name) catches it at compile time.
         String prefix = unique("Criteria");
         em.persist(new Customer(prefix + "-A"));
         em.persist(new Customer(prefix + "-B"));
@@ -165,6 +194,8 @@ public class JpaLabBean {
 
     /** L06-E13: a parameterized native SQL query that returns entity instances. */
     public void nativeSql() {
+        // PITFALL: never concatenate user input into native SQL (SQL injection); bind it as a
+        // parameter like ?1, as done here.
         String name = unique("Native");
         em.persist(new Customer(name));
         em.flush();

@@ -10,6 +10,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /** Creates visible, demo-only identifiers such as USR00001. */
 public class UserIdGenerator implements BeforeExecutionGenerator {
+    // PITFALL: an in-memory counter restarts at 0 after a redeploy and is not shared
+    // between servers - fine for a demo, wrong for persistent production data.
     private static final AtomicLong NEXT = new AtomicLong();
 
     @Override

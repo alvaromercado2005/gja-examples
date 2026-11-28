@@ -1,0 +1,89 @@
+<!--
+  L04-E12 - JSF immediate="true" on UICommand (Cancel button).
+  Skips validation and model updates when cancelling a form with invalid/empty inputs.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E12"/>
+
+    <ui:define name="demo">
+        <f:phaseListener type="cz.vutbr.fit.gja.l04.immediate.ImmediatePhaseListener"/>
+
+        <h:form id="immediateForm">
+
+            <div class="gja-box">
+                <strong>Committed model value:</strong>
+                <code><h:outputText value="#{l04JsfImmediateDemoBean.committedTitle}"/></code>
+                — <h:outputText value="#{l04JsfImmediateDemoBean.statusMessage}"/>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+                <p:inputText id="titleInput"
+                             value="#{l04JsfImmediateDemoBean.projectTitle}"
+                             required="true"
+                             requiredMessage="Project title is required (min 5 chars)."
+                             validatorMessage="Project title must be at least 5 characters."
+                             style="width:240px">
+                    <f:validateLength minimum="5"/>
+                </p:inputText>
+
+                <p:commandButton id="saveBtn"
+                                 value="Save (normal)"
+                                 action="#{l04JsfImmediateDemoBean.save}"
+                                 update="immediateForm"
+                                 icon="pi pi-check"/>
+
+                <p:commandButton id="cancelBtn"
+                                 value="Cancel (immediate=&quot;true&quot;)"
+                                 action="#{l04JsfImmediateDemoBean.cancel}"
+                                 immediate="true"
+                                 update="immediateForm"
+                                 icon="pi pi-times"
+                                 styleClass="ui-button-secondary">
+                    <p:resetInput target="titleInput"/>
+                </p:commandButton>
+            </div>
+
+            <div style="margin-top:8px;">
+                <p:message for="titleInput"/>
+            </div>
+
+            <p class="gja-muted" style="margin-top:8px;">
+                Clear the text box (or type <code>abc</code>) and click <strong>Save</strong> to see
+                the validation error, then click <strong>Cancel (immediate="true")</strong> to see
+                it bypass validation completely.
+            </p>
+
+            <h:panelGroup id="phaseLog" layout="block" styleClass="gja-log" style="margin-top:12px;">
+                <h:outputText value="#{l04JsfImmediateDemoBean.logText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>How immediate="true" works on buttons vs. inputs</h2>
+            <p>
+                By default, command buttons fire their action in Phase 5
+                (<strong>Invoke Application</strong>), which can never be reached if Phase 3
+                (<strong>Process Validations</strong>) fails. Setting <code>immediate="true"</code>
+                on a command component moves its event processing to Phase 2
+                (<strong>Apply Request Values</strong>).
+            </p>
+            <p>
+                When the Cancel action calls <code>FacesContext.renderResponse()</code>, JSF skips
+                validation, model updates, and normal action invocation, jumping straight to
+                <strong>Render Response</strong>. Note that on an input component
+                (<code>UIInput</code>), <code>immediate="true"</code> means the opposite: that
+                input is converted and validated <em>earlier</em> (in Phase 2 instead of Phase 3).
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

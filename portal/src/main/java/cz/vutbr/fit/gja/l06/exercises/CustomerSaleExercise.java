@@ -3,7 +3,13 @@ package cz.vutbr.fit.gja.l06.exercises;
 import java.util.ArrayList;
 import java.util.List;
 
-/** L06-X01: complete the two sides of a bidirectional Customer–Sale mapping. */
+/**
+ * <b>L06-X01 - Exercise: bidirectional relationship</b>
+ * <p><b>Task:</b> complete the two sides of a bidirectional Customer–Sale mapping.</p>
+ * <p><b>Check your solution:</b> remove @Disabled from
+ * {@code src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest} and run mvn -pl portal test.</p>
+ * <p><b>Sample solution:</b> exercises.solution.CustomerSaleSolution</p>
+ */
 public final class CustomerSaleExercise {
     private CustomerSaleExercise() { }
 

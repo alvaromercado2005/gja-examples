@@ -2,7 +2,13 @@ package cz.vutbr.fit.gja.l06.exercises;
 
 import java.util.List;
 
-/** L06-X03: predict EntityManager.contains() at each step of persist/detach/merge. */
+/**
+ * <b>L06-X03 - Exercise: entity states</b>
+ * <p><b>Task:</b> predict EntityManager.contains() at each step of persist/detach/merge.</p>
+ * <p><b>Check your solution:</b> remove @Disabled from
+ * {@code src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest} and run mvn -pl portal test.</p>
+ * <p><b>Sample solution:</b> exercises.solution.StateSolution</p>
+ */
 public final class StateExercise {
     private StateExercise() { }
 

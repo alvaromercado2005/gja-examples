@@ -17,6 +17,8 @@ public final class JpaSeTransactions {
     public static void run() {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("jpa-se");
              EntityManager em = emf.createEntityManager()) {
+            // PITFALL: in Java SE (RESOURCE_LOCAL) nobody starts or ends the transaction for
+            // you - forget commit() and the changes are lost.
             em.getTransaction().begin();
             em.persist(new JpaNote("committed"));
             em.getTransaction().commit();

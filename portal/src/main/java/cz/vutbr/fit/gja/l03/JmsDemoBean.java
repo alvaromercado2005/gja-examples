@@ -19,8 +19,19 @@ import jakarta.jms.Topic;
 import java.util.UUID;
 
 /**
- * Live JMS examples using the queue and topic defined in WEB-INF/web.xml.
- * A unique selector keeps one student's messages separate from other runs.
+ * <b>L03-E01, E02, E04 - JMS: queue vs topic, JMSContext, message types</b>
+ *
+ * <p><b>Demonstrates:</b> live JMS examples using the queue and topic defined in WEB-INF/web.xml:
+ * one delivery per queue message vs one per topic subscription (E01), the simplified
+ * JMSContext API (E02) and the five standard message body types (E04).</p>
+ *
+ * <p><b>Slides:</b> GJA 3 (Java Message Service); slide numbers still to be filled in the catalog.</p>
+ *
+ * <p><b>Try it:</b> Lecture 3 &gt; L03-E01 / E02 / E04, press "Run" and read the log.</p>
+ *
+ * <p><b>Pitfall:</b> a topic only delivers to subscriptions that exist when the message is sent,
+ * so the consumers are created before sending. A unique selector keeps one student's messages
+ * separate from other runs on the shared destinations.</p>
  */
 @Named("l03Jms")
 @RequestScoped

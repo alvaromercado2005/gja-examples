@@ -27,6 +27,8 @@ public class CacheBean {
         SessionFactory factory = emf.unwrap(SessionFactory.class);
         Statistics stats = factory.getStatistics();
         stats.setStatisticsEnabled(true);
+        // PITFALL: em.clear() only empties the first-level cache; the second-level cache
+        // is evicted through EntityManagerFactory.getCache().
         emf.getCache().evict(CachedNote.class, id);
         stats.clear();
         boolean same = service.sameContext(id);

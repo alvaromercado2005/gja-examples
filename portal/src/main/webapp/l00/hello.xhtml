@@ -19,19 +19,19 @@
     <ui:define name="demo">
         <h:form id="helloForm">
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-                <p:inputText id="name" value="#{helloBean.name}" placeholder="Your name"/>
+                <p:inputText id="name" value="#{l00HelloBean.name}" placeholder="Your name"/>
                 <!-- Ajax: only "result" and "log" are re-rendered, the page is not reloaded,
                      so the @ViewScoped bean survives between clicks. -->
-                <p:commandButton value="Greet" action="#{helloBean.greet}" update="result log"/>
+                <p:commandButton value="Greet" action="#{l00HelloBean.greet}" update="result log"/>
             </div>
 
             <h:panelGroup id="result" layout="block" style="margin-top:12px; font-size:18px">
-                <h:outputText value="#{helloBean.greeting}" rendered="#{not empty helloBean.greeting}"/>
+                <h:outputText value="#{l00HelloBean.greeting}" rendered="#{not empty helloBean.greeting}"/>
             </h:panelGroup>
 
             <!-- .gja-log is the shared "live log" style: use it in your demos too -->
             <h:panelGroup id="log" layout="block" styleClass="gja-log">
-                <h:outputText value="#{helloBean.logText}"/>
+                <h:outputText value="#{l00HelloBean.logText}"/>
             </h:panelGroup>
         </h:form>
     </ui:define>

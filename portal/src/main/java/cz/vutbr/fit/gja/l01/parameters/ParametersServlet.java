@@ -9,61 +9,81 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// Maps this servlet to the URL pattern "/l01/parameters"
+/**
+ * <b>L01-E02 - doGet vs doPost Request Handling</b>
+ *
+ * <p><b>Demonstrates:</b> How servlets handle HTTP GET (query parameters) and HTTP POST (form body data) requests.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 11-20.</p>
+ * <p><b>Try it:</b> Submit data using GET or POST methods and observe how parameters are extracted and processed.</p>
+ * <p><b>Pitfall:</b> Always escape user input before rendering it back into HTML to prevent Cross-Site Scripting (XSS) vulnerabilities.</p>
+ */
 @WebServlet(name = "ParametersServlet", urlPatterns = {"/l01/parameters"})
 public class ParametersServlet extends HttpServlet {
 
-    // Handles HTTP GET requests (retrieving data from URL query parameters)
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Set the response content type and character encoding
         response.setContentType("text/html;charset=UTF-8");
         
-        // Retrieve the 'username' parameter from the request query string
         String username = request.getParameter("username");
         if (username == null) {
-            username = "Guest"; // Fallback value if parameter is missing
+            username = "Guest";
         }
 
-        // Output the HTML response back to the client browser
+        // PITFALL: Directly printing unescaped user input opens the application to XSS attacks.
+        // In production or strict environments, use an HTML-escaping utility.
+        String safeUsername = escapeHtml(username);
+
         try (PrintWriter out = response.getWriter()) {
             out.println("<!DOCTYPE html>");
             out.println("<html lang=\"en\">");
             out.println("<head><meta charset=\"UTF-8\"><title>Parameters Example</title></head>");
             out.println("<body>");
             out.println("<h2>GET Parameters Response</h2>");
-            out.println("<p>Hello, " + username + "!</p>");
+            out.println("<p>Hello, " + safeUsername + "!</p>");
             out.println("<a href=\"form.jsp\">Back to form</a>");
             out.println("</body>");
             out.println("</html>");
         }
     }
 
-    // Handles HTTP POST requests (processing data submitted via HTML forms)
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Set the response content type and character encoding
         response.setContentType("text/html;charset=UTF-8");
         
-        // Retrieve the 'username' parameter from the request body
         String username = request.getParameter("username");
         if (username == null || username.trim().isEmpty()) {
-            username = "Anonymous"; // Fallback value if empty
+            username = "Anonymous";
         }
 
-        // Output the HTML response back to the client browser
+        // PITFALL: Always escape user input to prevent XSS vulnerabilities.
+        String safeUsername = escapeHtml(username);
+
         try (PrintWriter out = response.getWriter()) {
             out.println("<!DOCTYPE html>");
             out.println("<html lang=\"en\">");
             out.println("<head><meta charset=\"UTF-8\"><title>Parameters Example</title></head>");
             out.println("<body>");
             out.println("<h2>POST Parameters Response</h2>");
-            out.println("<p>Data received successfully via POST, " + username + "!</p>");
+            out.println("<p>Data received successfully via POST, " + safeUsername + "!</p>");
             out.println("<a href=\"form.jsp\">Back to form</a>");
             out.println("</body>");
             out.println("</html>");
         }
+    }
+
+    /**
+     * Helper method to escape special HTML characters and prevent XSS.
+     */
+    private String escapeHtml(String input) {
+        if (input == null) {
+            return "";
+        }
+        return input.replace("&", "&amp;")
+                    .replace("<", "&lt;")
+                    .replace(">", "&gt;")
+                    .replace("\"", "&quot;")
+                    .replace("'", "&#x27;");
     }
 }

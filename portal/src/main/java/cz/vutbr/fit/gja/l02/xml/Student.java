@@ -15,6 +15,8 @@ public class Student {
     @XmlElement(required = true)
     private String course;
 
+    // PITFALL: JAXB creates the object through this no-argument constructor;
+    // without it unmarshalling fails at runtime.
     public Student() {
     }
 

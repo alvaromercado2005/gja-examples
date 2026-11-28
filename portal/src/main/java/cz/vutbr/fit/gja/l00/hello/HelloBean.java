@@ -31,14 +31,16 @@ import java.util.List;
  *
  * @see jakarta.faces.view.ViewScoped
  */
-@Named          // makes the bean reachable from the page as #{helloBean}
+// PITFALL: a bare @Named would be called "helloBean" - any other HelloBean in the WAR gets the
+// same name and the deployment fails (ambiguous name). Always prefix it with the lecture.
+@Named("l00HelloBean") // makes the bean reachable from the page as #{l00HelloBean}
 @ViewScoped     // one instance per page view: lives across Ajax requests on the same page
 public class HelloBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    /** Bound to the input field with value="#{helloBean.name}". */
+    /** Bound to the input field with value="#{l00HelloBean.name}". */
     private String name;
 
     /** Last greeting, shown on the page. */

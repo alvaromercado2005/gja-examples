@@ -22,6 +22,8 @@ import java.util.Map;
 public class ParameterResource {
     @GET
     @Path("/{item}")
+    // PITFALL: a matrix parameter is written as ;edition=2 inside the path segment,
+    // not after "?" - in the query string it would be null here.
     public Map<String, String> compare(@PathParam("item") String item,
                                        @QueryParam("language") String language,
                                        @MatrixParam("edition") String edition) {

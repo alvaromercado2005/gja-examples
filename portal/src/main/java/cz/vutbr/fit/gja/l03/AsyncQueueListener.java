@@ -23,6 +23,8 @@ public class AsyncQueueListener implements MessageListener {
     private AsyncInbox inbox;
 
     @Override
+    // PITFALL: in the web container JMSConsumer.setMessageListener() is not allowed;
+    // asynchronous reception must go through a message-driven bean like this one.
     public void onMessage(Message message) {
         try {
             inbox.record(message.getStringProperty("demoId"), message.getBody(String.class));

@@ -1,0 +1,73 @@
+<!--
+  L04-E15 - JSF value vs. binding attributes on the same component.
+  Demonstrates binding the domain value vs. binding the entire UIComponent instance.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L04-E15"/>
+
+    <ui:define name="demo">
+        <h:form id="bindingForm">
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <!-- Same component bound BOTH by value (data) and by binding (UIComponent instance) -->
+                <h:inputText id="sampleInput"
+                             value="#{l04JsfBindingDemoBean.textValue}"
+                             binding="#{l04JsfBindingDemoBean.inputComponent}"
+                             style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:4px; width:240px;"/>
+
+                <p:commandButton id="inspectBtn"
+                                 value="Inspect value &amp; UIComponent"
+                                 action="#{l04JsfBindingDemoBean.inspect}"
+                                 update="bindingLog"
+                                 icon="pi pi-search"/>
+
+                <p:commandButton id="highlightBtn"
+                                 value="Highlight via binding"
+                                 action="#{l04JsfBindingDemoBean.highlightComponent}"
+                                 update="sampleInput bindingLog"
+                                 icon="pi pi-palette"
+                                 styleClass="ui-button-secondary"/>
+
+                <p:commandButton id="resetBtn"
+                                 value="Reset style"
+                                 action="#{l04JsfBindingDemoBean.resetComponentStyle}"
+                                 update="sampleInput bindingLog"
+                                 icon="pi pi-refresh"
+                                 styleClass="ui-button-secondary"/>
+            </div>
+
+            <h:panelGroup id="bindingLog" layout="block" styleClass="gja-log" style="margin-top:12px;">
+                <h:outputText value="Click 'Inspect' or 'Highlight via binding' to compare data binding vs. component binding."
+                              styleClass="gja-muted"
+                              rendered="#{empty l04JsfBindingDemoBean.logText}"/>
+                <h:outputText value="#{l04JsfBindingDemoBean.logText}"
+                              rendered="#{not empty l04JsfBindingDemoBean.logText}"/>
+            </h:panelGroup>
+
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>When to use value vs. binding</h2>
+            <p>
+                In 99% of cases, JSF views use <code>value="#{bean.property}"</code> so the UI
+                reads and writes plain Java properties while staying decoupled from the component
+                tree.
+            </p>
+            <p>
+                The <code>binding="#{bean.component}"</code> attribute gives a backing bean direct
+                access to the actual <code>UIComponent</code> object (here <code>HtmlInputText</code>)
+                inside <code>UIViewRoot</code>, allowing Java code to inspect client IDs, validation
+                flags, or dynamically alter component attributes and styles at runtime.
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>

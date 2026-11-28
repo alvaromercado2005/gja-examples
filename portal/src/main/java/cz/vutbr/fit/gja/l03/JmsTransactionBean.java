@@ -23,6 +23,8 @@ import java.util.UUID;
 @RequestScoped
 public class JmsTransactionBean {
     @Inject private JMSContext auto;
+    // PITFALL: CLIENT_ACKNOWLEDGE cannot be used for a JMSContext in a Jakarta EE web
+    // container; acknowledgement follows the container (or JTA) transaction.
     @Inject @JMSSessionMode(JMSContext.DUPS_OK_ACKNOWLEDGE) private JMSContext dupsOk;
     @Resource(lookup = "java:app/jms/GjaQueue") private Queue queue;
     @Resource private UserTransaction transaction;
