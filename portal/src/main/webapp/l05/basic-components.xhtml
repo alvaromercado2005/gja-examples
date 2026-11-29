@@ -1,0 +1,121 @@
+<!--
+  L05-E01 - PrimeFaces Basic Components:
+  Demonstrates p:ajax live updates, modal p:dialog, and p:growl toast notifications.
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L05-E01"/>
+
+    <ui:define name="demo">
+        <h:form id="basicsForm">
+            <!-- PITFALL: include id="growl" in update="..." on AJAX actions so messages pop up -->
+            <p:growl id="growl" showDetail="true" life="4000"/>
+
+            <div style="display: grid; grid-template-columns: 150px 1fr; gap: 0.75rem; max-width: 520px; align-items: center; margin-bottom: 1rem;">
+                <p:outputLabel for="attendeeName" value="Attendee name:"/>
+                <p:inputText id="attendeeName"
+                             value="#{l05BasicsBean.attendeeName}"
+                             required="true"
+                             requiredMessage="Please enter an attendee name before opening the dialog."
+                             placeholder="Type a name (triggers p:ajax)...">
+                    <p:ajax event="keyup"
+                            delay="250"
+                            process="@this"
+                            listener="#{l05BasicsBean.onLiveChange}"
+                            update="livePreview eventLogBox"/>
+                </p:inputText>
+
+                <p:outputLabel for="roleSelect" value="Workshop role:"/>
+                <p:selectOneMenu id="roleSelect" value="#{l05BasicsBean.role}">
+                    <f:selectItems value="#{l05BasicsBean.availableRoles}"/>
+                    <p:ajax event="change"
+                            process="@this"
+                            listener="#{l05BasicsBean.onLiveChange}"
+                            update="livePreview eventLogBox"/>
+                </p:selectOneMenu>
+            </div>
+
+            <!-- Live AJAX preview box -->
+            <h:panelGroup id="livePreview" layout="block" class="gja-box" style="margin-bottom: 1rem;">
+                <strong>Live p:ajax preview:</strong>
+                <span>
+                    #{empty l05BasicsBean.attendeeName ? 'Waiting for input...' : l05BasicsBean.attendeeName}
+                    — Role: <code>#{l05BasicsBean.role}</code>
+                    (Confirmed total: <strong>#{l05BasicsBean.confirmedCount}</strong>)
+                </span>
+            </h:panelGroup>
+
+            <!-- Buttons: open modal p:dialog or clear log -->
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <p:commandButton value="Open confirmation dialog (p:dialog)"
+                                 icon="pi pi-window-maximize"
+                                 action="#{l05BasicsBean.prepareDialog}"
+                                 update="dialogBody growl eventLogBox"
+                                 oncomplete="if (!args.validationFailed) PF('confirmDialogWidget').show();"/>
+
+                <p:commandButton value="Clear event log"
+                                 icon="pi pi-trash"
+                                 styleClass="ui-button-secondary"
+                                 immediate="true"
+                                 action="#{l05BasicsBean.clearLog}"
+                                 update="eventLogBox"/>
+            </div>
+
+            <!-- Modal PrimeFaces Dialog -->
+            <p:dialog id="confirmDialog"
+                      header="Confirm Registration (p:dialog)"
+                      widgetVar="confirmDialogWidget"
+                      modal="true"
+                      resizable="false"
+                      width="430">
+                <h:panelGroup id="dialogBody" layout="block">
+                    <p style="margin-top: 0;">
+                        Register <strong>#{l05BasicsBean.attendeeName}</strong> as
+                        <strong>#{l05BasicsBean.role}</strong>?
+                    </p>
+                    <p class="gja-muted" style="font-size: 0.9em;">
+                        Clicking Confirm executes an AJAX action, updates <code>p:growl</code>,
+                        and closes this modal via <code>PF('confirmDialogWidget').hide()</code>.
+                    </p>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+                        <p:commandButton value="Cancel"
+                                         type="button"
+                                         styleClass="ui-button-secondary"
+                                         onclick="PF('confirmDialogWidget').hide();"/>
+                        <p:commandButton value="Confirm &amp; show p:growl"
+                                         icon="pi pi-check"
+                                         styleClass="ui-button-success"
+                                         process="@this"
+                                         action="#{l05BasicsBean.confirmRegistration}"
+                                         update="attendeeName livePreview growl eventLogBox"
+                                         oncomplete="PF('confirmDialogWidget').hide();"/>
+                    </div>
+                </h:panelGroup>
+            </p:dialog>
+
+            <!-- Live AJAX & Dialog event log -->
+            <h:panelGroup id="eventLogBox" layout="block" styleClass="gja-log">
+                <h:outputText value="#{l05BasicsBean.eventLogText}"/>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>How p:ajax, p:dialog and p:growl work together</h2>
+            <p>
+                <code>&lt;p:ajax&gt;</code> attaches asynchronous partial-page listeners to input
+                events (such as <code>keyup</code> or <code>change</code>) without submitting the
+                entire form. Client-side widget APIs (<code>PF('widgetVar').show()</code> and
+                <code>.hide()</code>) open and close <code>&lt;p:dialog&gt;</code> modals smoothly
+                after server validation succeeds (<code>!args.validationFailed</code>).
+            </p>
+        </section>
+    </ui:define>
+
+</ui:composition>
