@@ -46,7 +46,9 @@ public class L05TableBean implements Serializable {
 
     @PostConstruct
     public void init() {
-        products = List.of(
+        // PITFALL: PrimeFaces sorts this list in place when a column header is clicked, so it
+        // must be mutable - List.of(...) alone throws UnsupportedOperationException on sort.
+        products = new ArrayList<>(List.of(
                 new ProductItem(1L, "HW-101", "Mechanical Keyboard", "Hardware", new BigDecimal("89.90"), 24),
                 new ProductItem(2L, "HW-102", "Wireless Ergonomic Mouse", "Hardware", new BigDecimal("49.50"), 41),
                 new ProductItem(3L, "HW-103", "27-inch 4K IPS Monitor", "Hardware", new BigDecimal("329.00"), 12),
@@ -63,7 +65,7 @@ public class L05TableBean implements Serializable {
                 new ProductItem(14L, "AC-401", "Aluminum Laptop Stand", "Accessories", new BigDecimal("32.00"), 45),
                 new ProductItem(15L, "AC-402", "Braided Thunderbolt 4 Cable", "Accessories", new BigDecimal("24.90"), 60),
                 new ProductItem(16L, "AC-403", "Webcam Privacy Shutter Pack", "Accessories", new BigDecimal("9.99"), 120)
-        );
+        ));
         // PITFALL: initialize filteredProducts with the full list (or leave null until first filter)
         // so the table renders all rows on initial page load.
         filteredProducts = new ArrayList<>(products);
