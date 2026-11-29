@@ -10,15 +10,16 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * <b>L01-E01 - Servlet Lifecycle and Basic Request Handling</b>
+ * <b>L01-E01 - The smallest possible servlet</b>
  *
- * <p><b>Demonstrates:</b> a servlet mapped with {@code @WebServlet}; the container creates it
- * once and calls {@code service()} (here {@code doGet()}) for every request.</p>
+ * <p><b>Demonstrates:</b> a servlet mapped with {@code @WebServlet} that answers a GET request.
+ * The lifecycle itself ({@code init()}, {@code service()}, {@code destroy()}) is shown by
+ * {@link LifecycleServlet}, which is the servlet used by the example page.</p>
  *
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 1-10.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slide 18.</p>
  *
- * <p><b>Try it:</b> Lecture 1 &gt; Servlet Lifecycle, press "Call Servlet": the HTML written by
- * {@code doGet()} appears in the box.</p>
+ * <p><b>Try it:</b> with the portal running, open {@code http://localhost:8080/gja/l01/hello}:
+ * the HTML written by {@code doGet()} appears in the browser.</p>
  *
  * <p><b>Pitfall:</b> there is only one instance for all requests, so instance fields are shared
  * between threads (see L01-E03).</p>

@@ -15,4 +15,18 @@
             </h:panelGroup>
         </h:form>
     </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>The order of slide 17</h2>
+            <ol>
+                <li>The container calls the bean constructor: injected fields are still <code>null</code>.</li>
+                <li>It fills all the injected fields (<code>@Inject private TaxCalculator taxCalculator</code>).</li>
+                <li>It calls the initializer methods (<code>@Inject</code> methods). The slide warns that the order of several
+                    initializer methods is not portable, so do not rely on it.</li>
+                <li>Finally it calls the <code>@PostConstruct</code> method.</li>
+            </ol>
+            <p>In the log, line [1] is step 1, line [2] is steps 2 and 3 together, and line [3] is step 4.</p>
+        </section>
+    </ui:define>
 </ui:composition>

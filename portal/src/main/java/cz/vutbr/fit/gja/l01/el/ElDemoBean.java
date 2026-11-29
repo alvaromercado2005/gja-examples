@@ -10,7 +10,7 @@ import jakarta.inject.Named;
  * <b>L01-E08 - JavaBeans, EL, and JSTL</b>
  *
  * <p><b>Demonstrates:</b> Using JavaBeans with Unified Expression Language (${} vs #{}) and JSTL tags like c:forEach and c:if.</p>
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 61-75.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slides 57-69.</p>
  * <p><b>Try it:</b> Inspect the rendered list and notice how EL evaluates properties from the JavaBean.</p>
  * <p><b>Pitfall:</b> ${} evaluates immediately (one-time read), whereas #{} evaluates lazily/deferred (essential for JSF value bindings and form updates).</p>
  */

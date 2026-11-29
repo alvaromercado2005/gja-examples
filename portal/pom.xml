@@ -82,6 +82,14 @@
             <scope>test</scope>
         </dependency>
         
+        <!-- Selenium WebDriver for the (disabled) browser test PortalSeleniumTest of L02-E04. -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.27.0</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- CDI API 4.1 (Required for InvokerBuilder in tests) -->
         <dependency>
             <groupId>jakarta.enterprise</groupId>

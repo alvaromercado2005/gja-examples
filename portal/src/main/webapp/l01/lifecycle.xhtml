@@ -8,20 +8,47 @@
     <ui:param name="exampleId" value="L01-E01"/>
 
     <ui:define name="demo">
-        <div style="display:flex; flex-direction:column; gap:12px;">
-            <h3>Servlet Lifecycle Demonstration</h3>
-            <p>Click the button below to call the servlet. Its HTML response is shown in the box.</p>
+        <h:form id="lifecycleForm">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <h3>Servlet Lifecycle Demonstration</h3>
+                <p>Press <b>Call Servlet</b> a few times, then <b>Refresh log</b>. LifecycleServlet writes one line
+                   for every container call: <code>init()</code> once, then <code>service()</code> and
+                   <code>doGet()</code> for each click. Compare the instance hash on every line.</p>
 
-            <!-- A plain link, not a Faces action: the browser sends a real GET to the servlet
-                 and the response is loaded into the iframe below. -->
-            <a href="#{request.contextPath}/l01/hello" target="l01-e01-out"
-               class="ui-button ui-widget ui-state-default ui-corner-all"
-               style="padding:8px 16px; text-decoration:none; width:fit-content;">Call Servlet</a>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <!-- A plain link, not a Faces action: the browser sends a real GET to the servlet
+                         and the response is loaded into the iframe below. -->
+                    <a href="#{request.contextPath}/l01/lifecycle-servlet" target="l01-e01-out"
+                       class="ui-button ui-widget ui-state-default ui-corner-all"
+                       style="padding:8px 16px; text-decoration:none;">Call Servlet</a>
+                    <p:commandButton value="Refresh log" process="@this" update="log"/>
+                </div>
 
-            <div class="gja-log">
+                <!-- LifecycleServlet stores this list in the ServletContext (application scope). -->
+                <h:panelGroup id="log" layout="block" styleClass="gja-log">
+                    <ui:repeat value="#{applicationScope.l01LifecycleLog.toArray()}" var="line">#{line}
+</ui:repeat>
+                </h:panelGroup>
+
                 <iframe name="l01-e01-out" title="Servlet response"
-                        style="width:100%; height:200px; border:0; background:#fff;"></iframe>
+                        style="width:100%; height:110px; border:1px solid #ccc; background:#fff;"></iframe>
             </div>
-        </div>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>What to look for</h2>
+            <ul>
+                <li>The hash after <code>instance @</code> is the same on every line: the container created
+                    <b>one</b> object and reuses it for all requests and all users.</li>
+                <li><code>init()</code> ran when the portal was deployed (<code>loadOnStartup = 1</code>), so its line
+                    appears before any click. Without that attribute it would run during the first request.</li>
+                <li><code>destroy()</code> runs only when the application stops. It cannot be shown on this page:
+                    redeploy the portal and read the <code>[LIFECYCLE SERVLET]</code> lines in the WildFly log.</li>
+                <li>As the slides say (slides 12 and 14): <code>init()</code> and <code>destroy()</code> are called once,
+                    <code>service()</code> runs for many requests at the same time, so it must be thread safe.</li>
+            </ul>
+        </section>
     </ui:define>
 </ui:composition>

@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "L07-E01",
+    "title": "Dependency injection with Spring",
+    "slides": "",
+    "level": "basic",
+    "page": "http://localhost:8081/di",
+    "sources": [],
+    "summary": "A @Service receives its dependency through the constructor; the page compares Spring DI with CDI (lecture 2).",
+    "keyPoints": [
+      "@Component / @Service beans are singletons by default and are found by component scan.",
+      "Constructor injection needs no @Autowired when there is a single constructor and keeps the field final.",
+      "PITFALL: a bean outside the package of @SpringBootApplication is not scanned and startup fails with 'No qualifying bean'."
+    ]
+  },
+  {
+    "id": "L07-E02",
+    "title": "Spring MVC and REST",
+    "slides": "",
+    "level": "basic",
+    "page": "http://localhost:8081/mvc",
+    "sources": [],
+    "summary": "A @RestController with @GetMapping returns an object that Spring writes as JSON; the page compares it with a servlet (lecture 1).",
+    "keyPoints": [
+      "Spring MVC is still one servlet (DispatcherServlet) that chooses the controller method.",
+      "@RestController = @Controller + @ResponseBody: the returned object is the body.",
+      "PITFALL: write @PathVariable(\"name\") with the name: without the -parameters compiler flag Spring cannot read the parameter name."
+    ]
+  },
+  {
+    "id": "L07-E03",
+    "title": "Spring Data JPA",
+    "slides": "",
+    "level": "intermediate",
+    "page": "http://localhost:8081/data",
+    "sources": [],
+    "summary": "An entity and a JpaRepository with the derived query findByName: Spring generates the implementation.",
+    "keyPoints": [
+      "Extending JpaRepository gives save, findById, findAll and delete without code.",
+      "findByName is turned into a query from the method name (compare with the hand-written JPQL of lecture 6).",
+      "PITFALL: the method name is the query; a typo in the property name stops the application at startup."
+    ]
+  }
+]

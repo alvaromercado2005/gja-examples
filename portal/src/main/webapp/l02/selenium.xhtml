@@ -8,10 +8,73 @@
     <ui:param name="exampleId" value="L02-E04"/>
 
     <ui:define name="demo">
-        <h:form>
-            <h3>End-to-End Acceptance Testing with Selenium</h3>
-            <p>Automates a real web browser to interact with the portal, fill out forms, and verify results.</p>
-            <p><b>PITFALL:</b> Needs browser drivers and an active server instance; executed via the <code>-Pit</code> Maven profile.</p>
-        </h:form>
+        <h3>End-to-End Acceptance Testing with Selenium</h3>
+        <p>Selenium drives a real browser: it opens a page, waits for an element and checks what a user would see.
+           The test is in <code>portal/src/test/java/cz/vutbr/fit/gja/l02/selenium/PortalSeleniumTest.java</code>
+           and it is <b>@Disabled</b>, so <code>mvn package</code> never runs it (it needs Chrome and a running portal).</p>
+        <p>The test uses <b>WebDriver</b> (slide 20): it talks to the browser directly, so no Selenium server is needed.
+           The slides (slide 23) link to manual driver downloads (geckodriver, Chrome for Testing); with Selenium 4.6 or newer,
+           Selenium Manager downloads the matching driver by itself. If that fails (for example behind a proxy), download
+           ChromeDriver by hand and run with <code>-Dwebdriver.chrome.driver=/path/to/chromedriver</code>.</p>
+        <h4>How to launch it</h4>
+        <ol>
+            <li>Install Google Chrome (Selenium Manager downloads the matching driver by itself).</li>
+            <li>Start the portal: <code>mvn package</code>, then <code>docker compose up</code>.</li>
+            <li>Remove the <code>@Disabled</code> line from <code>PortalSeleniumTest</code>.</li>
+            <li>Run <code>mvn -pl portal test -Dtest=PortalSeleniumTest</code>
+                (other address: add <code>-Dportal.url=http://host:port/gja</code>).</li>
+            <li>Put <code>@Disabled</code> back before committing.</li>
+        </ol>
+        <h4>The test</h4>
+        <pre><code class="language-java">@Disabled("Needs Chrome and a running portal (docker compose up): see the Javadoc to launch it")
+class PortalSeleniumTest {
+
+    private static final String BASE_URL = System.getProperty("portal.url", "http://localhost:8080/gja");
+
+    private WebDriver driver;
+
+    @BeforeEach
+    void openBrowser() {
+        ChromeOptions options = new ChromeOptions();
+        // Headless: no window, so the test also works on a server without a screen.
+        options.addArguments("--headless=new");
+        driver = new ChromeDriver(options);
+    }
+
+    @AfterEach
+    void closeBrowser() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
+    @Test
+    @DisplayName("The page of lecture 1 shows the lecture title")
+    void lectureOnePageShowsTitle() {
+        driver.get(BASE_URL + "/lecture.xhtml?n=1");
+
+        WebElement title = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h1.gja-title")));
+
+        assertTrue(title.getText().contains("Servlets"), "Unexpected title: " + title.getText());
+    }
+
+    @Test
+    @DisplayName("The servlet lifecycle example (L01-E01) opens and shows its demo")
+    void servletLifecycleExampleOpens() {
+        driver.get(BASE_URL + "/l01/lifecycle.xhtml");
+
+        WebElement title = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h1.gja-title")));
+
+        assertTrue(title.getText().contains("Servlet Lifecycle"), "Unexpected title: " + title.getText());
+        assertTrue(driver.getPageSource().contains("LifecycleServlet"));
+    }
+}
+</code></pre>
+        <div class="gja-box gja-box-warn">
+            <b>PITFALL:</b> never wait with <code>Thread.sleep</code>: it is too short (flaky) or too long (slow).
+            Use <code>WebDriverWait</code> with an expected condition, and always call <code>driver.quit()</code>.
+        </div>
     </ui:define>
 </ui:composition>

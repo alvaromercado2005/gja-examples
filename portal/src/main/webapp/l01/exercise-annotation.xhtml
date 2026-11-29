@@ -1,0 +1,28 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-X02"/>
+
+    <ui:define name="demo">
+        <ol>
+            <li>Open <code>portal/src/main/java/cz/vutbr/fit/gja/l01/exercises/AnnotationReaderExercise.java</code>.</li>
+            <li>Complete the four <code>// TODO (L01-X02, step n)</code> comments: <code>@Retention</code>,
+                <code>@Target</code>, a default value for the member, and the code that reads the annotation with
+                <code>getAnnotation</code>. The rules are in the Javadoc of <code>AnnotationReader</code>.</li>
+            <li>In <code>portal/src/test/java/.../l01/exercises/AnnotationReaderExerciseTest.java</code> remove the line
+                <code>@Disabled(...)</code>.</li>
+            <li>Run <code>mvn -pl portal test</code>. All tests green = exercise solved.</li>
+            <li>Only then compare with the sample solution (last tab below). Example L01-E06 shows the same idea in a working demo.</li>
+        </ol>
+        <div class="gja-box">
+            Slide 30 lists the three retention levels: SOURCE, CLASS (the <b>default</b>) and RUNTIME. Slide 32 shows
+            members with <code>default</code> values and slide 38 the <code>@Target</code> values. Bonus: slide 37 explains
+            <code>@Inherited</code>, which makes <code>getAnnotation</code> also find the annotation of a superclass.
+        </div>
+        <div class="gja-box">
+            If you forget <code>@Retention(RetentionPolicy.RUNTIME)</code>, nothing fails loudly:
+            <code>getAnnotation</code> simply returns <code>null</code>. The first test tells you.
+        </div>
+    </ui:define>
+</ui:composition>

@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import cz.vutbr.fit.gja.l02.cdi.OrderBean;
+import cz.vutbr.fit.gja.l02.cdi.TaxCalculator;
 import jakarta.inject.Inject;
 
 /**
@@ -18,9 +19,12 @@ import jakarta.inject.Inject;
  *
  * <p><b>Demonstrates:</b> deploying a micro-archive into a real container
  * and injecting a CDI bean inside the runtime environment.</p>
- * <p><b>Slides:</b> GJA 2 (Testing, Maven and CDI), slides 21-30.</p>
- * <p><b>Pitfall:</b> Requires an active container runtime, so it must be executed
- * under the separate Maven profile (e.g. {@code mvn verify -Pit}).</p>
+ * <p><b>Slides:</b> GJA 2 (Testing, Maven and JAX), slides 16-18.</p>
+ * <p><b>Try it:</b> {@code mvn -pl portal test -Dtest=CdiIntegrationTest}. The container is Weld embedded,
+ * started inside the test JVM, so it also runs in every normal {@code mvn package}.</p>
+ * <p><b>Pitfall:</b> the micro-archive contains only the classes you add with {@code addClass(es)}:
+ * a bean that is missing from it (here {@code TaxCalculator}) fails the deployment. Weld embedded
+ * provides only CDI, not EJB, JPA or servlets.</p>
  */
 @ExtendWith(ArquillianExtension.class)
 public class CdiIntegrationTest {
@@ -28,7 +32,9 @@ public class CdiIntegrationTest {
     @Deployment
     public static WebArchive createDeployment() {
         return ShrinkWrap.create(WebArchive.class, "test.war")
-                .addClass(OrderBean.class)
+                // OrderBean has an @Inject TaxCalculator: the micro-archive must contain BOTH classes,
+                // otherwise Weld reports an unsatisfied dependency when it starts.
+                .addClasses(OrderBean.class, TaxCalculator.class)
                 .addAsWebInfResource(EmptyAsset.INSTANCE, "beans.xml");
     }
 

@@ -7,7 +7,7 @@ package cz.vutbr.fit.gja.l02.junit;
  * Its test, {@code src/test/java/.../l02/junit/CalculatorTest}, uses {@code @Test},
  * {@code @BeforeEach}/{@code @AfterEach} and {@code @ParameterizedTest}.</p>
  *
- * <p><b>Slides:</b> GJA 2 (Testing, Maven and CDI), slides 11-20.</p>
+ * <p><b>Slides:</b> GJA 2 (Testing, Maven and JAX), slides 5-15.</p>
  *
  * <p><b>Try it:</b> run {@code mvn -pl portal test -Dtest=CalculatorTest} and read the report.</p>
  *

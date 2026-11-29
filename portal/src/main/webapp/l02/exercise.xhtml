@@ -1,17 +1,31 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:h="jakarta.faces.html"
-                xmlns:f="jakarta.faces.core"
                 xmlns:ui="jakarta.faces.facelets"
-                xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/templates/example.xhtml">
 
     <ui:param name="exampleId" value="L02-X01"/>
 
     <ui:define name="demo">
-        <h:form>
-            <h3>Testing and CDI Exercise</h3>
-            <p>Complete the missing assertions in the JUnit test class and fill in the TODO gaps in the CDI lifecycle bean.</p>
-            <p><b>Instructions:</b> Check the source files for instructions marked with <code>// TODO</code>.</p>
-        </h:form>
+        <ol>
+            <li>Read <code>portal/src/test/java/cz/vutbr/fit/gja/l02/exercises/AbstractBankAccountTest.java</code>:
+                a model JUnit 5 test with <code>@BeforeEach</code>, <code>assertEquals</code> and
+                <code>assertThrows</code>.</li>
+            <li>Open <code>portal/src/main/java/cz/vutbr/fit/gja/l02/exercises/BankAccountExercise.java</code> and complete
+                the three <code>// TODO (L02-X01, step n)</code> comments (steps 1-3). The rules are in the Javadoc of
+                <code>BankAccount</code>.</li>
+            <li>In <code>BankAccountExerciseTest.java</code> remove the line <code>@Disabled(...)</code> and do
+                <b>step 4</b>: write the missing test method yourself.</li>
+            <li>Run <code>mvn -pl portal test</code>. All tests green = exercise solved.</li>
+            <li>Only then compare with the sample solution (last tab below) and with
+                <code>BankAccountSolutionTest</code>.</li>
+        </ol>
+        <div class="gja-box">
+            Slides 5-10: <code>@BeforeEach</code> prepares the fixture (slide 6), <code>assertThrows</code> checks an
+            exception (slide 7), <code>assertEquals</code> compares results (slide 9) and <code>fail()</code> marks a test
+            that is not written yet (slide 10). The slides call the set of data a test needs a <i>fixture</i> (slide 3).
+        </div>
+        <div class="gja-box">
+            JUnit creates a new test object for every test method and runs <code>@BeforeEach</code> first, so each test
+            starts with a fresh, empty account. That is why tests never depend on each other.
+        </div>
     </ui:define>
 </ui:composition>

@@ -1,0 +1,29 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-EXT"/>
+
+    <ui:define name="demo">
+        <p>A small application in three parts. Add some items, then reload the frame content with your browser:
+           nothing is added twice.</p>
+        <iframe src="#{request.contextPath}/l01/mvc/todo" title="Mini MVC application"
+                style="width:100%; height:280px; border:1px solid #ccc; background:#fff;"></iframe>
+    </ui:define>
+
+    <ui:define name="explanation">
+        <section class="gja-section">
+            <h2>Who does what</h2>
+            <table class="gja-table">
+                <thead><tr><th>MVC part</th><th>Class or file</th><th>Responsibility</th></tr></thead>
+                <tbody>
+                    <tr><td>Model</td><td><code>TodoItem</code> (JavaBean)</td><td>the data; no knowledge of HTTP</td></tr>
+                    <tr><td>Controller</td><td><code>TodoServlet</code></td><td>reads the request, changes the model, picks the view</td></tr>
+                    <tr><td>View</td><td><code>todo-view.jsp</code></td><td>only displays the model with EL and JSTL</td></tr>
+                </tbody>
+            </table>
+            <p><code>doGet</code> puts the list into the request and <b>forwards</b> to the JSP. <code>doPost</code> changes the
+               list and <b>redirects</b> to <code>doGet</code>, so a reload does not repeat the POST.</p>
+        </section>
+    </ui:define>
+</ui:composition>

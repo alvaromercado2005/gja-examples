@@ -13,7 +13,7 @@ import jakarta.inject.Named;
  *
  * <p><b>Demonstrates:</b> Race conditions occurring in shared servlet/bean instance variables 
  * and how to prevent them using thread-safe structures like AtomicInteger.</p>
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 21-30.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slides 9-12.</p>
  * <p><b>Try it:</b> Go to the L01 Thread Safety page, click the run button, and observe 
  * the discrepancy between the unsafe counter and the safe counter.</p>
  * <p><b>Pitfall:</b> Servlets and CDI request/application beans can be accessed concurrently by multiple threads; 

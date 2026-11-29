@@ -1,0 +1,62 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L02-EXT2"/>
+
+    <ui:define name="demo">
+        <h3>Continuous integration with GitHub Actions</h3>
+        <p>The file <code>.github/workflows/ci.yml</code> tells GitHub to run <code>mvn -B package</code> (the same command
+           you run locally: it compiles every module and runs all tests) on every push to <code>main</code> and on every pull
+           request. The result appears as a green tick or a red cross on the pull request.</p>
+        <pre><code class="language-yaml"># L02-EXT2 - Continuous integration: build and test the whole project on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven            # keeps ~/.m2 between runs, so the build is much faster
+
+      # Same command as on your computer: compiles all modules and runs ALL tests.
+      # PITFALL: the job fails if any test fails, so a broken pull request cannot be merged by accident.
+      - name: Build and test
+        run: mvn -B package
+
+      - name: Upload the WAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: gja-war
+          path: portal/target/gja.war
+</code></pre>
+        <p>Slide 21 lists the principles of continuous integration: keep the code in a repository, automate the build, make
+           the build self-testing, build and test every commit, and let everybody see the results. The slides use
+           <b>Jenkins</b> (slide 22), which you install and run yourself (<code>java -jar jenkins.war</code>); GitHub Actions
+           gives the same result without a server of your own, because GitHub runs the job.</p>
+        <ol>
+            <li><b>on</b>: the events that start the workflow.</li>
+            <li><b>setup-java</b> installs JDK 21 and caches the Maven repository.</li>
+            <li><b>run</b>: the build; a failing test fails the job.</li>
+        </ol>
+        <div class="gja-box gja-box-warn">
+            <b>PITFALL:</b> CI starts from a clean machine. If the build works only on your computer (a missing file,
+            a local setting), CI shows it. Tests that need Docker, a browser or a running server must stay disabled
+            (like <code>PortalSeleniumTest</code>), or the job fails.
+        </div>
+    </ui:define>
+</ui:composition>

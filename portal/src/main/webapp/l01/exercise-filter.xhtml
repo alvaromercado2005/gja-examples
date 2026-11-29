@@ -1,0 +1,28 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/templates/example.xhtml">
+
+    <ui:param name="exampleId" value="L01-X01"/>
+
+    <ui:define name="demo">
+        <ol>
+            <li>Open <code>portal/src/main/java/cz/vutbr/fit/gja/l01/exercises/AuthFilterExercise.java</code>.</li>
+            <li>Complete the three <code>// TODO (L01-X01, step n)</code> comments: the <code>@WebFilter</code>
+                annotation, the session check and the <code>chain.doFilter</code> call. The rules are in the Javadoc of
+                <code>AuthFilter</code>.</li>
+            <li>In <code>portal/src/test/java/.../l01/exercises/AuthFilterExerciseTest.java</code> remove the line
+                <code>@Disabled(...)</code>.</li>
+            <li>Run <code>mvn -pl portal test</code>. All tests green = exercise solved.</li>
+            <li>Only then compare with the sample solution (last tab below).</li>
+        </ol>
+        <div class="gja-box">
+            The slides (13 and 15) register a filter in <code>web.xml</code>; slide 13 adds that the same configuration can
+            be done with annotations, which is what step 1 asks for. Slide 15 also notes that security is mostly handled
+            in other ways: this filter is a teaching example of the <code>doFilter</code> contract.
+        </div>
+        <div class="gja-box">
+            No server is needed: the test calls your filter with fake request, response, session and chain objects
+            and checks whether it redirected or let the request through.
+        </div>
+    </ui:define>
+</ui:composition>

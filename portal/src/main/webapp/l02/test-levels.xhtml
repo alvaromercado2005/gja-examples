@@ -8,15 +8,26 @@
     <ui:param name="exampleId" value="L02-E01"/>
 
     <ui:define name="demo">
-        <h:form>
-            <h3>Test Levels in Software Engineering</h3>
-            <p>Demonstrates the four testing levels: Unit, Integration, System, and Acceptance.</p>
-            <ul>
-                <li><b>Unit Tests:</b> Test isolated components using JUnit 5.</li>
-                <li><b>Integration Tests:</b> Test component interactions (e.g., Arquillian).</li>
-                <li><b>System Tests:</b> Verify the complete integrated system.</li>
-                <li><b>Acceptance Tests:</b> Validate business rules and UI workflows (e.g., Selenium).</li>
-            </ul>
-        </h:form>
+        <h3>Test Levels in Software Engineering</h3>
+        <p>The four testing levels, and where each one lives in <b>this</b> project:</p>
+        <table class="gja-table">
+            <thead><tr><th>Level</th><th>What it checks</th><th>Real example in this project</th></tr></thead>
+            <tbody>
+                <tr><td><b>Unit</b></td><td>One class in isolation, no container (JUnit 5)</td>
+                    <td><code>portal/src/test/java/cz/vutbr/fit/gja/l02/junit/CalculatorTest.java</code> tests
+                        <code>Calculator</code> (L02-E02)</td></tr>
+                <tr><td><b>Integration</b></td><td>Components working together inside a container (Arquillian)</td>
+                    <td><code>portal/src/test/java/cz/vutbr/fit/gja/l02/arquillian/CdiIntegrationTest.java</code>
+                        injects <code>OrderBean</code> with Weld embedded (L02-E03)</td></tr>
+                <tr><td><b>System</b></td><td>The whole application deployed and running</td>
+                    <td><code>mvn package</code> + <code>docker compose up</code>: the portal on WildFly, opened by hand</td></tr>
+                <tr><td><b>Acceptance</b></td><td>What a user does in a browser (Selenium)</td>
+                    <td><code>portal/src/test/java/cz/vutbr/fit/gja/l02/selenium/PortalSeleniumTest.java</code> (L02-E04, disabled)</td></tr>
+            </tbody>
+        </table>
+        <p>Slide 3 also defines two terms used in this project: a <b>fixture</b> is all the input data a test needs so it can be
+           repeated (the <code>@BeforeEach</code> method of L02-X01 builds one), and <b>regression testing</b> checks that a fix or
+           a new feature did not break something else (what <code>mvn package</code> does for you on every build).</p>
+        <p>Run only the unit test: <code>mvn -pl portal test -Dtest=CalculatorTest</code>.</p>
     </ui:define>
 </ui:composition>

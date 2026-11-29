@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * <b>L01-E02 - doGet vs doPost Request Handling</b>
  *
  * <p><b>Demonstrates:</b> How servlets handle HTTP GET (query parameters) and HTTP POST (form body data) requests.</p>
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 11-20.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slides 16-25.</p>
  * <p><b>Try it:</b> Submit data using GET or POST methods and observe how parameters are extracted and processed.</p>
  * <p><b>Pitfall:</b> Always escape user input before rendering it back into HTML to prevent Cross-Site Scripting (XSS) vulnerabilities.</p>
  */
