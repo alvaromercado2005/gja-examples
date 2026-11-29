@@ -13,7 +13,8 @@
 
 services:
   wildfly:
-    image: quay.io/wildfly/wildfly:latest-jdk21
+    # Pinned so everyone (and the examiner, later) runs the same server; "latest" would change over time.
+    image: quay.io/wildfly/wildfly:42.0.0.Final-jdk21
     container_name: gja-wildfly
     ports:
       - "8080:8080"
