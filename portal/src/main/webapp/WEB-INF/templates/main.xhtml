@@ -39,13 +39,13 @@
                     </h:link>
                     <ui:fragment rendered="#{lec.number == menu.currentLecture}">
                     <ul>
-                        <ui:repeat value="#{lec.examples}" var="ex">
-                            <li class="#{ex.exercise ? 'is-exercise' : ''}">
-                                <ui:fragment rendered="#{not ex.external}">
-                                    <h:link outcome="#{ex.page}" value="#{ex.title}"/>
+                        <ui:repeat value="#{lec.examples}" var="menuExample">
+                            <li class="#{menuExample.exercise ? 'is-exercise' : ''}">
+                                <ui:fragment rendered="#{not menuExample.external}">
+                                    <h:link outcome="#{menuExample.page}" value="#{menuExample.title}"/>
                                 </ui:fragment>
-                                <ui:fragment rendered="#{ex.external}">
-                                    <h:outputLink value="#{ex.page}" target="_blank">#{ex.title} &#8599;</h:outputLink>
+                                <ui:fragment rendered="#{menuExample.external}">
+                                    <h:outputLink value="#{menuExample.page}" target="_blank">#{menuExample.title} &#8599;</h:outputLink>
                                 </ui:fragment>
                             </li>
                         </ui:repeat>
@@ -60,6 +60,7 @@
         </main>
     </div>
 
+    <h:outputScript name="js/gja.js" target="body"/>
     <script>
         // Highlight every "pre > code.language-..." block once the page is loaded.
         if (window.hljs) { hljs.highlightAll(); }

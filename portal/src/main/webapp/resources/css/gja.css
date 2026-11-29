@@ -75,6 +75,9 @@ code, pre, .gja-mono { font-family: ui-monospace, "Cascadia Code", Consolas, mon
     font-size: 18px; margin: 0 0 10px; padding-bottom: 6px;
     border-bottom: 2px solid var(--gja-line); color: var(--gja-accent);
 }
+.gja-details { border-top: 1px solid var(--gja-line); padding-top: 12px; }
+.gja-details summary { color: var(--gja-accent); font-weight: 600; cursor: pointer; }
+.gja-details[open] summary { margin-bottom: 12px; }
 .gja-demo {
     background: var(--gja-surface); border: 1px solid var(--gja-line);
     border-radius: 8px; padding: 18px;

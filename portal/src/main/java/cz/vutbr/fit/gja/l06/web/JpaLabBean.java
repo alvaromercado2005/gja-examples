@@ -16,6 +16,8 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -29,11 +31,12 @@ import java.util.UUID;
  * entity states, Criteria API and native SQL). Each public action runs in one transaction
  * and writes its observations to the page.</p>
  *
- * <p><b>Slides:</b> GJA 6 (Java Persistence API and Hibernate); slide numbers still to be
- * filled in the catalog.</p>
+ * <p><b>Slides:</b> GJA 7 PDF (portal lecture 6); each example's range is in
+ * catalog/l06.json.</p>
  *
  * <p><b>Try it:</b> Lecture 6 &gt; any of the examples above, press "Run" and read the log;
- * the generated SQL is in the WildFly log ({@code hibernate.show_sql}).</p>
+ * the generated SQL is in the WildFly log ({@code hibernate.show_sql}); E03 also
+ * shows the statement count on its page.</p>
  *
  * <p><b>Pitfall:</b> see the {@code // PITFALL:} comment in each method - every action shows
  * one classic exam trap.</p>
@@ -81,15 +84,19 @@ public class JpaLabBean {
         em.flush();
         Long id = original.getId();
         em.clear(); // Force the first find to load from the database.
+        Statistics stats = em.getEntityManagerFactory().unwrap(SessionFactory.class).getStatistics();
+        stats.setStatisticsEnabled(true);
+        long statementsBeforeFind = stats.getPrepareStatementCount();
         Customer first = em.find(Customer.class, id);
         Customer second = em.find(Customer.class, id);
+        long findStatements = stats.getPrepareStatementCount() - statementsBeforeFind;
         boolean same = first == second;
         boolean beforeDetach = em.contains(first);
         em.detach(first);
         result = "Two find() calls return the same object: " + same
                 + "\ncontains() before detach: " + beforeDetach
                 + "\ncontains() after detach: " + em.contains(first)
-                + "\nLook for only one SELECT in the WildFly SQL log.";
+                + "\nSQL statements for two find() calls: " + findStatements;
     }
 
     /** L06-E04: persist, find, detach, merge, refresh and remove. */

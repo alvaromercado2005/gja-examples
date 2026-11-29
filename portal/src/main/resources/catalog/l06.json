@@ -2,7 +2,7 @@
   {
     "id": "L06-E01",
     "title": "Entities and composite identity",
-    "slides": "",
+    "slides": "4-6",
     "level": "basic",
     "page": "/l06/l06-e01.xhtml",
     "sources": [
@@ -23,7 +23,7 @@
   {
     "id": "L06-E02",
     "title": "Generated identifiers",
-    "slides": "",
+    "slides": "7-9",
     "level": "intermediate",
     "page": "/l06/l06-e02.xhtml",
     "sources": [
@@ -41,7 +41,7 @@
   {
     "id": "L06-E03",
     "title": "Persistence context identity",
-    "slides": "",
+    "slides": "10-11",
     "level": "basic",
     "page": "/l06/l06-e03.xhtml",
     "sources": [
@@ -57,7 +57,7 @@
   {
     "id": "L06-E04",
     "title": "EntityManager operations",
-    "slides": "",
+    "slides": "13-15",
     "level": "basic",
     "page": "/l06/l06-e04.xhtml",
     "sources": [
@@ -73,7 +73,7 @@
   {
     "id": "L06-E05",
     "title": "JPA queries",
-    "slides": "",
+    "slides": "16-20",
     "level": "basic",
     "page": "/l06/l06-e05.xhtml",
     "sources": [
@@ -89,7 +89,7 @@
   {
     "id": "L06-E06",
     "title": "Annotated and XML field mappings",
-    "slides": "",
+    "slides": "21-24",
     "level": "intermediate",
     "page": "/l06/l06-e06.xhtml",
     "sources": [
@@ -107,7 +107,7 @@
   {
     "id": "L06-E07",
     "title": "Entity relationships",
-    "slides": "",
+    "slides": "25-27",
     "level": "basic",
     "page": "/l06/l06-e07.xhtml",
     "sources": [
@@ -123,7 +123,7 @@
   {
     "id": "L06-E08",
     "title": "JPA in Java SE",
-    "slides": "",
+    "slides": "28-31",
     "level": "intermediate",
     "page": "/l06/l06-e08.xhtml",
     "sources": [
@@ -139,7 +139,7 @@
   {
     "id": "L06-E09",
     "title": "Native Hibernate and XML mapping",
-    "slides": "",
+    "slides": "42-49",
     "level": "intermediate",
     "page": "/l06/l06-e09.xhtml",
     "sources": [
@@ -155,7 +155,7 @@
   {
     "id": "L06-E10",
     "title": "Entity states",
-    "slides": "",
+    "slides": "50-54",
     "level": "basic",
     "page": "/l06/l06-e10.xhtml",
     "sources": [
@@ -171,7 +171,7 @@
   {
     "id": "L06-E11",
     "title": "Hibernate Query Language",
-    "slides": "",
+    "slides": "55-62",
     "level": "intermediate",
     "page": "/l06/l06-e11.xhtml",
     "sources": [
@@ -189,7 +189,7 @@
   {
     "id": "L06-E12",
     "title": "CriteriaBuilder queries",
-    "slides": "",
+    "slides": "63-65",
     "level": "basic",
     "page": "/l06/l06-e12.xhtml",
     "sources": [
@@ -205,7 +205,7 @@
   {
     "id": "L06-E13",
     "title": "Native SQL query",
-    "slides": "",
+    "slides": "66-67",
     "level": "basic",
     "page": "/l06/l06-e13.xhtml",
     "sources": [
@@ -221,7 +221,7 @@
   {
     "id": "L06-E14",
     "title": "First- and second-level cache",
-    "slides": "",
+    "slides": "69",
     "level": "intermediate",
     "page": "/l06/l06-e14.xhtml",
     "sources": [
@@ -239,7 +239,7 @@
   {
     "id": "L06-E15",
     "title": "Hibernate Interceptor callbacks",
-    "slides": "",
+    "slides": "70",
     "level": "intermediate",
     "page": "/l06/l06-e15.xhtml",
     "sources": [
@@ -257,7 +257,7 @@
   {
     "id": "L06-EXT",
     "title": "The N plus one query problem",
-    "slides": "",
+    "slides": "25-27",
     "level": "extended",
     "page": "/l06/l06-ext.xhtml",
     "sources": [
@@ -275,7 +275,7 @@
   {
     "id": "L06-X01",
     "title": "Exercise: bidirectional relationship",
-    "slides": "",
+    "slides": "25-27",
     "level": "exercise",
     "page": "/l06/l06-x01.xhtml",
     "sources": [
@@ -291,7 +291,7 @@
   {
     "id": "L06-X02",
     "title": "Exercise: three HQL queries",
-    "slides": "",
+    "slides": "55-58",
     "level": "exercise",
     "page": "/l06/l06-x02.xhtml",
     "sources": [
@@ -307,7 +307,7 @@
   {
     "id": "L06-X03",
     "title": "Exercise: predict entity states",
-    "slides": "",
+    "slides": "50-54",
     "level": "exercise",
     "page": "/l06/l06-x03.xhtml",
     "sources": [

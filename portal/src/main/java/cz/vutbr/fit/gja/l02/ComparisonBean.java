@@ -18,7 +18,7 @@ import static jakarta.faces.context.FacesContext.getCurrentInstance;
  * <p><b>Demonstrates:</b> the same "add" operation invoked as a REST resource and as a
  * document/literal SOAP service in one request, so their contracts and results can be compared.</p>
  *
- * <p><b>Slides:</b> GJA 2 (Testing, Maven and JAX); slide numbers still to be filled in the catalog.</p>
+ * <p><b>Slides:</b> GJA 2, slides 49-50 and 69-70.</p>
  *
  * <p><b>Try it:</b> Lecture 2 &gt; REST vs SOAP, press "Run both clients" and compare the
  * HTTP status of the REST call with the typed SOAP result.</p>

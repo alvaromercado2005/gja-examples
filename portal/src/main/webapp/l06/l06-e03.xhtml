@@ -5,7 +5,7 @@
     <ui:param name="exampleId" value="L06-E03"/>
     <ui:define name="demo">
         <h:form>
-            <p>Two find() calls for the same key return one Java instance in a persistence context.</p>
+            <p>Two find() calls for the same key return one Java instance. Compare the SQL statement count below.</p>
             <h:commandButton value="Run" action="#{l06JpaLab.context}"/>
             <h:panelGroup layout="block" styleClass="gja-log">
                 <h:outputText value="#{l06JpaLab.result}" style="white-space:pre-wrap"/>

@@ -100,7 +100,7 @@
   {
     "id": "L02-E10",
     "title": "REST CRUD with JAX-RS",
-    "slides": "",
+    "slides": "49-58",
     "level": "basic",
     "page": "/l02/rest-crud.xhtml",
     "sources": [
@@ -118,7 +118,7 @@
   {
     "id": "L02-E11",
     "title": "Path, query and matrix parameters",
-    "slides": "",
+    "slides": "57-61",
     "level": "basic",
     "page": "/l02/rest-parameters.xhtml",
     "sources": [
@@ -135,7 +135,7 @@
   {
     "id": "L02-E12",
     "title": "Calling REST with the JAX-RS client",
-    "slides": "",
+    "slides": "53-58",
     "level": "intermediate",
     "page": "/l02/rest-client.xhtml",
     "sources": [
@@ -152,7 +152,7 @@
   {
     "id": "L02-E13",
     "title": "JAXB object and XML round trip",
-    "slides": "",
+    "slides": "64-66",
     "level": "basic",
     "page": "/l02/jaxb.xhtml",
     "sources": [
@@ -170,7 +170,7 @@
   {
     "id": "L02-E14",
     "title": "JAX-WS document and RPC SOAP",
-    "slides": "",
+    "slides": "77-85",
     "level": "intermediate",
     "page": "/l02/soap.xhtml",
     "sources": [
@@ -193,7 +193,7 @@
   {
     "id": "L02-E15",
     "title": "Binary SOAP with MTOM",
-    "slides": "",
+    "slides": "86",
     "level": "intermediate",
     "page": "/l02/mtom.xhtml",
     "sources": [
@@ -211,7 +211,7 @@
   {
     "id": "L02-EXT",
     "title": "REST versus SOAP",
-    "slides": "",
+    "slides": "49-50, 69-70",
     "level": "extended",
     "page": "/l02/comparison.xhtml",
     "sources": [
@@ -264,7 +264,7 @@
   {
     "id": "L02-X10",
     "title": "Exercise: complete a REST resource",
-    "slides": "",
+    "slides": "57-58",
     "level": "exercise",
     "page": "/l02/l02-x10.xhtml",
     "sources": [

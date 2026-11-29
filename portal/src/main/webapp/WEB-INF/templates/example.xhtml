@@ -10,8 +10,8 @@
         <ui:define name="explanation"> ...optional text...  </ui:define>
     </ui:composition>
 
-  Everything else (title, slides, summary, key points, source code tabs)
-  is generated from the catalog entry with that id.
+  The title, summary, optional notes and source code tabs are generated
+  from the catalog entry with that id.
 -->
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="jakarta.faces.html"
@@ -21,43 +21,29 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/templates/main.xhtml">
 
-    <ui:param name="ex" value="#{catalog.example(exampleId)}"/>
+    <ui:param name="currentExample" value="#{catalog.example(exampleId)}"/>
 
-    <ui:define name="title">#{exampleId} · #{ex.title}</ui:define>
+    <ui:define name="title">#{exampleId} · #{currentExample.title}</ui:define>
 
     <ui:define name="content">
-        <ui:fragment rendered="#{empty ex}">
+        <ui:fragment rendered="#{empty currentExample}">
             <div class="gja-box gja-box-warn">
                 Example <b>#{exampleId}</b> is not in the catalog. Add it to <code>catalog/lNN.json</code>.
             </div>
         </ui:fragment>
 
-        <ui:fragment rendered="#{not empty ex}">
-            <!-- 1. Header -->
+        <ui:fragment rendered="#{not empty currentExample}">
             <div class="gja-breadcrumb">
-                <h:link outcome="/lecture" value="Lecture #{ex.lecture}">
-                    <f:param name="n" value="#{ex.lecture}"/>
+                <h:link outcome="/lecture" value="Lecture #{currentExample.lecture}">
+                    <f:param name="n" value="#{currentExample.lecture}"/>
                 </h:link>
-                <span> / #{ex.id}</span>
+                <span> / #{currentExample.id}</span>
             </div>
-            <h1 class="gja-title">#{ex.title}</h1>
-            <div class="gja-meta">
-                <span class="gja-tag">#{ex.id}</span>
-                <span class="gja-tag gja-level-#{ex.level}">#{ex.level}</span>
-                <ui:fragment rendered="#{not empty ex.slides}">
-                    <span class="gja-tag gja-tag-plain">Slides #{ex.slides}</span>
-                </ui:fragment>
-            </div>
+            <h1 class="gja-title">#{currentExample.title}</h1>
+            <p class="gja-summary">#{currentExample.summary}</p>
 
-            <!-- 2. What you will learn -->
             <section class="gja-section">
-                <h2>#{ex.exercise ? 'Your task' : 'What you will learn'}</h2>
-                <p class="gja-summary">#{ex.summary}</p>
-            </section>
-
-            <!-- 3. Live demo (or the exercise instructions) -->
-            <section class="gja-section">
-                <h2>#{ex.exercise ? 'Instructions' : 'Live demo'}</h2>
+                <h2>#{currentExample.exercise ? 'Exercise' : 'Try it'}</h2>
                 <div class="gja-demo">
                     <ui:insert name="demo">
                         <p class="gja-muted">This example has no live demo.</p>
@@ -65,34 +51,31 @@
                 </div>
             </section>
 
-            <!-- 4. Optional longer explanation -->
             <ui:insert name="explanation"/>
 
-            <!-- 5. Key points and pitfalls -->
-            <ui:fragment rendered="#{not empty ex.keyPoints}">
-                <section class="gja-section">
-                    <h2>Key points</h2>
+            <ui:fragment rendered="#{not empty currentExample.keyPoints}">
+                <details class="gja-section gja-details">
+                    <summary>Notes</summary>
                     <ul class="gja-keypoints">
-                        <ui:repeat value="#{ex.keyPoints}" var="kp">
+                        <ui:repeat value="#{currentExample.keyPoints}" var="kp">
                             <li class="#{kp.startsWith('PITFALL') ? 'is-pitfall' : ''}">#{kp}</li>
                         </ui:repeat>
                     </ul>
-                </section>
+                </details>
             </ui:fragment>
 
-            <!-- 6. Source code, one tab per file listed in the catalog -->
-            <ui:fragment rendered="#{not empty ex.sources}">
-                <section class="gja-section">
-                    <h2>Source code</h2>
+            <ui:fragment rendered="#{not empty currentExample.sources}">
+                <details class="gja-section gja-details">
+                    <summary>Source code</summary>
                     <p:tabView styleClass="gja-sources">
-                        <c:forEach items="#{ex.sources}" var="src">
+                        <c:forEach items="#{currentExample.sources}" var="src">
                             <p:tab title="#{sources.fileName(src)}">
                                 <div class="gja-path">#{src}</div>
                                 <pre><code class="language-#{sources.language(src)}">#{sources.read(src)}</code></pre>
                             </p:tab>
                         </c:forEach>
                     </p:tabView>
-                </section>
+                </details>
             </ui:fragment>
         </ui:fragment>
     </ui:define>
