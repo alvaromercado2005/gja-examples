@@ -16,7 +16,7 @@ import jakarta.servlet.annotation.WebListener;
  * <p><b>Demonstrates:</b> a {@link ServletContextListener} is called once when the web
  * application starts and once when it stops - before any filter or servlet runs.</p>
  *
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 41-50.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slide 15.</p>
  *
  * <p><b>Try it:</b> Lecture 1 &gt; Filters and Listeners: the first line of the log was
  * written by {@link #contextInitialized} when the portal was deployed.</p>

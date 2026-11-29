@@ -7,7 +7,7 @@ import jakarta.inject.Named;
  * <b>L01-E06 - Custom Annotations and Reflection</b>
  *
  * <p><b>Demonstrates:</b> Creating custom annotations and inspecting them at runtime using Java Reflection.</p>
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 51-60.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slides 30-38.</p>
  * <p><b>Try it:</b> Click the button to inspect the metadata of the sample class via reflection.</p>
  * <p><b>Pitfall:</b> Annotations must have @Retention(RetentionPolicy.RUNTIME) if they need to be read via reflection at runtime.</p>
  */

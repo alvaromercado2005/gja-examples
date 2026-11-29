@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpSession;
  * <b>L01-E04 - Session Handling and Cookies</b>
  *
  * <p><b>Demonstrates:</b> Managing user sessions on the server side and HTTP cookies on the client side.</p>
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 31-40.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slides 48-49.</p>
  * <p><b>Try it:</b> Submit a username through the form to store it in both the session and a cookie, then observe persistence.</p>
  * <p><b>Pitfall:</b> Always encode cookie values containing spaces or special characters using URLEncoder/URLDecoder, 
  * and escape user output to prevent XSS vulnerabilities.</p>

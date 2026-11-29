@@ -13,7 +13,7 @@ import org.junit.jupiter.params.provider.CsvSource;
  *
  * <p><b>Demonstrates:</b> JUnit 5 annotations like @Test, fixtures (@BeforeEach),
  * and parameterized tests running during standard Maven builds.</p>
- * <p><b>Slides:</b> GJA 2 (Testing, Maven and CDI), slides 11-20.</p>
+ * <p><b>Slides:</b> GJA 2 (Testing, Maven and JAX), slides 5-15.</p>
  * <p><b>Pitfall:</b> Tests must never depend on external database states or network
  * availability to ensure they pass reliably during {@code mvn package}.</p>
  */

@@ -10,8 +10,16 @@
     <ui:define name="demo">
         <h:form>
             <h3>Container Integration with Arquillian and ShrinkWrap</h3>
-            <p>Demonstrates deploying a micro-archive into WildFly to test CDI injection inside a real container.</p>
-            <p><b>PITFALL:</b> Requires a running container environment, so it is placed under the separate Maven profile <code>-Pit</code>.</p>
+            <p>Demonstrates building a micro-archive with ShrinkWrap and deploying it with Arquillian to test
+               CDI injection in a real container.</p>
+            <p>Here the container is <b>Weld embedded</b>: it starts inside the test JVM
+               (<code>arquillian-weld-embedded</code>), so the test runs with every normal
+               <code>mvn package</code> or <code>mvn test</code>. No WildFly and no extra Maven profile are needed.</p>
+            <p>Slide 16 shows <code>@RunWith(Arquillian.class)</code>, which is the JUnit 4 way. This project uses JUnit 5,
+               so the test class carries <code>@ExtendWith(ArquillianExtension.class)</code> instead; the
+               <code>@Deployment</code> method that returns a ShrinkWrap archive is the same.</p>
+            <p><b>PITFALL:</b> Weld embedded provides only CDI. A test that needs EJB, JPA or a servlet container would
+               need a different Arquillian container adapter (for example a managed or remote WildFly).</p>
         </h:form>
     </ui:define>
 </ui:composition>

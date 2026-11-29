@@ -2,25 +2,25 @@
   {
     "id": "L01-E01",
     "title": "Servlet Lifecycle",
-    "slides": "1-10",
+    "slides": "9-14",
     "level": "basic",
     "page": "/l01/lifecycle.xhtml",
     "sources": [
-      "java/cz/vutbr/fit/gja/l01/HelloServlet.java",
+      "java/cz/vutbr/fit/gja/l01/LifecycleServlet.java",
       "webapp/l01/lifecycle.xhtml",
       "webapp/l01/lifecycle.jsp"
     ],
-    "summary": "Demonstrates servlet lifecycle methods (init, service, destroy) and single instance behavior.",
+    "summary": "LifecycleServlet logs every init(), service(), doGet() and destroy() call with the time and the hashCode of the instance: one object serves all requests.",
     "keyPoints": [
-      "Servlets are instantiated only once per container.",
-      "Track lifecycle events using the ServletContext.",
-      "PITFALL: There is one servlet instance for all requests, so its fields are shared between threads."
+      "The container creates ONE servlet instance: the hash is the same on every log line.",
+      "init() runs once (at deployment with loadOnStartup = 1), service() and doGet() run for every request, destroy() once when the application stops.",
+      "PITFALL: there is one servlet instance for all requests, so its fields are shared between threads (use local variables, or a thread-safe type such as AtomicInteger)."
     ]
   },
   {
     "id": "L01-E02",
     "title": "doGet vs doPost",
-    "slides": "11-20",
+    "slides": "16-25",
     "level": "basic",
     "page": "/l01/form.xhtml",
     "sources": [
@@ -36,7 +36,7 @@
   {
     "id": "L01-E03",
     "title": "Thread Safety",
-    "slides": "21-30",
+    "slides": "9-12",
     "level": "intermediate",
     "page": "/l01/threads.xhtml",
     "sources": [
@@ -53,7 +53,7 @@
   {
     "id": "L01-E04",
     "title": "Session and Cookies",
-    "slides": "31-40",
+    "slides": "48-49",
     "level": "basic",
     "page": "/l01/session.xhtml",
     "sources": [
@@ -70,7 +70,7 @@
   {
     "id": "L01-E05",
     "title": "Filters and Listeners",
-    "slides": "41-50",
+    "slides": "15",
     "level": "extended",
     "page": "/l01/filters.xhtml",
     "sources": [
@@ -88,7 +88,7 @@
   {
     "id": "L01-E06",
     "title": "Custom Annotations and Reflection",
-    "slides": "51-60",
+    "slides": "30-38",
     "level": "intermediate",
     "page": "/l01/annotations.xhtml",
     "sources": [
@@ -106,7 +106,7 @@
   {
     "id": "L01-E07",
     "title": "JSP Internals and Syntax",
-    "slides": "61-70",
+    "slides": "43-55",
     "level": "basic",
     "page": "/l01/jsp-demo.xhtml",
     "sources": [
@@ -122,7 +122,7 @@
   {
     "id": "L01-E08",
     "title": "JavaBeans, EL, and JSTL",
-    "slides": "71-80",
+    "slides": "57-69",
     "level": "intermediate",
     "page": "/l01/el-jstl.xhtml",
     "sources": [
@@ -134,6 +134,60 @@
     "keyPoints": [
       "Unified EL allows accessing bean properties directly.",
       "PITFALL: ${} evaluates immediately, whereas #{} evaluates lazily (deferred evaluation)."
+    ]
+  },
+  {
+    "id": "L01-EXT",
+    "title": "Mini MVC application: servlet, JSP and JavaBean",
+    "slides": "42-68",
+    "level": "extended",
+    "page": "/l01/mvc-app.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/mvc/TodoServlet.java",
+      "java/cz/vutbr/fit/gja/l01/mvc/TodoItem.java",
+      "webapp/l01/todo-view.jsp",
+      "webapp/l01/mvc-app.xhtml"
+    ],
+    "summary": "A to-do list built with the MVC pattern: a servlet is the controller, a JSP is the view and a JavaBean is the model.",
+    "keyPoints": [
+      "The controller changes the model and chooses the view; the JSP only displays it.",
+      "doGet forwards to the JSP; doPost redirects back to doGet.",
+      "PITFALL: after a POST, redirect (Post/Redirect/Get); forwarding lets a browser reload repeat the POST."
+    ]
+  },
+  {
+    "id": "L01-X01",
+    "title": "Exercise: a filter that redirects to the login",
+    "slides": "13-15",
+    "level": "exercise",
+    "page": "/l01/exercise-filter.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/exercises/AuthFilter.java",
+      "java/cz/vutbr/fit/gja/l01/exercises/AuthFilterExercise.java",
+      "java/cz/vutbr/fit/gja/l01/exercises/solution/AuthFilterSolution.java"
+    ],
+    "summary": "Complete a filter that redirects to the login page when there is no session: the @WebFilter annotation, the session check and the chain.doFilter call.",
+    "keyPoints": [
+      "Each gap is marked // TODO (L01-X01, step n); the test calls the filter with fake request, response, session and chain objects.",
+      "PITFALL: getSession() creates a session when there is none; use getSession(false) to only look.",
+      "PITFALL: after sendRedirect, return; otherwise the request would continue down the chain."
+    ]
+  },
+  {
+    "id": "L01-X02",
+    "title": "Exercise: an annotation and the code that reads it",
+    "slides": "30-38",
+    "level": "exercise",
+    "page": "/l01/exercise-annotation.xhtml",
+    "sources": [
+      "java/cz/vutbr/fit/gja/l01/exercises/AnnotationReader.java",
+      "java/cz/vutbr/fit/gja/l01/exercises/AnnotationReaderExercise.java",
+      "java/cz/vutbr/fit/gja/l01/exercises/solution/AnnotationReaderSolution.java"
+    ],
+    "summary": "Write an annotation (@Retention, @Target and a member with a default value) and the code that reads it with getAnnotation.",
+    "keyPoints": [
+      "Each gap is marked // TODO (L01-X02, step n); the same tests check your version and the sample solution.",
+      "PITFALL: without @Retention(RUNTIME) the annotation is not kept at run time and getAnnotation returns null."
     ]
   }
 ]

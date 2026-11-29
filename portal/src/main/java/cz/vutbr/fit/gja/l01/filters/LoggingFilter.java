@@ -17,7 +17,7 @@ import cz.vutbr.fit.gja.l01.listeners.AppListener;
  * <b>L01-E05 - Servlet Filters and Request Interception</b>
  *
  * <p><b>Demonstrates:</b> Intercepting HTTP requests and responses before they reach servlets or JSPs.</p>
- * <p><b>Slides:</b> GJA 1 (Servlets and JSP), slides 41-50.</p>
+ * <p><b>Slides:</b> GJA 1 (Servlets and Java Server Pages), slide 15.</p>
  * <p><b>Try it:</b> Lecture 1 &gt; Filters and Listeners: call the servlet, press "Refresh log"
  * and see the line written before and the line written after the servlet.</p>
  * <p><b>Pitfall:</b> Always call chain.doFilter(request, response) inside a filter; forgetting it will hang the client request indefinitely.</p>

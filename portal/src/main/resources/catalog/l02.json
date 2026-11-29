@@ -2,7 +2,7 @@
   {
     "id": "L02-E01",
     "title": "Test Levels",
-    "slides": "1-10",
+    "slides": "3",
     "level": "basic",
     "page": "/l02/test-levels.xhtml",
     "sources": [
@@ -17,7 +17,7 @@
   {
     "id": "L02-E02",
     "title": "JUnit 5 Testing",
-    "slides": "11-20",
+    "slides": "5-15",
     "level": "basic",
     "page": "/l02/junit.xhtml",
     "sources": [
@@ -33,7 +33,7 @@
   {
     "id": "L02-E03",
     "title": "Arquillian and ShrinkWrap",
-    "slides": "21-30",
+    "slides": "16-18",
     "level": "intermediate",
     "page": "/l02/arquillian.xhtml",
     "sources": [
@@ -41,13 +41,16 @@
     ],
     "summary": "Integration testing inside a container using Arquillian and ShrinkWrap.",
     "keyPoints": [
-      "PITFALL: Requires a running container, so it must be placed in a separate Maven profile (-Pit)."
+      "ShrinkWrap builds the micro-archive in @Deployment; Arquillian deploys it and injects beans into the test class.",
+      "Slide 16 shows @RunWith(Arquillian.class) (JUnit 4); with JUnit 5, as in this project, the test uses @ExtendWith(ArquillianExtension.class).",
+      "The test runs with Weld embedded inside the test JVM, so it is part of the normal mvn package (no WildFly, no -Pit profile).",
+      "PITFALL: Weld embedded provides only CDI; EJB, JPA or servlet features need another container adapter."
     ]
   },
   {
     "id": "L02-E04",
     "title": "Selenium Browser Testing",
-    "slides": "31-39",
+    "slides": "19-20",
     "level": "intermediate",
     "page": "/l02/selenium.xhtml",
     "sources": [
@@ -55,13 +58,16 @@
     ],
     "summary": "End-to-end acceptance testing automating a web browser with Selenium.",
     "keyPoints": [
-      "PITFALL: Requires browser drivers and a running server; run under the -Pit profile."
+      "WebDriver talks to the browser directly (slide 20): no Selenium server is needed.",
+      "Use WebDriverWait with an expected condition, never Thread.sleep.",
+      "The test is @Disabled so mvn package does not need a browser; remove it temporarily to run it (see the page).",
+      "PITFALL: always call driver.quit(), or browser processes stay alive after the test."
     ]
   },
   {
     "id": "L02-E05",
     "title": "Maven Lifecycles and Scopes",
-    "slides": "40-50",
+    "slides": "31-40",
     "level": "basic",
     "page": "/l02/maven.xhtml",
     "sources": [
@@ -76,16 +82,19 @@
   {
     "id": "L02-E06",
     "title": "CDI: Injection Order and Scopes",
-    "slides": "51-60",
+    "slides": "17",
     "level": "intermediate",
     "page": "/l02/cdi-order.xhtml",
     "sources": [
+      "java/cz/vutbr/fit/gja/l02/cdi/OrderBean.java",
+      "java/cz/vutbr/fit/gja/l02/cdi/TaxCalculator.java",
       "webapp/l02/cdi-order.xhtml"
     ],
-    "summary": "Shows lifecycle order: constructor -> field injection -> @PostConstruct.",
+    "summary": "Shows the order in which CDI builds a bean (slide 17): constructor (field still null), injected fields, @Inject initializer methods, @PostConstruct.",
     "keyPoints": [
-      "Injected fields are null inside the constructor.",
-      "PITFALL: Do initialization requiring injected beans inside @PostConstruct, never in the constructor."
+      "The log shows the injected field as null in the constructor and as set afterwards.",
+      "Slide 17 order: constructor, injected fields, initializer methods, @PostConstruct.",
+      "PITFALL: never use an injected bean in the constructor; do it in @PostConstruct. The order of several initializer methods is not portable."
     ]
   },
   {
@@ -218,17 +227,38 @@
     ]
   },
   {
+    "id": "L02-EXT2",
+    "title": "Continuous integration with GitHub Actions",
+    "slides": "21-22",
+    "level": "extended",
+    "page": "/l02/ci.xhtml",
+    "sources": [
+      "webapp/l02/ci.xhtml"
+    ],
+    "summary": "A GitHub Actions workflow that builds the project and runs all tests on every push and pull request.",
+    "keyPoints": [
+      "Slide 21 principles: automate the build, make it self-testing, build every commit, share the results.",
+      "The workflow runs the same command as you do locally: mvn -B package.",
+      "PITFALL: CI starts from a clean machine; tests that need a browser or a running server must stay disabled."
+    ]
+  },
+  {
     "id": "L02-X01",
-    "title": "Testing and CDI Exercise",
-    "slides": "71-75",
+    "title": "Exercise: write and pass JUnit 5 tests",
+    "slides": "5-10",
     "level": "exercise",
     "page": "/l02/exercise.xhtml",
     "sources": [
+      "java/cz/vutbr/fit/gja/l02/exercises/BankAccount.java",
+      "java/cz/vutbr/fit/gja/l02/exercises/BankAccountExercise.java",
+      "java/cz/vutbr/fit/gja/l02/exercises/solution/BankAccountSolution.java",
       "webapp/l02/exercise.xhtml"
     ],
-    "summary": "Complete the missing assertions in JUnit tests and CDI lifecycle hooks.",
+    "summary": "Complete a small BankAccount class and write the missing JUnit 5 test (@BeforeEach, assertEquals, assertThrows) that checks it.",
     "keyPoints": [
-      "Fill in the TODOs to get the tests passing."
+      "Each gap is marked // TODO (L02-X01, step n); steps 1-3 are in BankAccountExercise, step 4 is a test you write.",
+      "@BeforeEach builds a fresh account for every test, so tests never depend on each other.",
+      "PITFALL: a rejected withdrawal must leave the balance unchanged: assertThrows alone does not prove it, add an assertEquals."
     ]
   },
   {

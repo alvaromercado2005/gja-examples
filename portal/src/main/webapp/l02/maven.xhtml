@@ -8,10 +8,67 @@
     <ui:param name="exampleId" value="L02-E05"/>
 
     <ui:define name="demo">
-        <h:form>
-            <h3>Maven Lifecycles and Dependency Scopes</h3>
-            <p>Explains build lifecycles (clean, default, site), execution phases, and scopes (compile, provided, test, runtime).</p>
-            <p><b>PITFALL:</b> Dependencies scoped as <code>provided</code> are not transitive and must be supplied by WildFly.</p>
-        </h:form>
+        <h3>Maven Lifecycles and Dependency Scopes</h3>
+        <p>Build lifecycles (clean, default, site) are made of phases; asking for a phase runs all the phases before it.
+           In this project:</p>
+        <ul>
+            <li><code>mvn -pl portal test</code> runs the default lifecycle up to <b>test</b> (compile, then the JUnit tests).</li>
+            <li><code>mvn package</code> goes on to <b>package</b> and builds <code>portal/target/gja.war</code>
+                (<code>finalName</code> is <code>gja</code>, hence the URL <code>/gja</code>).</li>
+        </ul>
+        <h3>Scopes in the real <code>portal/pom.xml</code></h3>
+        <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;jakarta.platform&lt;/groupId&gt;
+    &lt;artifactId&gt;jakarta.jakartaee-api&lt;/artifactId&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;org.primefaces&lt;/groupId&gt;
+    &lt;artifactId&gt;primefaces&lt;/artifactId&gt;
+    &lt;classifier&gt;jakarta&lt;/classifier&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;org.hibernate.orm&lt;/groupId&gt;
+    &lt;artifactId&gt;hibernate-core&lt;/artifactId&gt;
+    &lt;version&gt;${hibernate.version}&lt;/version&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+    &lt;version&gt;${junit.version}&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;org.jboss.arquillian.container&lt;/groupId&gt;
+    &lt;artifactId&gt;arquillian-weld-embedded&lt;/artifactId&gt;
+    &lt;version&gt;4.0.1.Final&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+        <ul>
+            <li><b>jakartaee-api</b> has no scope here: the parent <code>pom.xml</code> manages it as
+                <code>provided</code> (WildFly already contains the implementation, so it must NOT go into the WAR).</li>
+            <li><b>primefaces</b>: default scope <code>compile</code>, it is copied into the WAR because WildFly does not have it.</li>
+            <li><b>hibernate-core</b>: <code>provided</code>, WildFly supplies the runtime (lecture 6 only needs its API).</li>
+            <li><b>junit-jupiter-api</b> and <b>arquillian-weld-embedded</b>: <code>test</code>, used only while testing.</li>
+        </ul>
+        <p>The parent <code>pom.xml</code> declares it once, for all modules:</p>
+        <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;jakarta.platform&lt;/groupId&gt;
+    &lt;artifactId&gt;jakarta.jakartaee-api&lt;/artifactId&gt;
+    &lt;version&gt;${jakartaee.version}&lt;/version&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+        <p>Two more tools from the slides: <code>mvn -pl portal dependency:tree</code> lists the transitive dependencies
+           (slide 39), and slide 40 describes the scopes that do not appear above: <code>runtime</code> (needed to run, not to
+           compile), <code>system</code> (you supply the JAR yourself) and <code>import</code> (replaced by the dependency
+           list of another POM).</p>
+        <div class="gja-box gja-box-warn">
+            <b>PITFALL:</b> <code>provided</code> dependencies are not transitive and must be supplied by the server;
+            if you forget that and put the API into the WAR, you can get class-loading conflicts with WildFly.
+        </div>
     </ui:define>
 </ui:composition>
