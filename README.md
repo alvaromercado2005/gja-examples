@@ -133,3 +133,4 @@ mvn javadoc:aggregate      # -> target/reports/apidocs/index.html
 - **Linux: WildFly cannot write `gja.war.deployed`**: run `chmod -R a+w portal/target` once (the container user is not you).
 - **Example missing from the menu**: the JSON in `catalog/lNN.json` is broken; the server log says
   "Could not load the catalog".
+- Spring examples stop responding after mvn package while running: run docker compose restart spring.

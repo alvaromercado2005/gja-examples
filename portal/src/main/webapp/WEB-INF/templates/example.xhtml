@@ -40,6 +40,13 @@
                 <span> / #{currentExample.id}</span>
             </div>
             <h1 class="gja-title">#{currentExample.title}</h1>
+            <div class="gja-meta">
+                <span class="gja-tag">#{currentExample.id}</span>
+                <span class="gja-tag gja-level-#{currentExample.level}">#{currentExample.level}</span>
+                <ui:fragment rendered="#{not empty currentExample.slides}">
+                    <span class="gja-tag gja-tag-plain">Slides #{currentExample.slides}</span>
+                </ui:fragment>
+            </div>
             <p class="gja-summary">#{currentExample.summary}</p>
 
             <section class="gja-section">

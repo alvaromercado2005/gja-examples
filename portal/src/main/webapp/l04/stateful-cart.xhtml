@@ -56,9 +56,11 @@
 
             <!-- Post-checkout message -->
             <ui:fragment rendered="#{l04CartDemoBean.checkedOut}">
-                <p:message severity="info"
-                           summary="#{l04CartDemoBean.checkoutMessage}"
-                           style="display:block; margin-bottom:10px;"/>
+                <!-- p:staticMessage, not p:message: p:message shows the messages of the component
+                     named in for="..." and fails when there is none. -->
+                <p:staticMessage severity="info"
+                                 summary="#{l04CartDemoBean.checkoutMessage}"
+                                 style="display:block; margin-bottom:10px;"/>
                 <p class="gja-muted">
                     The @Stateful bean has been destroyed (see lifecycle log below).
                     Reload the page to start a new cart.
