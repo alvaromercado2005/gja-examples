@@ -26,8 +26,7 @@
 
                 <!-- LifecycleServlet stores this list in the ServletContext (application scope). -->
                 <h:panelGroup id="log" layout="block" styleClass="gja-log">
-                    <ui:repeat value="#{applicationScope.l01LifecycleLog.toArray()}" var="line">#{line}
-</ui:repeat>
+                   <ui:repeat value="#{applicationScope.l01LifecycleLog.toArray()}" var="line"><div>#{line}</div></ui:repeat>
                 </h:panelGroup>
 
                 <iframe name="l01-e01-out" title="Servlet response"
