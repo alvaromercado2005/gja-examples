@@ -25,8 +25,7 @@
 
                 <!-- AppListener creates the log at startup; LoggingFilter appends to it. -->
                 <h:panelGroup id="log" layout="block" styleClass="gja-log">
-                    <ui:repeat value="#{applicationScope.l01FilterLog.toArray()}" var="line">#{line}
-</ui:repeat>
+                   <ui:repeat value="#{applicationScope.l01FilterLog.toArray()}" var="line"><div>#{line}</div></ui:repeat>
                 </h:panelGroup>
 
                 <iframe name="l01-e05-out" title="Servlet response"
