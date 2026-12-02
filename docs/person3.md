@@ -24,8 +24,8 @@ the SOAP page calls the generated service and port classes.
 
 The five exercises are L02-X10, L03-X01 and L06-X01–X03. Fill the marked
 `// TODO (ID, step n)` gaps, remove `@Disabled` from
-`portal/src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest.java`, and run
-`mvn -pl portal test`. `Person3SolutionTest` checks the sample answers with the
+`portal/src/test/java/cz/vutbr/fit/gja/exercises/ExerciseTest.java`, and run
+`mvn -pl portal test`. `SolutionTest` checks the sample answers with the
 same assertions.
 
 ## Implementation notes

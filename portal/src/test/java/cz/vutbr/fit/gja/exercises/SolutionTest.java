@@ -1,4 +1,4 @@
-package cz.vutbr.fit.gja.person3;
+package cz.vutbr.fit.gja.exercises;
 
 import cz.vutbr.fit.gja.l02.exercises.solution.RestResourceSolution;
 import cz.vutbr.fit.gja.l03.exercises.solution.AsyncConsumerSolution;
@@ -7,7 +7,7 @@ import cz.vutbr.fit.gja.l06.exercises.solution.HqlSolution;
 import cz.vutbr.fit.gja.l06.exercises.solution.StateSolution;
 import org.junit.jupiter.api.Test;
 
-class Person3SolutionTest {
+class SolutionTest {
     @Test void relation() throws Exception {
         ExerciseChecks.relation(CustomerSaleSolution.Customer.class, CustomerSaleSolution.Sale.class);
     }

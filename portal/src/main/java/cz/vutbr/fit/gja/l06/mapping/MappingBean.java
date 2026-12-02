@@ -9,7 +9,7 @@ import jakarta.transaction.Transactional;
 /**
  * <b>L06-E06 - Simple mappings</b>
  * <p><b>Demonstrates:</b> @Column, @Lob, @Transient and equivalent orm.xml metadata.</p>
- * <p><b>Slides:</b> GJAe lecture 6, simple field mappings.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 21-24.</p>
  * <p><b>Try it:</b> run the page and inspect the two inserted tables in the SQL log.</p>
  * <p><b>Pitfall:</b> FetchType.LAZY on a basic field is only a provider hint.</p>
  */

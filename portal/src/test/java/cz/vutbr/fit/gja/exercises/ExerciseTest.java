@@ -1,4 +1,4 @@
-package cz.vutbr.fit.gja.person3;
+package cz.vutbr.fit.gja.exercises;
 
 import cz.vutbr.fit.gja.l02.exercises.RestResourceExercise;
 import cz.vutbr.fit.gja.l03.exercises.AsyncConsumerExercise;
@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /** Remove @Disabled after filling the TODOs; these are the same checks as the sample solution. */
-@Disabled("Complete the person 3 TODOs first")
-class Person3ExerciseTest {
+@Disabled("Complete the exercise TODOs first")
+class ExerciseTest {
     @Test void relation() throws Exception {
         ExerciseChecks.relation(CustomerSaleExercise.Customer.class, CustomerSaleExercise.Sale.class);
     }

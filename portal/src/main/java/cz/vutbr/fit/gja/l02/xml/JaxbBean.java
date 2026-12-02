@@ -13,7 +13,7 @@ import java.io.StringWriter;
 /**
  * <b>L02-E13 - JAXB round trip</b>
  * <p><b>Demonstrates:</b> marshaling an annotated object and unmarshaling its XML.</p>
- * <p><b>Slides:</b> GJAe lecture 2, JAXB.</p>
+ * <p><b>Slides:</b> GJA 2 (L02), slides 64-66.</p>
  * <p><b>Try it:</b> enter a name, press Round trip, inspect XML and restored fields.</p>
  * <p><b>Pitfall:</b> an XML root name and a no-argument constructor are needed here.</p>
  */

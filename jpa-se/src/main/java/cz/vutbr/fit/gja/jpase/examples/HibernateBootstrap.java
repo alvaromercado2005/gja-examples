@@ -8,7 +8,7 @@ import org.hibernate.cfg.Configuration;
 /**
  * <b>L06-E09 - Hibernate native bootstrap</b>
  * <p><b>Demonstrates:</b> configuration, SessionFactory, Session and Transaction.</p>
- * <p><b>Slides:</b> GJAe lecture 6, native Hibernate objects.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 42-49.</p>
  * <p><b>Try it:</b> run the launcher with L06-E09 and inspect the generated SQL.</p>
  * <p><b>Pitfall:</b> the SessionFactory is expensive and is built once, not per query.</p>
  */

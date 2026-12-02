@@ -8,7 +8,7 @@ import jakarta.jws.soap.SOAPBinding;
 /**
  * <b>L02-E14 - Document-style SOAP</b>
  * <p><b>Demonstrates:</b> a code-first JAX-WS endpoint with generated WSDL.</p>
- * <p><b>Slides:</b> GJAe lecture 2, SOAP and JAX-WS.</p>
+ * <p><b>Slides:</b> GJA 2 (L02), slides 77-85.</p>
  * <p><b>Try it:</b> open the SOAP page, inspect the WSDL and call add.</p>
  * <p><b>Pitfall:</b> document and RPC styles produce different request wrappers.</p>
  */

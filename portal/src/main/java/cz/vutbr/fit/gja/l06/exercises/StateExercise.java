@@ -6,7 +6,7 @@ import java.util.List;
  * <b>L06-X03 - Exercise: entity states</b>
  * <p><b>Task:</b> predict EntityManager.contains() at each step of persist/detach/merge.</p>
  * <p><b>Check your solution:</b> remove @Disabled from
- * {@code src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest} and run mvn -pl portal test.</p>
+ * {@code src/test/java/cz/vutbr/fit/gja/exercises/ExerciseTest} and run mvn -pl portal test.</p>
  * <p><b>Sample solution:</b> exercises.solution.StateSolution</p>
  */
 public final class StateExercise {

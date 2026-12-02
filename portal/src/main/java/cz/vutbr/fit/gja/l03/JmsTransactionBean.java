@@ -15,7 +15,7 @@ import java.util.UUID;
 /**
  * <b>L03-E05 - Acknowledgement and transaction rollback</b>
  * <p><b>Demonstrates:</b> AUTO_ACKNOWLEDGE, DUPS_OK_ACKNOWLEDGE and JTA rollback.</p>
- * <p><b>Slides:</b> GJAe lecture 3, acknowledgement modes and transactions.</p>
+ * <p><b>Slides:</b> GJA 3 (L03), slides 38-44.</p>
  * <p><b>Try it:</b> run the page and compare a rolled-back send with a committed send.</p>
  * <p><b>Pitfall:</b> CLIENT_ACKNOWLEDGE is not available as a web-container session mode.</p>
  */

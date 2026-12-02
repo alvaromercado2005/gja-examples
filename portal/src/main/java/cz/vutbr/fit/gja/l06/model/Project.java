@@ -15,7 +15,7 @@ import java.util.Set;
  * Shared project entity for the many-to-many example.
  *
  * <p><b>Demonstrates:</b> the inverse side of an employee-project association.</p>
- * <p><b>Slides:</b> GJAe lecture 6, entity relationships.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 25-27.</p>
  * <p><b>Try it:</b> inspect the relationship demo and its join-table SQL.</p>
  * <p><b>Pitfall:</b> mappedBy names the owning Java property, not a SQL column.</p>
  */
