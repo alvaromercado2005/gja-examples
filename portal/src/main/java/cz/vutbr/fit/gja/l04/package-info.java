@@ -5,7 +5,5 @@
  * {@code l04.exercises} and {@code l04.exercises.solution} for the fill-in exercises.
  * Pages go to {@code webapp/l04/} and every example is registered in
  * {@code resources/catalog/l04.json}.</p>
- *
- * <p>Owner: Person 4.</p>
  */
 package cz.vutbr.fit.gja.l04;
