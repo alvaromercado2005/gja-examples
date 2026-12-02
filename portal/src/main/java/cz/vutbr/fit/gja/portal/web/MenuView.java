@@ -19,6 +19,7 @@ public class MenuView {
 
     private static final Pattern LECTURE_FOLDER = Pattern.compile("^/l(\\d{2})/");
 
+    /** Computed once per request: the menu template asks for it once for every lecture. */
     private Integer current;
 
     /** @return number of the current lecture, or -1 on pages that belong to no lecture */

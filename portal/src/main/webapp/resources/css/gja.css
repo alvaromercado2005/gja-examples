@@ -1,4 +1,5 @@
-/* GJAe Examples - shared styles. Only the team leader edits this file. */
+/* Shared styles for all pages of the portal. Colours are CSS variables in :root,
+   so the palette is changed in one place. */
 
 :root {
     --gja-accent: #1f4e79;

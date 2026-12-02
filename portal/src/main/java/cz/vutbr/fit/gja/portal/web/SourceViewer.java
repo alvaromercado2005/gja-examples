@@ -12,9 +12,11 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Gives pages the source code of the examples, so the code is shown right under the live demo.
  *
- * <p>The portal POM copies {@code src/main/java} and {@code src/main/webapp} into
- * {@code WEB-INF/classes/sources/} when the WAR is built. A catalog entry lists files
- * relative to that folder, e.g. {@code java/cz/vutbr/fit/gja/l00/hello/HelloBean.java}.</p>
+ * <p>When the WAR is built, the portal POM copies the sources into
+ * {@code WEB-INF/classes/sources/}: {@code java/} (portal and jpa-se), {@code webapp/}
+ * (pages outside WEB-INF), {@code wsdl/} and {@code generated/} (the wsimport clients).
+ * A catalog entry lists files relative to that folder,
+ * e.g. {@code java/cz/vutbr/fit/gja/l00/hello/HelloBean.java}.</p>
  *
  * <p>Used from pages as {@code #{sources.read(path)}}.</p>
  */

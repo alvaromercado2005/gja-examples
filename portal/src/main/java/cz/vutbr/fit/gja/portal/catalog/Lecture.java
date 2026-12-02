@@ -10,8 +10,8 @@ import java.util.List;
  * One lecture of the course, read from {@code catalog/lectures.json}.
  *
  * <p>The examples of the lecture are NOT in lectures.json: each lecture has its own
- * file {@code catalog/lNN.json}, so every team member edits only the file of their
- * own lecture and nobody gets Git conflicts.</p>
+ * file {@code catalog/lNN.json}, which {@link CatalogService} finds from the lecture
+ * number. Adding an example only touches the file of its lecture.</p>
  */
 public class Lecture implements Serializable {
 

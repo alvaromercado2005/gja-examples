@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Enables CDI. "annotated": only classes with a scope annotation (@RequestScoped, ...) become beans. -->
+<!-- Enables CDI. "annotated": only classes with a bean-defining annotation (a scope such as
+     @RequestScoped, or a stereotype) become CDI beans; EJBs such as @Stateless are beans anyway. -->
 <beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"

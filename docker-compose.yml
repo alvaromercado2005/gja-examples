@@ -13,7 +13,7 @@
 
 services:
   wildfly:
-    # Pinned so everyone (and the examiner, later) runs the same server; "latest" would change over time.
+    # Pinned version, so the portal always runs on the same WildFly; "latest" would change over time.
     image: quay.io/wildfly/wildfly:42.0.0.Final-jdk21
     container_name: gja-wildfly
     ports:

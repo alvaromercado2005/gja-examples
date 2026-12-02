@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Portal: the Jakarta EE web application (WAR) deployed to WildFly.
-  Contains the menu, the shared page templates and the examples of lectures 1-6.
+  Contains the menu, the shared page templates and the examples of lectures 0-6.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -58,7 +58,8 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Arquillian JUnit 5 Container Integration -->
+        <!-- Arquillian: runs JUnit 5 tests inside a container (L02-E03, CdiIntegrationTest).
+             It also brings the ShrinkWrap API used to build the test archive. -->
         <dependency>
             <groupId>org.jboss.arquillian.junit5</groupId>
             <artifactId>arquillian-junit5-container</artifactId>
@@ -66,7 +67,8 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Arquillian Weld Embedded Container (Required for local/embedded execution) -->
+        <!-- Container for Arquillian: Weld (CDI only) started inside the test JVM, so
+             "mvn package" needs no running WildFly. -->
         <dependency>
             <groupId>org.jboss.arquillian.container</groupId>
             <artifactId>arquillian-weld-embedded</artifactId>
@@ -74,14 +76,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- ShrinkWrap API for creating micro-archives -->
-        <dependency>
-            <groupId>org.jboss.shrinkwrap.resolver</groupId>
-            <artifactId>shrinkwrap-resolver-impl-maven</artifactId>
-            <version>3.3.1</version>
-            <scope>test</scope>
-        </dependency>
-        
         <!-- Selenium WebDriver for the (disabled) browser test PortalSeleniumTest of L02-E04. -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
@@ -90,7 +84,9 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- CDI API 4.1 (Required for InvokerBuilder in tests) -->
+        <!-- CDI 4.1 API for the tests: Weld 6 (used by arquillian-weld-embedded) implements
+             CDI 4.1 and loads classes such as InvokerBuilder that the Jakarta EE 10 API
+             (CDI 4.0) does not have. -->
         <dependency>
             <groupId>jakarta.enterprise</groupId>
             <artifactId>jakarta.enterprise.cdi-api</artifactId>

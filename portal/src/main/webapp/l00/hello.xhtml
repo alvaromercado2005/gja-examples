@@ -1,6 +1,6 @@
 <!--
   L00-E01 - Anatomy of an example.
-  Model page: copy this file to start a new example.
+  Every example page has the same three parts:
 
   1. ui:param exampleId  -> must match the "id" in catalog/lNN.json
   2. ui:define "demo"    -> the live demo (keep it small and visual)
@@ -26,10 +26,10 @@
             </div>
 
             <h:panelGroup id="result" layout="block" style="margin-top:12px; font-size:18px">
-                <h:outputText value="#{l00HelloBean.greeting}" rendered="#{not empty helloBean.greeting}"/>
+                <h:outputText value="#{l00HelloBean.greeting}" rendered="#{not empty l00HelloBean.greeting}"/>
             </h:panelGroup>
 
-            <!-- .gja-log is the shared "live log" style: use it in your demos too -->
+            <!-- .gja-log (gja.css) is the dark monospace box all demos use for their live logs -->
             <h:panelGroup id="log" layout="block" styleClass="gja-log">
                 <h:outputText value="#{l00HelloBean.logText}"/>
             </h:panelGroup>

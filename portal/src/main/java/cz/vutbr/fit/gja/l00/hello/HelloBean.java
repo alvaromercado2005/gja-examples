@@ -15,8 +15,8 @@ import java.util.List;
  *
  * <p><b>Demonstrates:</b> how every example of this portal is built: a small backing bean,
  * a page that uses the shared template, and a live log that makes invisible things
- * (here, when the bean is created) visible. Use this class as the model for your own
- * examples: header Javadoc, comments that explain <i>why</i>, and a {@code PITFALL}.</p>
+ * (here, when the bean is created) visible. The concept shown is how long a
+ * {@code @ViewScoped} CDI bean lives.</p>
  *
  * <p><b>Slides:</b> none (introduction to the portal).</p>
  *

@@ -23,17 +23,13 @@ public class GreetingFormatterExercise implements GreetingFormatter {
     public String format(String name) {
         // TODO (L00-X01, step 1): return the greeting for a stranger when the name is missing.
         // Hint: there are two "missing" cases - think about null AND about "   ".
-        if (name == null || name.isBlank()) {
-            return "Hello, stranger!";
-        }
 
         // TODO (L00-X01, step 2): normalise the name - no surrounding spaces,
         // first letter upper case, the rest lower case.
         // Hint: String has methods for trimming, cutting and changing case.
-        String trimmed = name.trim();
-        String normalised = trimmed.substring(0, 1).toUpperCase() + trimmed.substring(1).toLowerCase();
+        String normalised = name;
 
         // TODO (L00-X01, step 3): build and return the final text "Hello, <name>!".
-        return "Hello, " + normalised + "!";
+        return null;
     }
 }

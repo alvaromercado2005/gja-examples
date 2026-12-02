@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Jakarta Faces 4.0 configuration. Lecture 4 examples may add phase listeners, converters, ... here. -->
+<!-- Jakarta Faces 4.0 configuration. Empty on purpose: beans, converters and validators are
+     found through annotations, and the lecture 4 phase listeners are registered per page
+     with <f:phaseListener>. -->
 <faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
               xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd"

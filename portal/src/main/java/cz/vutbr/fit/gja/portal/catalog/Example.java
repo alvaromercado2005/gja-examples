@@ -17,14 +17,15 @@ import java.util.List;
  * <pre>
  * {
  *   "id": "L06-E03",
- *   "title": "Persistence context: one instance per identity",
- *   "slides": "10-13",
+ *   "title": "Persistence context identity",
+ *   "slides": "10-11",
  *   "level": "basic",
- *   "page": "/l06/persistence-context.xhtml",
- *   "sources": ["java/cz/vutbr/fit/gja/l06/pc/PersistenceContextDemo.java",
- *               "webapp/l06/persistence-context.xhtml"],
- *   "summary": "Two find() calls with the same id return the same object.",
- *   "keyPoints": ["Only ONE SELECT is executed", "PITFALL: clear() detaches everything"]
+ *   "page": "/l06/l06-e03.xhtml",
+ *   "sources": ["java/cz/vutbr/fit/gja/l06/web/JpaLabBean.java",
+ *               "webapp/l06/l06-e03.xhtml"],
+ *   "summary": "Two find() calls for the same key return one Java instance in a persistence context.",
+ *   "keyPoints": ["The first find loads a row and the second reuses the managed instance.",
+ *                 "PITFALL: detach() removes the object from the persistence context."]
  * }
  * </pre>
  */

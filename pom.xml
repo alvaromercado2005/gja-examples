@@ -2,8 +2,9 @@
 <!--
   GJAe Examples - parent POM.
 
-  Only the team leader changes this file. All library versions live here so every
-  module (and every team member) builds with exactly the same versions.
+  Aggregates the three modules (portal, jpa-se, spring-examples), so one "mvn package"
+  builds them all, and keeps every library and plugin version in <properties>, so all
+  modules compile against the same versions.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -103,7 +104,9 @@
             </plugins>
         </pluginManagement>
         <plugins>
-            <!-- mvn javadoc:aggregate  ->  target/reports/apidocs (program documentation for the submission) -->
+            <!-- mvn javadoc:aggregate  ->  target/reports/apidocs: one API documentation for all modules.
+                 show=private also documents the private helpers of the examples; doclint=none stops
+                 missing Javadoc tags from failing the run. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>

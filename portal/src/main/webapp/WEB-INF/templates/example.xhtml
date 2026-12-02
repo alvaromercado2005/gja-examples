@@ -1,6 +1,6 @@
 <!--
-  Template for EVERY example and exercise page. Nobody designs their own page:
-  all examples look the same and the student always finds the same sections.
+  Template for every example and exercise page: all pages share the same sections
+  (title, summary, demo, notes, source code), so a page only fills in its demo.
 
   How to use it in a page (see /l00/hello.xhtml):
 
@@ -75,6 +75,7 @@
                 <details class="gja-section gja-details">
                     <summary>Source code</summary>
                     <p:tabView styleClass="gja-sources">
+                        <!-- c:forEach, not ui:repeat: p:tabView needs one real p:tab component per file when the view is built. -->
                         <c:forEach items="#{currentExample.sources}" var="src">
                             <p:tab title="#{sources.fileName(src)}">
                                 <div class="gja-path">#{src}</div>
