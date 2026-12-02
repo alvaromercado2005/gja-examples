@@ -15,8 +15,8 @@ import java.util.Map;
  * mvn -pl jpa-se compile exec:java -Dexec.args="L06-E08"         (runs one example)
  * </pre>
  *
- * <p>To add an example: write a class with a {@code main}-like static method and
- * register it in {@link #EXAMPLES}. Keep the same ids as in the portal catalog.</p>
+ * <p>Examples are registered in {@link #EXAMPLES} under the same ids as the
+ * portal catalog. The SMOKE entry verifies the Java SE JPA setup.</p>
  */
 public final class Launcher {
 
@@ -24,7 +24,7 @@ public final class Launcher {
     private static final Map<String, Runnable> EXAMPLES = new LinkedHashMap<>();
 
     static {
-        EXAMPLES.put("SMOKE", SmokeCheck::run); // checks that JPA + H2 work; delete when real examples exist
+        EXAMPLES.put("SMOKE", SmokeCheck::run);
         EXAMPLES.put("L06-E08", JpaSeTransactions::run);
         EXAMPLES.put("L06-E09", HibernateBootstrap::run);
     }

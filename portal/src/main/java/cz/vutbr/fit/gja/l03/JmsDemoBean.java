@@ -25,7 +25,7 @@ import java.util.UUID;
  * one delivery per queue message vs one per topic subscription (E01), the simplified
  * JMSContext API (E02) and the five standard message body types (E04).</p>
  *
- * <p><b>Slides:</b> GJA 3, slides 20-21 and 26-32.</p>
+ * <p><b>Slides:</b> GJA 3 (L03), slides 20-21 and 26-32.</p>
  *
  * <p><b>Try it:</b> Lecture 3 &gt; L03-E01 / E02 / E04, press "Run" and read the log.</p>
  *

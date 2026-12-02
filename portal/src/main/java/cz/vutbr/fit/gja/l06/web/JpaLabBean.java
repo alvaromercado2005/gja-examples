@@ -31,8 +31,8 @@ import java.util.UUID;
  * entity states, Criteria API and native SQL). Each public action runs in one transaction
  * and writes its observations to the page.</p>
  *
- * <p><b>Slides:</b> GJA 7 PDF (portal lecture 6); each example's range is in
- * catalog/l06.json.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 4-6, 10-20, 25-27, 50-54 and 63-67;
+ * see catalog/l06.json for the range of each example.</p>
  *
  * <p><b>Try it:</b> Lecture 6 &gt; any of the examples above, press "Run" and read the log;
  * the generated SQL is in the WildFly log ({@code hibernate.show_sql}); E03 also

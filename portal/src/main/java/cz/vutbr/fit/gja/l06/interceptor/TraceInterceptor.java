@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Records Hibernate callbacks for one demo Session. */
-// PITFALL: old examples extend EmptyInterceptor and override onSave(); in current
+// PITFALL: Old examples extend EmptyInterceptor and override onSave(); in current
 // Hibernate implement Interceptor and its default methods such as onPersist().
 public class TraceInterceptor implements Interceptor {
     private final List<String> events = new ArrayList<>();

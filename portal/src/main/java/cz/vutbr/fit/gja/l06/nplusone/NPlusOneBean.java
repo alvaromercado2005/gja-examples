@@ -13,7 +13,7 @@ import java.util.UUID;
 /**
  * <b>L06-EXT - N+1 queries</b>
  * <p><b>Demonstrates:</b> lazy collection loading versus one JOIN FETCH query.</p>
- * <p><b>Slides:</b> extension beyond GJAe lecture 6.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 25-27 (basis for this extension).</p>
  * <p><b>Try it:</b> run the page and compare SQL statement counts.</p>
  * <p><b>Pitfall:</b> LAZY does not mean efficient when iterating a collection per row.</p>
  */

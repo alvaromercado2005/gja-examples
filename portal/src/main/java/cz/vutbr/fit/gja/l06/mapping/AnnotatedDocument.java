@@ -17,7 +17,7 @@ import jakarta.persistence.Transient;
  * <p><b>Demonstrates:</b> the annotation-based half of the simple mapping example;
  * {@link XmlDocument} is the same kind of object mapped by META-INF/orm.xml instead.</p>
  *
- * <p><b>Slides:</b> GJA 7 PDF (portal lecture 6), slides 21-24.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 21-24.</p>
  *
  * <p><b>Try it:</b> Lecture 6 &gt; L06-E06, press "Run": both entities are stored and read back,
  * and the {@code @Transient} field is not stored.</p>

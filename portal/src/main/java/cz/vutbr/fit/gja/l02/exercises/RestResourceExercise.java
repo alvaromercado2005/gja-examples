@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * <b>L02-X10 - Exercise: REST resource</b>
  * <p><b>Task:</b> add GET and POST to a small REST notes resource (follow the TODO steps).</p>
  * <p><b>Check your solution:</b> remove @Disabled from
- * {@code src/test/java/cz/vutbr/fit/gja/person3/Person3ExerciseTest} and run mvn -pl portal test.</p>
+ * {@code src/test/java/cz/vutbr/fit/gja/exercises/ExerciseTest} and run mvn -pl portal test.</p>
  * <p><b>Sample solution:</b> exercises.solution.RestResourceSolution</p>
  */
 @Path("/exercise/notes")

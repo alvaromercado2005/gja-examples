@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * <b>L02-E10 - REST CRUD</b>
  * <p><b>Demonstrates:</b> resource paths, HTTP methods, JSON media types and response codes.</p>
- * <p><b>Slides:</b> GJAe lecture 2, JAX-RS.</p>
+ * <p><b>Slides:</b> GJA 2 (L02), slides 49-58.</p>
  * <p><b>Try it:</b> open the REST page and create, read, update and delete a note.</p>
  * <p><b>Pitfall:</b> a successful POST returns 201 and a Location header, not 200.</p>
  *

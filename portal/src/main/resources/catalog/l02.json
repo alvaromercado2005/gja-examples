@@ -274,7 +274,7 @@
     "summary": "Add GET and POST mappings, a path parameter and a text body to a notes resource.",
     "keyPoints": [
       "Fill the method annotations and implementation in RestResourceExercise.",
-      "Enable Person3ExerciseTest after completing the TODOs."
+      "Enable ExerciseTest after completing the TODOs."
     ]
   }
 ]

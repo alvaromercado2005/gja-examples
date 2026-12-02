@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * <b>L02-E11 - REST parameters</b>
  * <p><b>Demonstrates:</b> a path, query and matrix parameter in one request.</p>
- * <p><b>Slides:</b> GJAe lecture 2, JAX-RS parameters.</p>
+ * <p><b>Slides:</b> GJA 2 (L02), slides 57-61.</p>
  * <p><b>Try it:</b> open /api/parameters/book;edition=2?language=en.</p>
  * <p><b>Pitfall:</b> a matrix parameter belongs to a path segment and uses a semicolon.</p>
  */

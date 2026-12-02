@@ -16,7 +16,7 @@ import java.math.BigDecimal;
  * Shared sale entity whose customer field owns the database relationship.
  *
  * <p><b>Demonstrates:</b> the foreign-key-owning side of many-to-one.</p>
- * <p><b>Slides:</b> GJAe lecture 6, entity relationships.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 25-27.</p>
  * <p><b>Try it:</b> persist a sale in the relationship demo and inspect gja_sale.customer_id.</p>
  * <p><b>Pitfall:</b> only adding a Sale to Customer.sales leaves the FK unchanged.</p>
  */

@@ -5,8 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
 /**
- * Minimal entity used only by {@link SmokeCheck} to prove the module is set up correctly.
- * Person 3 can delete this package once the real lecture 6 examples exist.
+ * Minimal entity used by {@link SmokeCheck} to verify JPA persistence in Java SE.
  */
 @Entity
 public class SmokeNote {

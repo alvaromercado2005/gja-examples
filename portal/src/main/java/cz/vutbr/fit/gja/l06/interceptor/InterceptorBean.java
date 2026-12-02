@@ -11,7 +11,7 @@ import org.hibernate.SessionFactory;
 /**
  * <b>L06-E15 - Hibernate Interceptor</b>
  * <p><b>Demonstrates:</b> callbacks on persist, load, dirty flush and remove.</p>
- * <p><b>Slides:</b> GJAe lecture 6, interceptors.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slide 70.</p>
  * <p><b>Try it:</b> run the page and inspect the callback list.</p>
  * <p><b>Pitfall:</b> callback names and signatures changed; do not extend EmptyInterceptor.</p>
  */

@@ -11,7 +11,7 @@ import org.hibernate.stat.Statistics;
 /**
  * <b>L06-E14 - First- and second-level cache</b>
  * <p><b>Demonstrates:</b> identity in one context, L2 hits across clears and cache bypass.</p>
- * <p><b>Slides:</b> GJAe lecture 6, caching.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slide 69.</p>
  * <p><b>Try it:</b> run the page and compare cache statistics with the SQL log.</p>
  * <p><b>Pitfall:</b> clearing the EntityManager only clears its first-level cache.</p>
  */

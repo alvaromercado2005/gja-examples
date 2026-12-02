@@ -14,7 +14,7 @@ import java.util.UUID;
 /**
  * <b>L06-E11 - Hibernate Query Language</b>
  * <p><b>Demonstrates:</b> selection, sorting, DTO projection, aggregation and mutation.</p>
- * <p><b>Slides:</b> GJAe lecture 6, HQL.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 55-62.</p>
  * <p><b>Try it:</b> run the page and inspect results plus SQL in the WildFly log.</p>
  * <p><b>Pitfall:</b> HQL names entities and properties, not SQL tables and columns.</p>
  */
