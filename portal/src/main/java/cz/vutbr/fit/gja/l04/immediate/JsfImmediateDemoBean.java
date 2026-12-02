@@ -48,8 +48,9 @@ public class JsfImmediateDemoBean implements Serializable {
     }
 
     /**
-     * Immediate Cancel button (immediate=true): runs at the end of Phase 2 (Apply Request Values)
-     * BEFORE any non-immediate input is validated.
+     * Immediate Cancel button (immediate=true): the default ActionListener broadcasts its
+     * ActionEvent at the end of Phase 2 (Apply Request Values) BEFORE non-immediate inputs are
+     * validated, and renderResponse() skips the remaining phases to Phase 6.
      */
     public String cancel() {
         this.projectTitle = this.committedTitle;
@@ -57,8 +58,8 @@ public class JsfImmediateDemoBean implements Serializable {
         logLines.add("      -> Immediate cancel() executed at end of [2/6] APPLY_REQUEST_VALUES");
         logLines.add("      !! Calling FacesContext.renderResponse() -> skipping phases [3/6], [4/6], and [5/6]");
 
-        // PITFALL: Without renderResponse() (or returning a navigation target), JSF would
-        // still continue to Phase 3 (Process Validations) and show required-field errors!
+        // PITFALL: When returning null (staying on the same view), the default ActionListener
+        // only skips Phase 3 (Process Validations) if FacesContext.renderResponse() is called.
         FacesContext.getCurrentInstance().renderResponse();
         return null;
     }
