@@ -9,7 +9,7 @@ import jakarta.ejb.Stateless;
  * may dispatch consecutive calls to <em>different</em> instances. Because the bean
  * holds no conversational state, this is safe and transparent to the caller.</p>
  *
- * <p><b>Slides:</b> GJA 4 (EJB and Jakarta Faces), slides on Stateless EJB.</p>
+ * <p><b>Slides:</b> GJA 4 (EJB and Jakarta Faces), slides 8-9 (Stateless Session Bean).</p>
  *
  * <p><b>Try it:</b> open Lecture 4 &gt; Stateless &amp; pool, press "Call 5 times"
  * and inspect the identity hash codes in the log. They may differ, proving that
@@ -33,8 +33,8 @@ public class PoolBean {
      * are rare enough to illustrate the pool concept clearly.</p>
      */
     public String whoAmI() {
-        // System.identityHashCode avoids any hashCode() override — we want the
-        // JVM-level object address proxy, not a business-logic hash.
+        // Note: the injected EJB reference is a container client proxy; in sequential
+        // single-threaded calls WildFly typically reuses the same pooled instance behind it.
         return "PoolBean@" + Integer.toHexString(System.identityHashCode(this));
     }
 }

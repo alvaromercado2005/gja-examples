@@ -47,9 +47,7 @@ public class CartDemoBean implements Serializable {
     private String checkoutMessage;
     private boolean checkedOut = false;
 
-    // -------------------------------------------------------------------------
     // UI actions
-    // -------------------------------------------------------------------------
 
     /** Called by the "Add item" button. */
     public void addItem() {
@@ -81,9 +79,7 @@ public class CartDemoBean implements Serializable {
         }
     }
 
-    // -------------------------------------------------------------------------
     // Getters
-    // -------------------------------------------------------------------------
 
     public List<String> getItems() {
         return checkedOut ? List.of() : cart.getItems();

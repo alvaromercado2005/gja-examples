@@ -70,8 +70,9 @@ public class CallerTxBean {
             return new TxCallOutcome(summary, trace, true);
 
         } catch (EJBException ex) {
-            // PITFALL: Throwing a system exception like EJBException inside NEVER when a
-            // transaction is active marks the caller's TX1 for rollback automatically.
+            // PITFALL: Calling a NEVER method with an active TX throws EJBException (a container
+            // system exception, not an application exception), so the container marks the caller's
+            // TX1 for rollback (setRollbackOnly) automatically even though we catch it here.
             String summary = "EJBException (TX forbidden for NEVER)";
             String trace = "[Caller " + callerTx + "] -> @TransactionAttribute(" + attr + ") -> THREW " + summary;
             return new TxCallOutcome(summary, trace, true);

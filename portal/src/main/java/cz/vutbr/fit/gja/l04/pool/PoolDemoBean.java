@@ -21,7 +21,7 @@ import java.util.List;
  * @see PoolBean
  */
 // PITFALL: bean names must be unique across the whole portal.
-// Always prefix with the lecture number to avoid clashes with other teams' beans.
+// Always prefix with the lecture number to avoid clashes with other lectures' beans.
 @Named("l04PoolDemoBean")
 @RequestScoped
 public class PoolDemoBean {

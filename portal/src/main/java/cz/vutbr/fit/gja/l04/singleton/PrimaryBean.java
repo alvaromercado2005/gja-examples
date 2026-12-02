@@ -19,7 +19,7 @@ import java.util.List;
 /**
  * <b>L04-E03 - Singleton Session Bean: startup order and concurrency</b>
  *
- * <p><b>Demonstrates:</b> a {@code @Singleton} EJB has only <em>one</em> instance per JVM,
+ * <p><b>Demonstrates:</b> a {@code @Singleton} EJB has only <em>one</em> instance per application,
  * shared across all clients. {@code @Startup} forces eager creation at deploy time,
  * {@code @DependsOn} guarantees initialization order, and container-managed concurrency
  * ({@code @Lock}) coordinates concurrent access.</p>
