@@ -13,7 +13,6 @@ Example(s) / exercise(s): <!-- e.g. L06-E03, L06-X01 -->
 - [ ] The live demo shows something visible (result, log, generated SQL)
 - [ ] Exercises: TODO markers + solution + test that passes
 - [ ] Reviewed and run by another team member
-- [ ] I can explain every line without notes
 
 ## Reviewer
 

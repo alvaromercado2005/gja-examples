@@ -49,15 +49,16 @@ mvn -pl jpa-se compile exec:java -Dexec.args="L06-E08"   # run one
 
 ### Without Docker
 
-Install WildFly (JDK 21 build), start it with `bin/standalone.sh -c standalone-full.xml`
+Install WildFly 42.0.0.Final (JDK 21 build), start it with `bin/standalone.sh -c standalone-full.xml`
 (Windows: `standalone.bat`) and copy `portal/target/gja.war` into
 `standalone/deployments/`. The **full** profile is required for JMS.
+Start the Spring examples with `java -jar spring-examples/target/spring-examples.jar`.
 
 ## Project structure
 
 ```
 gja-examples/
-├── pom.xml                      parent POM: Java 21, all versions
+├── pom.xml                      parent POM: Java 21, dependency and plugin versions
 ├── docker-compose.yml           WildFly (full profile) + Spring Boot app
 ├── .github/workflows/ci.yml     GitHub Actions: mvn package (build + tests) on push to main and on PRs
 ├── portal/                      Jakarta EE 10 WAR (lectures 0-6)
@@ -72,7 +73,7 @@ gja-examples/
 │           └── lNN/                 pages of each lecture
 ├── jpa-se/                      lecture 6 console examples (Hibernate + H2)
 ├── spring-examples/             lecture 7 (Spring Boot, port 8081)
-└── docs/                        product documentation, templates
+└── docs/                        product documentation (PDF), generated Javadoc, templates
 ```
 
 ## How to add an example
@@ -128,6 +129,9 @@ Copy the pattern of **L00-X01**:
 
 ## Program documentation
 
+The generated Javadoc is in `docs/javadoc/` (open `docs/javadoc/index.html`). To regenerate it
+(the result goes to `target/reports/apidocs/`):
+
 ```bash
 mvn javadoc:aggregate      # -> target/reports/apidocs/index.html
 ```
@@ -139,8 +143,8 @@ mvn javadoc:aggregate      # -> target/reports/apidocs/index.html
 - **Linux: WildFly cannot write `gja.war.deployed`**: run `chmod -R a+w portal/target` once (the container user is not you).
 - **Example missing from the menu**: the JSON in `catalog/lNN.json` is broken; the server log says
   "Could not load the catalog".
-- Spring examples stop responding after mvn package while running: run docker compose restart spring.
+- **Spring examples stop responding after `mvn package`**: run `docker compose restart spring`.
 
 ## Use of AI tools
 
-See section 8 of docs/GJAe-Examples_Product-Documentation.pdf.
+See section 8 of [docs/GJAe-Examples_Product-Documentation.pdf](docs/GJAe-Examples_Product-Documentation.pdf).
