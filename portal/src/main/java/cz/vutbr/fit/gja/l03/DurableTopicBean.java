@@ -13,7 +13,7 @@ import java.util.UUID;
 /**
  * <b>L03-E06 - Shared durable topic subscription</b>
  * <p><b>Demonstrates:</b> a subscription retaining a message while no consumer is active.</p>
- * <p><b>Slides:</b> GJAe lecture 3, durable subscriptions.</p>
+ * <p><b>Slides:</b> GJA 3 (L03), slides 21 and 42.</p>
  * <p><b>Try it:</b> run the page and observe the message received after reconnecting.</p>
  * <p><b>Pitfall:</b> unsubscribe only after closing the consumer or the subscription remains active.</p>
  */

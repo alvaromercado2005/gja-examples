@@ -51,9 +51,7 @@ public class CartBean {
         return "CartBean@" + Integer.toHexString(System.identityHashCode(this));
     }
 
-    // -------------------------------------------------------------------------
     // Business methods
-    // -------------------------------------------------------------------------
 
     /** Adds one item to the cart. */
     public void addItem(String item) {
@@ -86,9 +84,7 @@ public class CartBean {
         return "Order placed for: " + items;
     }
 
-    // -------------------------------------------------------------------------
     // Lifecycle callbacks (recorded externally so @PreDestroy is visible after @Remove)
-    // -------------------------------------------------------------------------
 
     /** Fires once when the container instantiates this stateful bean for the client session. */
     @PostConstruct

@@ -5,8 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
 /**
- * Minimal entity used only by {@link SmokeCheck} to prove the module is set up correctly.
- * Quick check that JPA and H2 work; the real console examples are L06-E08 and L06-E09.
+ * Minimal entity used by {@link SmokeCheck} to verify JPA persistence in Java SE.
  */
 @Entity
 public class SmokeNote {

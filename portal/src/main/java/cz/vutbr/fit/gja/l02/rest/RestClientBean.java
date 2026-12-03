@@ -16,7 +16,7 @@ import static jakarta.faces.context.FacesContext.getCurrentInstance;
 /**
  * <b>L02-E12 - JAX-RS client</b>
  * <p><b>Demonstrates:</b> ClientBuilder, target, request and typed HTTP methods.</p>
- * <p><b>Slides:</b> GJAe lecture 2, JAX-RS client API.</p>
+ * <p><b>Slides:</b> GJA 2 (L02), slides 53-58.</p>
  * <p><b>Try it:</b> use the four buttons on the REST client page and read status/body.</p>
  * <p><b>Pitfall:</b> close both Response and Client to release connections.</p>
  */
@@ -34,7 +34,8 @@ public class RestClientBean implements Serializable {
 
     private void request(String method, boolean body) {
         HttpServletRequest req = (HttpServletRequest) getCurrentInstance().getExternalContext().getRequest();
-        // The service is in this WAR. Its internal HTTP port is reachable from WildFly itself.
+        // The REST resource is deployed in this WAR, so the client calls it through
+        // WildFly's local HTTP port and the application's context path.
         String base = "http://127.0.0.1:" + req.getLocalPort() + req.getContextPath() + "/api/notes";
         String url = (method.equals("PUT") || method.equals("DELETE")) ? base + "/" + id : base;
         try (Client client = ClientBuilder.newClient()) {

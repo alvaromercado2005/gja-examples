@@ -9,10 +9,11 @@ import jakarta.faces.event.PhaseListener;
  * <b>L04-E12 - PhaseListener tracing immediate="true" execution</b>
  *
  * <p><b>Demonstrates:</b> setting {@code immediate="true"} on a {@code UICommand} button
- * shifts its {@code ActionEvent} from Phase 5 ({@code Invoke Application}) to the end of
- * Phase 2 ({@code Apply Request Values}). Calling {@code FacesContext.renderResponse()}
- * inside that action jumps straight to Phase 6 ({@code Render Response}), bypassing
- * validation and model updates.</p>
+ * queues its {@code ActionEvent} for the end of Phase 2 ({@code Apply Request Values})
+ * instead of Phase 5 ({@code Invoke Application}). The default {@code ActionListener}
+ * broadcasts the event there and calls {@code FacesContext.renderResponse()} when navigating
+ * (or when invoked explicitly), jumping straight to Phase 6 ({@code Render Response}) and
+ * skipping validation and model updates.</p>
  *
  * <p><b>Slides:</b> GJA 4 (EJB and Jakarta Faces), slides 46, 51, and 57.</p>
  *
@@ -20,9 +21,10 @@ import jakarta.faces.event.PhaseListener;
  * required text field so it is invalid, and click "Cancel (immediate=true)". Notice the
  * action executes in Phase 2 and jumps directly to Phase 6 without any validation error.</p>
  *
- * <p><b>Pitfall:</b> placing {@code immediate="true"} on a {@code UICommand} without calling
- * {@code FacesContext.getCurrentInstance().renderResponse()} (or navigating to another view)
- * still runs Phase 3 ({@code Process Validations}) on all non-immediate inputs afterward.</p>
+ * <p><b>Pitfall:</b> when an {@code immediate="true"} action returns {@code null} (staying on
+ * the same view), the default {@code ActionListener} does not short-circuit automatically;
+ * {@code FacesContext.getCurrentInstance().renderResponse()} must be called to skip Phase 3
+ * ({@code Process Validations}) on non-immediate inputs.</p>
  *
  * @see JsfImmediateDemoBean
  * @see jakarta.faces.event.PhaseListener

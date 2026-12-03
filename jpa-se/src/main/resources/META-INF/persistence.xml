@@ -10,7 +10,7 @@
              version="3.0">
     <persistence-unit name="jpa-se" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-        <!-- Entities used by the examples. Add yours here. -->
+        <!-- Entities used by the SMOKE check and the Java SE JPA examples. -->
         <class>cz.vutbr.fit.gja.jpase.smoke.SmokeNote</class>
         <class>cz.vutbr.fit.gja.jpase.examples.JpaNote</class>
         <properties>

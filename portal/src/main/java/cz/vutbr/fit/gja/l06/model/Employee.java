@@ -17,7 +17,7 @@ import java.util.Set;
  * Shared employee entity for the many-to-many example.
  *
  * <p><b>Demonstrates:</b> the owning side of a join table.</p>
- * <p><b>Slides:</b> GJAe lecture 6, entity relationships.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 25-27.</p>
  * <p><b>Try it:</b> add a project and inspect gja_employee_project.</p>
  * <p><b>Pitfall:</b> only modifying the inverse Project.employees set is insufficient.</p>
  */

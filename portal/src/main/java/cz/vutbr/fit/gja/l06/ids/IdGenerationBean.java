@@ -10,7 +10,7 @@ import jakarta.transaction.Transactional;
 /**
  * <b>L06-E02 - Identifier generation</b>
  * <p><b>Demonstrates:</b> IDENTITY, SEQUENCE, UUID and a typed custom Hibernate generator.</p>
- * <p><b>Slides:</b> GJAe lecture 6, generated identifiers.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 7-9.</p>
  * <p><b>Try it:</b> run the page and compare four generated values.</p>
  * <p><b>Pitfall:</b> @GenericGenerator is legacy; @IdGeneratorType provides a typed replacement.</p>
  */

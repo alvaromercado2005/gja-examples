@@ -17,7 +17,7 @@ import java.util.List;
  * Shared customer entity for the persistence and UI examples.
  *
  * <p><b>Demonstrates:</b> the inverse side of a bidirectional one-to-many association.</p>
- * <p><b>Slides:</b> GJAe lecture 6, entity relationships.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 25-27.</p>
  * <p><b>Try it:</b> use the relationship demo and inspect the generated SQL.</p>
  * <p><b>Pitfall:</b> changing only this inverse collection does not update the foreign key.</p>
  */

@@ -7,7 +7,7 @@ import jakarta.persistence.Persistence;
 /**
  * <b>L06-E08 - JPA in Java SE</b>
  * <p><b>Demonstrates:</b> explicit EntityManagerFactory and RESOURCE_LOCAL transactions.</p>
- * <p><b>Slides:</b> GJAe lecture 6, JPA bootstrap and transactions.</p>
+ * <p><b>Slides:</b> GJA 7 (L06), slides 28-31.</p>
  * <p><b>Try it:</b> run the launcher with L06-E08 and compare committed and rolled-back rows.</p>
  * <p><b>Pitfall:</b> Java SE does not provide a container-managed transaction.</p>
  */

@@ -9,7 +9,7 @@ import jakarta.jms.MessageListener;
 /**
  * <b>L03-E03 - Asynchronous JMS reception</b>
  * <p><b>Demonstrates:</b> a container-managed MessageListener receiving outside the web request.</p>
- * <p><b>Slides:</b> GJAe lecture 3, asynchronous consumption.</p>
+ * <p><b>Slides:</b> GJA 3 (L03), slide 37.</p>
  * <p><b>Try it:</b> send from the page, then check the inbox after a moment.</p>
  * <p><b>Pitfall:</b> setMessageListener is not allowed on a consumer in the EE web container.</p>
  */

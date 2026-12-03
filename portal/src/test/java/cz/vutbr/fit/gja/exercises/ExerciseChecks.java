@@ -1,4 +1,4 @@
-package cz.vutbr.fit.gja.person3;
+package cz.vutbr.fit.gja.exercises;
 
 import jakarta.jms.JMSException;
 import jakarta.jms.Message;
