@@ -35,7 +35,7 @@ public class SourceViewer {
      */
     public String read(String path) {
         if (path == null || path.isBlank() || path.contains("..")) {
-            // Only files inside sources/ may be shown - never allow "../" to escape it.
+            // Only files inside sources/ may be shown - never allow "../" to escape it (path traversal).
             return "// Invalid source path: " + path;
         }
         return cache.computeIfAbsent(path, this::load);

@@ -6,6 +6,6 @@
  * Pages go to {@code webapp/l06/} and every example is registered in
  * {@code resources/catalog/l06.json}.</p>
  *
- * <p>Owner: Person 3.</p>
+ * <p>Owner: Carlos Castro Ortega.</p>
  */
 package cz.vutbr.fit.gja.l06;

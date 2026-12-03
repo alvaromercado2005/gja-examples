@@ -24,7 +24,7 @@ public final class Launcher {
     private static final Map<String, Runnable> EXAMPLES = new LinkedHashMap<>();
 
     static {
-        EXAMPLES.put("SMOKE", SmokeCheck::run); // checks that JPA + H2 work; delete when real examples exist
+        EXAMPLES.put("SMOKE", SmokeCheck::run); // SMOKE: quick check that JPA and H2 work (not a lecture example)
         EXAMPLES.put("L06-E08", JpaSeTransactions::run);
         EXAMPLES.put("L06-E09", HibernateBootstrap::run);
     }

@@ -6,7 +6,7 @@ import jakarta.persistence.Id;
 
 /**
  * Minimal entity used only by {@link SmokeCheck} to prove the module is set up correctly.
- * Person 3 can delete this package once the real lecture 6 examples exist.
+ * Quick check that JPA and H2 work; the real console examples are L06-E08 and L06-E09.
  */
 @Entity
 public class SmokeNote {

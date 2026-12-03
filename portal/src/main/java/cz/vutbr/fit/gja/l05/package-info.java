@@ -6,6 +6,6 @@
  * Pages go to {@code webapp/l05/} and every example is registered in
  * {@code resources/catalog/l05.json}.</p>
  *
- * <p>Owner: Person 4.</p>
+ * <p>Owner: Oscar Segura Guerrero.</p>
  */
 package cz.vutbr.fit.gja.l05;

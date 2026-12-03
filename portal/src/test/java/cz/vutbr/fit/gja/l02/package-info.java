@@ -6,6 +6,6 @@
  * Pages go to {@code webapp/l02/} and every example is registered in
  * {@code resources/catalog/l02.json}.</p>
  *
- * <p>Owner: Person 2 (testing, Maven, CDI) and Person 3 (JAX-RS, JAXB, JAX-WS).</p>
+ * <p>Owner: Paula Segura Montava (testing, Maven, CDI) and Carlos Castro Ortega (JAX-RS, JAXB, JAX-WS).</p>
  */
 package cz.vutbr.fit.gja.l02;

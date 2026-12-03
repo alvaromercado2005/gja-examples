@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /** Remove @Disabled after filling the TODOs; these are the same checks as the sample solution. */
-@Disabled("Complete the person 3 TODOs first")
+@Disabled("Complete the TODOs of the exercises first")
 class Person3ExerciseTest {
     @Test void relation() throws Exception {
         ExerciseChecks.relation(CustomerSaleExercise.Customer.class, CustomerSaleExercise.Sale.class);

@@ -1,6 +1,6 @@
 # GJAe Examples
 
-Richly annotated examples and fill-in exercises for the lectures of the **GJAe** course
+Annotated examples and fill-in exercises for the lectures of the **GJAe** course
 (FIT BUT). One web application with a menu: pick a lecture, open an example, run its live
 demo and read its source code on the same page.
 
@@ -44,7 +44,7 @@ Java SE examples of lecture 6 (no server):
 
 ```bash
 mvn -pl jpa-se compile exec:java                         # list them
-mvn -pl jpa-se compile exec:java -Dexec.args="SMOKE"     # run one
+mvn -pl jpa-se compile exec:java -Dexec.args="L06-E08"   # run one
 ```
 
 ### Without Docker
@@ -59,12 +59,11 @@ Install WildFly (JDK 21 build), start it with `bin/standalone.sh -c standalone-f
 gja-examples/
 ├── pom.xml                      parent POM: Java 21, all versions
 ├── docker-compose.yml           WildFly (full profile) + Spring Boot app
-├── AI_CONTEXT.md                context to paste when asking an AI assistant for help
 ├── .github/workflows/ci.yml     GitHub Actions: mvn package (build + tests) on push to main and on PRs
 ├── portal/                      Jakarta EE 10 WAR (lectures 0-6)
 │   └── src/main/
 │       ├── java/cz/vutbr/fit/gja/
-│       │   ├── portal/          menu, catalog, source viewer (leader only)
+│       │   ├── portal/          menu, catalog, source viewer
 │       │   └── lNN/<example>/   one package per lecture and example
 │       │       └── exercises/   fill-in exercises (+ exercises/solution/)
 │       ├── resources/catalog/   lectures.json + lNN.json (one file per lecture)
@@ -141,3 +140,7 @@ mvn javadoc:aggregate      # -> target/reports/apidocs/index.html
 - **Example missing from the menu**: the JSON in `catalog/lNN.json` is broken; the server log says
   "Could not load the catalog".
 - Spring examples stop responding after mvn package while running: run docker compose restart spring.
+
+## Use of AI tools
+
+See section 8 of docs/GJAe-Examples_Product-Documentation.pdf.
